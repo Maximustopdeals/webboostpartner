@@ -5,71 +5,82 @@ import CTASection from "@/components/CTASection";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Website Laten Maken Rotterdam | Vanaf €1.950 | Next.js | WebBoost Partner",
+  title: "Website Laten Maken Rotterdam | Vanaf € 1.950 | WebBoost Partner",
   description:
-    "Website laten maken in Rotterdam? WebBoost Partner bouwt razendsnelle Next.js websites (95+ PageSpeed) voor ZZP & MKB. Vaste prijs, SEO inbegrepen, gratis adviesgesprek.",
+    "Een professionele website laten maken in Rotterdam? Ik bouw snelle Next.js-websites voor zzp'ers en mkb. Maatwerk, technische SEO en een duidelijke vaste prijs.",
   keywords: [
     "website laten maken Rotterdam",
     "webdesign Rotterdam",
     "website bouwen Rotterdam",
     "nieuwe website Rotterdam",
-    "website maken ZZP Rotterdam",
+    "website maken zzp Rotterdam",
     "professionele website Rotterdam",
     "Next.js website Rotterdam",
     "webdesign bureau Rotterdam",
   ],
   alternates: { canonical: "/website-laten-maken-rotterdam" },
   openGraph: {
-    title: "Website Laten Maken Rotterdam | Vanaf €1.950 | WebBoost Partner",
+    title: "Website Laten Maken Rotterdam | Vanaf € 1.950 | WebBoost Partner",
     description:
-      "Razendsnelle Next.js websites voor ZZP & MKB in Rotterdam. 95+ PageSpeed, SEO inbegrepen, vaste prijs. Vraag gratis adviesgesprek aan.",
+      "Ik bouw professionele Next.js-websites voor zzp'ers en mkb in Rotterdam. Maatwerk, technische SEO, persoonlijk contact en een vaste prijs.",
     url: "https://www.webboostpartner.nl/website-laten-maken-rotterdam",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
     type: "website",
-    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Website laten maken Rotterdam — WebBoost Partner" }],
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Website laten maken in Rotterdam | WebBoost Partner",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Laten Maken Rotterdam | Vanaf €1.950",
-    description: "Razendsnelle Next.js websites met 95+ PageSpeed. SEO inbegrepen, vaste prijs, lokaal in Rotterdam.",
+    title: "Website Laten Maken Rotterdam | Vanaf € 1.950",
+    description:
+      "Professionele Next.js-websites voor zzp'ers en mkb. Maatwerk, technische SEO en persoonlijk contact.",
     images: ["/og.jpg"],
   },
 };
 
-interface FAQItem { q: string; a: string }
+interface FAQItem {
+  q: string;
+  a: string;
+}
 
 const faqs: FAQItem[] = [
   {
     q: "Wat kost een website laten maken in Rotterdam?",
-    a: "Bij WebBoost Partner start een website laten maken in Rotterdam vanaf €1.950 excl. btw. De prijs hangt af van het aantal pagina's en functionaliteit. U krijgt altijd vooraf een vaste prijsopgave — geen uurtje-factuurtje.",
+    a: "Een professionele website laten maken bij WebBoost Partner kan vanaf € 1.950 excl. btw. De uiteindelijke prijs hangt af van het aantal pagina's, het ontwerp en de gewenste functionaliteiten. Vooraf ontvangt u een duidelijke offerte met een vaste prijs. Zo weet u precies waar u aan toe bent.",
   },
   {
     q: "Hoe lang duurt het bouwen van een website?",
-    a: "Een gemiddelde website voor ZZP of MKB is binnen 3 tot 6 weken live. U ontvangt vooraf een heldere planning met mijlpalen, zodat u weet waar u aan toe bent.",
+    a: "Voor veel reguliere websiteprojecten reken ik op ongeveer 2 tot 4 weken. De exacte doorlooptijd hangt af van de omvang van de website, de gewenste functionaliteiten en de beschikbaarheid van teksten en afbeeldingen. Vooraf bespreek ik met u een realistische planning.",
   },
   {
-    q: "Krijg ik de code van mijn website in eigendom?",
-    a: "Ja. U krijgt een standalone Git-repository met alle broncode. Geen proprietary platform lock-in: u kunt de site op elk moment zelf hosten, doorgeven aan een andere developer of migreren naar Vercel.",
+    q: "Krijg ik de broncode van mijn website in eigendom?",
+    a: "Ja. Ik lever de website op met de bijbehorende broncode in een eigen Git-repository. U bent daardoor niet afhankelijk van een gesloten websiteplatform. U kunt de code zelf beheren, laten aanpassen door een andere ontwikkelaar of op een andere geschikte omgeving laten hosten.",
   },
   {
     q: "Is SEO inbegrepen bij een nieuwe website?",
-    a: "Ja. Technische SEO zit standaard in elke website: schone semantische HTML, schema markup, sitemap, snelle Core Web Vitals en correcte metadata. Lokale vindbaarheid (SEO Rotterdam) is optioneel uit te breiden.",
+    a: "Technische SEO vormt een standaard onderdeel van de websites die ik bouw. Denk aan een goede paginastructuur, metadata, semantische HTML, een sitemap en aandacht voor Core Web Vitals. Voor aanvullende werkzaamheden aan lokale SEO, content of bestaande websites maak ik vooraf aparte afspraken.",
   },
   {
-    q: "Waarom Next.js en niet WordPress?",
-    a: "Next.js is sneller, veiliger en onderhoudsarmer dan WordPress. Geen plugin-updates, geen openbare inlog, volledige controle over snelheid en SEO. Voor ZZP en MKB in Rotterdam die snelheid en vindbaarheid belangrijk vinden, is Next.js meestal de betere keuze.",
+    q: "Waarom kiest u voor Next.js in plaats van WordPress?",
+    a: "Next.js geeft mij veel controle over de techniek, prestaties en opbouw van een website. Ook is er minder afhankelijkheid van een groot aantal plugins. WordPress kan voor bepaalde projecten nog steeds een goede keuze zijn. Ik kijk daarom naar uw wensen en leg uit welk platform het beste bij uw situatie past.",
   },
   {
-    q: "Werken jullie ook buiten Rotterdam?",
-    a: "Ja, WebBoost Partner werkt landelijk, met het zwaartepunt in Rotterdam en omgeving (Capelle aan den IJssel, Krimpen, Ridderkerk, Barendrecht, Schiedam). Kennismaken kan op locatie of online.",
+    q: "Werkt WebBoost Partner ook buiten Rotterdam?",
+    a: "Ja. Ik werk voor ondernemers in heel Nederland, met een sterke focus op Rotterdam en omgeving. Denk aan Capelle aan den IJssel, Krimpen aan den IJssel, Ridderkerk, Barendrecht en Schiedam. Een kennismaking kan online of, indien gewenst, op locatie.",
   },
 ];
 
 export default function WebsiteRotterdamPage() {
   return (
     <>
-      {/* JSON-LD - Ongewijzigd gelaten voor SEO */}
+      {/* JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -80,9 +91,9 @@ export default function WebsiteRotterdamPage() {
                 "@type": "WebPage",
                 "@id": "https://www.webboostpartner.nl/website-laten-maken-rotterdam#webpage",
                 url: "https://www.webboostpartner.nl/website-laten-maken-rotterdam",
-                name: "Website Laten Maken Rotterdam | Vanaf €1.950 | WebBoost Partner",
+                name: "Website laten maken Rotterdam | WebBoost Partner",
                 description:
-                  "Website laten maken in Rotterdam? WebBoost Partner bouwt razendsnelle Next.js websites (95+ PageSpeed) voor ZZP & MKB. Vaste prijs, SEO inbegrepen.",
+                  "Een professionele website laten maken in Rotterdam? WebBoost Partner bouwt maatwerk Next.js-websites voor zzp'ers en mkb, met aandacht voor prestaties, technische SEO en gebruiksvriendelijkheid.",
                 isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
                 about: { "@id": "https://www.webboostpartner.nl/#organization" },
                 inLanguage: "nl-NL",
@@ -90,10 +101,10 @@ export default function WebsiteRotterdamPage() {
               {
                 "@type": "Service",
                 "@id": "https://www.webboostpartner.nl/website-laten-maken-rotterdam#service",
-                name: "Website laten maken Rotterdam",
+                name: "Website laten maken in Rotterdam",
                 serviceType: "Webdesign en Next.js-websiteontwikkeling",
                 description:
-                  "Website laten maken in Rotterdam met Next.js: 95+ PageSpeed, SEO inbegrepen, vaste prijs vanaf €1.950, 100% eigenaarschap van de code.",
+                  "Maatwerk websites voor zzp'ers en mkb in Rotterdam en omgeving, met aandacht voor techniek, snelheid, gebruiksvriendelijkheid en technische SEO. Vanaf € 1.950 excl. btw.",
                 provider: { "@id": "https://www.webboostpartner.nl/#organization" },
                 areaServed: [
                   { "@type": "City", name: "Rotterdam" },
@@ -103,7 +114,7 @@ export default function WebsiteRotterdamPage() {
                   "@type": "Offer",
                   priceCurrency: "EUR",
                   price: "1950",
-                  description: "Website laten maken vanaf €1.950 excl. btw",
+                  description: "Website laten maken vanaf € 1.950 excl. btw",
                 },
               },
               {
@@ -128,11 +139,16 @@ export default function WebsiteRotterdamPage() {
           </p>
 
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            Website laten maken in <span className="text-brand italic">Rotterdam</span>
+            Website laten maken in{" "}
+            <span className="text-brand italic">Rotterdam</span>
           </h1>
 
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Een website laten maken in Rotterdam die snel laadt, beter scoort in Google en structureel aanvragen oplevert. Ik bouw het voor je met een vaste prijs, SEO inbegrepen en nul templates.
+            Een professionele website die uw bedrijf goed presenteert,
+            prettig werkt op ieder apparaat en technisch klaar is voor
+            online groei. Ik bouw maatwerk Next.js-websites voor zzp&apos;ers
+            en mkb, met persoonlijke begeleiding, technische SEO en een
+            duidelijke vaste prijs.
           </p>
 
           {/* TL;DR Box */}
@@ -141,22 +157,31 @@ export default function WebsiteRotterdamPage() {
               Kort antwoord
             </p>
             <p className="text-base leading-relaxed text-foreground-muted font-sans">
-              Een website laten maken in Rotterdam kost bij WebBoost Partner <strong className="text-foreground font-semibold">vanaf €1.950 excl. btw</strong>. U krijgt een Next.js-website met <strong className="text-foreground font-semibold">95+ PageSpeed</strong>, SEO inbegrepen, vaste prijs en <strong className="text-foreground font-semibold">100% eigenaarschap</strong> van de code. Doorlooptijd: 3–6 weken.
+              Een website laten maken bij WebBoost Partner kan vanaf{" "}
+              <strong className="text-foreground font-semibold">
+                € 1.950 excl. btw
+              </strong>
+              . U krijgt een maatwerk Next.js-website met aandacht voor
+              <strong className="text-foreground font-semibold">
+                {" "}snelheid, technische SEO en gebruiksvriendelijkheid
+              </strong>
+              . U heeft rechtstreeks contact met mij en ontvangt vooraf
+              een duidelijke offerte met een vaste prijs.
             </p>
           </div>
 
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-4 text-sm font-medium text-foreground mb-12">
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> 95+ PageSpeed
+              <Check size={18} className="text-brand" /> Maatwerk design
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> SEO inbegrepen
+              <Check size={18} className="text-brand" /> Technische SEO
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> Vaste prijs vanaf €1.950
+              <Check size={18} className="text-brand" /> Vaste prijs vanaf € 1.950
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> Gratis adviesgesprek
+              <Check size={18} className="text-brand" /> Persoonlijk contact
             </li>
           </ul>
 
@@ -165,7 +190,7 @@ export default function WebsiteRotterdamPage() {
               href="/contact?intent=advies"
               className="inline-flex items-center justify-center gap-2 bg-brand text-white font-sans font-medium px-8 py-4 rounded-sm hover:bg-brand-hover transition-all duration-300"
             >
-              Vraag vrijblijvend adviesgesprek aan <ArrowRight size={18} />
+              Vraag vrijblijvend advies aan <ArrowRight size={18} />
             </Link>
             <Link
               href="/pakketten"
@@ -181,23 +206,32 @@ export default function WebsiteRotterdamPage() {
       <section className="bg-background-secondary py-24 sm:py-32 border-y border-border-subtle">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-5">
-            <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">Recent werk</p>
+            <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">
+              Recent werk
+            </p>
             <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight">
-              Websites die<br />presteren.
+              Websites die
+              <br />
+              presteren.
             </h2>
           </div>
           <div className="lg:col-span-7">
             <p className="text-lg leading-relaxed text-foreground-muted font-sans mb-8">
-              Van lokale dienstverleners tot high-end projecten: elke website die ik bouw
-              laadt razendsnel en is gericht op het genereren van aanvragen.
-              Zo bracht ik de laadtijd van <strong className="text-foreground font-semibold">Marley&apos;s Kraamzorg</strong> terug naar
-              een perfecte score van 100/100, wat direct leidde tot meer online aanmeldingen.
+              Van lokale dienstverleners tot gespecialiseerde projecten:
+              ik bouw websites die passen bij het bedrijf en de mensen
+              die het bedrijf wil bereiken. Bij{" "}
+              <strong className="text-foreground font-semibold">
+                Marley&apos;s Kraamzorg
+              </strong>{" "}
+              behaalde de website bijvoorbeeld een PageSpeed-score van
+              100/100 in een meting. Dat laat zien wat een zorgvuldig
+              opgebouwde en geoptimaliseerde website kan bereiken.
             </p>
             <Link
               href="/portfolio"
               className="inline-flex items-center gap-2 bg-foreground text-white px-8 py-4 font-sans font-medium text-sm rounded-sm hover:bg-foreground/90 transition-colors"
             >
-              Bekijk alle recente projecten <ArrowRight size={16} />
+              Bekijk mijn projecten <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -206,135 +240,274 @@ export default function WebsiteRotterdamPage() {
       {/* Content / Artikel */}
       <article className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-4 mb-6">Waarom een professionele website het verschil maakt</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-4 mb-6">
+            Waarom een professionele website het verschil maakt
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Uw website is vaak het eerste (en soms enige) contactmoment met een potentiële klant.
-            In minder dan drie seconden bepaalt iemand of uw bedrijf betrouwbaar en professioneel genoeg is
-            om contact mee op te nemen.
+            Uw website is vaak het eerste contactmoment met een potentiële
+            klant. Bezoekers willen snel begrijpen wat u aanbiedt, voor wie
+            u werkt en waarom ze bij uw bedrijf moeten zijn. Een duidelijke
+            presentatie en prettige gebruikerservaring helpen om vertrouwen
+            op te bouwen.
           </p>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een trage of onduidelijke website kost u aanvragen. Een snelle, conversiegerichte website
-            levert ze op. Goed <strong className="text-foreground font-semibold">webdesign Rotterdam</strong> is daarom geen kostenpost,
-            maar een investering die direct bijdraagt aan meer leads en omzet.
+            Een trage, onduidelijke of verouderde website kan bezoekers
+            onzeker maken. Een professionele website brengt uw diensten
+            helder in beeld en maakt het eenvoudig om contact op te nemen.
+            Goed{" "}
+            <strong className="text-foreground font-semibold">
+              webdesign in Rotterdam
+            </strong>{" "}
+            draait daarom niet alleen om uitstraling, maar ook om inhoud,
+            techniek en gebruiksgemak.
           </p>
-          
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg font-medium">Met een sterke website:</p>
+
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg font-medium">
+            Met een sterke website:
+          </p>
           <ul className="space-y-4 mb-10 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Bouwt u vertrouwen</strong> — bezoekers voelen direct dat u serieus bent.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Genereert u meer aanvragen</strong> — duidelijke call-to-actions en een logische structuur.</span>
-            </li>
-            <li className="flex items-start gap-3">
-              <Check className="text-brand shrink-0 mt-1" size={20} />
               <span>
-                <strong className="text-foreground font-semibold">Wordt u beter gevonden</strong> — sterke technische SEO en uitstekende{" "}
-                <Link href="/seo-rotterdam" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-                  lokale vindbaarheid
-                </Link>.
+                <strong className="text-foreground font-semibold">
+                  Bouwt u vertrouwen
+                </strong>{" "}
+                door een professionele uitstraling en heldere informatie.
               </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Bespaart u tijd</strong> — minder onderhoud, geen plugin-problemen, stabiele prestaties.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Maakt u contact eenvoudig
+                </strong>{" "}
+                met duidelijke contactmogelijkheden en logische
+                call-to-actions.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Check className="text-brand shrink-0 mt-1" size={20} />
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Vergroot u uw online vindbaarheid
+                </strong>{" "}
+                met een goede technische basis en relevante inhoud. Lees
+                meer over{" "}
+                <Link
+                  href="/seo-rotterdam"
+                  className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+                >
+                  lokale SEO
+                </Link>
+                .
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Check className="text-brand shrink-0 mt-1" size={20} />
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Bespaart u tijd
+                </strong>{" "}
+                doordat bezoekers zelf snel de juiste informatie en
+                antwoorden kunnen vinden.
+              </span>
             </li>
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">Wat u krijgt bij WebBoost Partner</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">
+            Wat u krijgt bij WebBoost Partner
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Elke website die ik bouw is een compleet digitaal fundament: strategie, design,
-            techniek en vindbaarheid in één. Geen half werk, geen open eindjes.
+            Ik bouw iedere website met aandacht voor strategie, ontwerp,
+            techniek en vindbaarheid. Het resultaat is een maatwerk website
+            die aansluit bij uw onderneming en een stevige basis biedt om
+            online verder te groeien.
           </p>
           <ul className="space-y-4 mb-10 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Maatwerk design</strong> — geen templates, maar een unieke uitstraling die past bij uw merk en doelgroep.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Maatwerk design
+                </strong>{" "}
+                Geen standaardtemplate, maar een ontwerp dat past bij uw
+                bedrijf, merk en doelgroep.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">95+ PageSpeed score</strong> — pagina&apos;s laden in minder dan 2 seconden, ook op mobiel.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Aandacht voor snelheid
+                </strong>{" "}
+                Ik optimaliseer de website voor snelle laadtijden en goede
+                prestaties op mobiel en desktop.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Technische SEO inbegrepen</strong> — schema markup, semantische HTML, sitemap en Core Web Vitals optimaal.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Technische SEO inbegrepen
+                </strong>{" "}
+                Een goede paginastructuur, metadata, semantische HTML,
+                sitemap en aandacht voor Core Web Vitals.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Conversiegerichte structuur</strong> — elke pagina en knop is gericht op het genereren van aanvragen.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Logische en gebruiksvriendelijke structuur
+                </strong>{" "}
+                Bezoekers vinden eenvoudig de informatie die ze zoeken
+                en weten hoe ze contact kunnen opnemen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Volledig responsief</strong> — perfecte weergave op telefoon, tablet en desktop.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Volledig responsief
+                </strong>{" "}
+                De website wordt geschikt gemaakt voor telefoons, tablets
+                en desktops.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Vaste prijs vooraf</strong> — u weet precies waar u aan toe bent, zonder verrassingen achteraf.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Vaste prijs vooraf
+                </strong>{" "}
+                U ontvangt vooraf een duidelijke offerte, zodat u weet
+                welke werkzaamheden en kosten u kunt verwachten.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Direct contact met de bouwer</strong> — u werkt direct met mij (Ron), niet met accountmanagers of freelancers.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Rechtstreeks contact met de webbouwer
+                </strong>{" "}
+                U bespreekt uw wensen direct met mij. U heeft geen
+                accountmanager of tussenpersoon.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">100% eigenaarschap</strong> — u krijgt een standalone Git-repository, geen platform lock-in.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Eigenaarschap van de broncode
+                </strong>{" "}
+                U ontvangt de broncode in een eigen Git-repository en
+                bent niet gebonden aan een gesloten websiteplatform.
+              </span>
             </li>
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">Website laten maken voor ZZP&apos;ers en MKB in Rotterdam</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">
+            Website laten maken voor zzp&apos;ers en mkb in Rotterdam
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik werk vooral voor ondernemers in Rotterdam en de directe omgeving.
-            Of u nu een aannemer bent in Capelle aan den IJssel, een coach in Hillegersberg,
-            een fysiotherapeut in Kralingen of een dienstverlener in het centrum: uw website
-            moet uw vakmanschap zichtbaar maken en nieuwe klanten opleveren.
+            Ik werk vooral voor zelfstandig ondernemers en mkb-bedrijven
+            in Rotterdam en omgeving. Of u nu een aannemer bent in Capelle
+            aan den IJssel, een coach in Hillegersberg, een fysiotherapeut
+            in Kralingen of een dienstverlener in het centrum: uw website
+            moet duidelijk maken wat u doet en waarom klanten voor uw
+            onderneming kunnen kiezen.
           </p>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik bouw websites die vandaag sterk staan én morgen eenvoudig uit te breiden zijn
-            met nieuwe diensten, extra pagina&apos;s of meerdere locaties. Zo groeit uw online aanwezigheid
-            mee met uw bedrijf.
+            Ik bouw websites die niet alleen aansluiten bij uw huidige
+            aanbod, maar ook ruimte bieden voor toekomstige uitbreidingen.
+            Denk aan nieuwe diensten, aanvullende pagina&apos;s of extra
+            werkgebieden. Zo kan uw online aanwezigheid meegroeien met
+            uw bedrijf.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">Waarom Next.js in plaats van WordPress?</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">
+            Waarom Next.js in plaats van WordPress?
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Veel websites starten op WordPress. Dat werkt prima — tot de plugins, updates en
-            beveiligingsproblemen de overhand nemen. Next.js (het framework achter sites van
-            onder andere Nike, Netflix en Notion) biedt een moderne, schone technische basis:
+            WordPress is een bekend en veelzijdig contentmanagementsysteem.
+            Voor veel websites is het een prima oplossing. Bij websites
+            met veel plugins, thema-aanpassingen en uitbreidingen kan het
+            beheer echter complexer worden. Met Next.js kan ik de techniek
+            gericht opbouwen en heb ik veel controle over de prestaties
+            en structuur.
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Sneller</strong> — geen overbodige code of trage plugins.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Controle over prestaties
+                </strong>{" "}
+                Ik kan de code en paginaopbouw gericht optimaliseren
+                voor snelle laadtijden.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Veiliger</strong> — minder aanvalsoppervlak, geen kwetsbare plugins.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Minder afhankelijkheid van plugins
+                </strong>{" "}
+                Functionaliteiten worden gericht gebouwd in plaats van
+                voor iedere uitbreiding een extra plugin te gebruiken.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Beter voor Google</strong> — volledige controle over snelheid en structuur.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Technische controle over SEO
+                </strong>{" "}
+                De paginastructuur, metadata en technische onderdelen
+                zijn nauwkeurig in te richten.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
-              <span><strong className="text-foreground font-semibold">Toekomstbestendig</strong> — klaar voor groei zonder technische schuld.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Flexibel uitbreidbaar
+                </strong>{" "}
+                De website kan worden uitgebreid met nieuwe pagina&apos;s
+                en maatwerkfunctionaliteiten.
+              </span>
             </li>
           </ul>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Voor Rotterdamse ondernemers betekent dit: een website die sneller laadt,
-            professioneler oogt en structureel meer resultaat oplevert. Dat is het verschil
-            met gemiddeld <strong className="text-foreground font-semibold">webdesign Rotterdam</strong>.
+            Next.js is niet automatisch voor iedere onderneming de beste
+            keuze. Het hangt af van uw wensen, budget en manier van werken.
+            Ik bespreek daarom vooraf welke oplossing het beste bij uw
+            situatie past. In mijn vergelijking leest u meer over{" "}
+            <Link
+              href="/nextjs-vs-wordpress"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              Next.js versus WordPress
+            </Link>
+            .
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
-            Wil je eerst de afweging maken? Lees{" "}
-            <Link href="/nextjs-vs-wordpress" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">Next.js vs WordPress</Link> of bekijk{" "}
-            <Link href="/wordpress-naar-nextjs" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">WordPress naar Next.js migratie</Link>.
+            Heeft u al een WordPress-website en wilt u overstappen? Bekijk
+            dan mijn uitleg over{" "}
+            <Link
+              href="/wordpress-naar-nextjs"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              WordPress naar Next.js migreren
+            </Link>
+            .
           </p>
 
           <div className="pt-12 border-t border-border-subtle mt-16">
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">Veelgestelde vragen</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">
+              Veelgestelde vragen over een website laten maken
+            </h2>
             <FAQ items={faqs} schemaId="website-laten-maken-rotterdam" />
           </div>
         </div>
@@ -342,9 +515,9 @@ export default function WebsiteRotterdamPage() {
 
       {/* CTA Sectie */}
       <CTASection
-        title="Klaar voor een website die klanten oplevert?"
-        subtitle="Vraag een gratis adviesgesprek aan. Ik bekijk je situatie en geef eerlijk advies — zonder verplichtingen."
-        button="Plan adviesgesprek"
+        title="Toe aan een professionele website?"
+        subtitle="Vertel mij over uw plannen. Ik denk met u mee, bekijk wat uw onderneming nodig heeft en geef eerlijk advies. Vrijblijvend en zonder verplichtingen."
+        button="Plan een vrijblijvend adviesgesprek"
         href="/contact?intent=advies"
       />
     </>
