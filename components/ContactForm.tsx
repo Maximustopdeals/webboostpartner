@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useState } from "react";
@@ -55,7 +55,7 @@ function Field({
         placeholder={placeholder}
         autoComplete={autoComplete}
         data-testid={testid}
-        className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20"
+        className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
       />
     </div>
   );
@@ -356,7 +356,7 @@ export default function ContactForm() {
                 maxLength={5000}
                 rows={4}
                 placeholder="Zijn er specifieke punten waar u benieuwd naar bent? Dan kunt u dat hier aangeven."
-                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20"
+                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
                 data-testid="field-toelichting"
               />
             </div>
@@ -397,7 +397,7 @@ export default function ContactForm() {
                 maxLength={5000}
                 rows={5}
                 placeholder="Vertel kort iets over uw bedrijf, uw website of uw plannen. Waar kan ik u bij helpen?"
-                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20"
+                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
                 data-testid="field-bericht"
               />
 
@@ -512,7 +512,7 @@ export default function ContactForm() {
               name="bron"
               defaultValue=""
               data-testid="field-bron"
-              className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/20"
+              className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
             >
               <option value="">Maak een keuze</option>
               <option value="Google">Google</option>
@@ -549,7 +549,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-base font-semibold text-white transition-all duration-300 hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-base font-semibold text-white transition-all duration-300 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "loading" ? (
             <>
@@ -574,3 +574,4 @@ export default function ContactForm() {
     </form>
   );
 }
+
