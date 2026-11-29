@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -44,7 +45,7 @@ export default function CTASection({
 
         <Link
           href={href}
-          className="inline-flex items-center gap-3 rounded-sm bg-brand-accessible px-8 py-4 font-sans text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-accessible-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
+          className="group inline-flex items-center gap-3 rounded-sm bg-brand-accessible px-8 py-4 font-sans text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-accessible-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
           data-testid="cta-button"
         >
           {button}
