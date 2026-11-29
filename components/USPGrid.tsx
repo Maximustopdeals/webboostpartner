@@ -27,7 +27,7 @@ const items: USPItem[] = [
   {
     icon: Search,
     title: "Een goede basis voor SEO",
-    desc: "Ik zorg voor een heldere paginastructuur, semantische HTML en technisch verzorgde SEO. Daarmee help ik zoekmachines uw website beter te begrijpen.",
+    desc: "Ik zorg voor een heldere paginastructuur, semantische HTML en een technisch goed ingerichte website. Daarmee help ik zoekmachines uw pagina's beter te begrijpen.",
   },
   {
     icon: TrendingUp,
@@ -46,7 +46,7 @@ const items: USPItem[] = [
   },
   {
     icon: ShieldCheck,
-    title: "Een onderhoudsvriendelijk fundament",
+    title: "Een solide technische basis",
     desc: "Ik bouw zonder onnodige plug-ins en met aandacht voor veiligheid en betrouwbaarheid. Dat beperkt afhankelijkheden en maakt het beheer overzichtelijker.",
   },
 ];
@@ -76,7 +76,7 @@ export default function USPGrid() {
           <p className="mt-6 max-w-2xl font-sans text-base leading-relaxed text-foreground-muted">
             Geen standaardoplossing, maar een website die aansluit bij uw
             onderneming. Met persoonlijke begeleiding, doordachte techniek
-            en aandacht voor ieder detail.
+            en aandacht voor gebruiksgemak.
           </p>
         </div>
 
