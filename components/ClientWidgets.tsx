@@ -1,20 +1,20 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import FloatingActions from "@/components/FloatingActions";
 import CookieBanner from "@/components/CookieBanner";
+
+const MOUNT_DELAY_MS = 2500;
 
 export default function ClientWidgets() {
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    // ✅ Wacht 2.5 seconden (of tot de browser het rustig heeft) voordat we dit laden
-    // Dit haalt de TBT omlaag omdat de main thread eerst vrij is voor de rest van de pagina
-    const timer = setTimeout(() => {
+    const timer = window.setTimeout(() => {
       setIsMounted(true);
-    }, 2500); 
+    }, MOUNT_DELAY_MS);
 
-    return () => clearTimeout(timer);
+    return () => window.clearTimeout(timer);
   }, []);
 
   if (!isMounted) return null;
