@@ -34,12 +34,12 @@ export default function FAQ({ items }: FAQProps) {
               id={buttonId}
               type="button"
               onClick={() => setOpen(isOpen ? -1 : index)}
-              className="w-full flex items-center justify-between gap-6 py-6 text-left group"
+              className="group flex w-full items-center justify-between gap-6 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               aria-expanded={isOpen}
               aria-controls={answerId}
             >
               <span
-                className={`font-sans font-medium text-lg sm:text-xl transition-colors ${
+                className={`font-sans text-lg font-medium transition-colors sm:text-xl ${
                   isOpen
                     ? "text-brand-accessible"
                     : "text-foreground group-hover:text-brand-accessible"
@@ -49,9 +49,9 @@ export default function FAQ({ items }: FAQProps) {
               </span>
 
               <span
-                className={`shrink-0 grid place-items-center w-8 h-8 rounded-full transition-all duration-300 ${
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${
                   isOpen
-                    ? "bg-brand-accessible text-white rotate-180"
+                    ? "rotate-180 bg-brand-accessible text-white"
                     : "bg-background-secondary text-foreground group-hover:bg-brand-accessible group-hover:text-white"
                 }`}
                 aria-hidden="true"
@@ -68,14 +68,18 @@ export default function FAQ({ items }: FAQProps) {
               id={answerId}
               role="region"
               aria-labelledby={buttonId}
-              className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                isOpen ? "max-h-96 opacity-100 pb-6" : "max-h-0 opacity-0"
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
               }`}
               aria-hidden={!isOpen}
               inert={!isOpen}
             >
-              <div className="text-foreground-muted font-sans leading-relaxed text-base whitespace-pre-line pr-12">
-                {item.a}
+              <div className="min-h-0 overflow-hidden">
+                <div className="whitespace-pre-line pb-6 pr-12 font-sans text-base leading-relaxed text-foreground-muted">
+                  {item.a}
+                </div>
               </div>
             </div>
           </div>
