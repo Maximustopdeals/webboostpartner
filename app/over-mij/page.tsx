@@ -1,4 +1,4 @@
-import { MapPin, Sparkles, Check } from "lucide-react";
+import { MapPin, Sparkles } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
@@ -28,14 +28,21 @@ function NextjsLogoCard() {
 }
 
 export const metadata: Metadata = {
-  title: "Over mij | Ron — Webdesign & websites Rotterdam | WebBoost Partner",
+  title: "Over mij | Ron, webbouwer in Rotterdam | WebBoost Partner",
   description:
-    "Ron, oprichter van WebBoost Partner in Rotterdam. Persoonlijk webdesign en razendsnelle websites voor ZZP en MKB. Direct contact, vaste prijs, geen bureau-gedoe.",
+    "Maak kennis met Ron van WebBoost Partner. Ik bouw snelle Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving. Persoonlijk contact en een vaste prijs.",
   alternates: { canonical: "/over-mij" },
-  keywords: ["webdesign Rotterdam", "website laten maken Rotterdam", "webbouwer Rotterdam", "Next.js specialist Rotterdam", "WebBoost Partner"],
+  keywords: [
+    "webbouwer Rotterdam",
+    "webdesign Rotterdam",
+    "website laten maken Rotterdam",
+    "Next.js specialist Rotterdam",
+    "WebBoost Partner",
+  ],
   openGraph: {
-    title: "Over mij | Ron — WebBoost Partner Rotterdam",
-    description: "Persoonlijk webdesign in Rotterdam. Direct contact met de bouwer. Snelle websites die klanten opleveren.",
+    title: "Over mij | Ron, webbouwer bij WebBoost Partner",
+    description:
+      "Maak kennis met Ron. Persoonlijk contact, maatwerk Next.js-websites en duidelijke afspraken voor ondernemers in Rotterdam en omgeving.",
     url: "https://www.webboostpartner.nl/over-mij",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -43,36 +50,40 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Over mij | Ron — WebBoost Partner Rotterdam",
-    description: "Persoonlijk webdesign in Rotterdam. Direct contact, vaste prijs, geen bureau-gedoe.",
+    title: "Over mij | Ron, webbouwer bij WebBoost Partner",
+    description:
+      "Persoonlijk contact en maatwerk Next.js-websites voor ondernemers in Rotterdam en omgeving.",
   },
 };
 
-interface FAQItem { q: string; a: string }
+interface FAQItem {
+  q: string;
+  a: string;
+}
 
 const faqs: FAQItem[] = [
   {
     q: "Wie is de oprichter van WebBoost Partner?",
-    a: "WebBoost Partner is opgericht door Ron, een webbouwer uit Rotterdam. Hij bouwt razendsnelle Next.js-websites voor ZZP en MKB. U werkt rechtstreeks met hem — geen accountmanagers of tussenpersonen.",
+    a: "Ik ben Ron, oprichter en webbouwer bij WebBoost Partner. Vanuit Rotterdam bouw ik maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven. U heeft rechtstreeks contact met mij, van het eerste gesprek tot de oplevering.",
   },
   {
     q: "Werkt WebBoost Partner landelijk of alleen in Rotterdam?",
-    a: "WebBoost Partner werkt landelijk, met het zwaartepunt in Rotterdam en omgeving (Capelle aan den IJssel, Krimpen aan den IJssel, Ridderkerk, Barendrecht, Schiedam). Kennismaken kan op locatie of online.",
+    a: "Ik werk voor ondernemers door heel Nederland, met een sterke focus op Rotterdam en omgeving. Denk aan Capelle aan den IJssel, Krimpen aan den IJssel, Ridderkerk, Barendrecht en Schiedam. Een kennismaking kan op locatie of online plaatsvinden.",
   },
   {
     q: "Wat maakt WebBoost Partner anders dan andere webbureaus?",
-    a: "Drie dingen: (1) u werkt direct met de bouwer, niet met een team of accountmanager; (2) u krijgt 100% eigenaarschap van de code (standalone Git-repository, geen platform lock-in); (3) vaste prijs vooraf, geen uurtje-factuurtje.",
+    a: "U werkt rechtstreeks met mij als webbouwer. Er zijn geen accountmanagers of onnodige tussenpersonen. Ik werk met duidelijke afspraken, een vaste prijs vooraf en lever de website op met eigenaarschap van de code. Zo houdt u de vrijheid over uw eigen website.",
   },
   {
     q: "Welke technieken gebruikt WebBoost Partner?",
-    a: "Next.js, React en TypeScript voor de frontend, met een headless CMS naar keuze (Sanity of headless WordPress). Hosting via Vercel of een eigen server. Alles gericht op snelheid (95+ PageSpeed) en SEO.",
+    a: "Ik bouw websites met Next.js, React en TypeScript. Afhankelijk van uw wensen kan ik een headless CMS zoals Sanity of headless WordPress inzetten. Voor hosting gebruik ik onder andere Vercel. Snelheid, technische SEO, veiligheid en gebruiksgemak vormen de basis van mijn werkwijze.",
   },
 ];
 
 export default function OverMijPage() {
   return (
     <>
-      {/* Person Schema - Ongewijzigd */}
+      {/* Person Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -83,13 +94,20 @@ export default function OverMijPage() {
                 "@type": "Person",
                 "@id": "https://www.webboostpartner.nl/over-mij#person",
                 name: "Ron",
-                jobTitle: "Oprichter & webbouwer",
+                jobTitle: "Oprichter en webbouwer",
                 worksFor: { "@id": "https://www.webboostpartner.nl/#organization" },
                 url: "https://www.webboostpartner.nl/over-mij",
                 image: "https://www.webboostpartner.nl/og.jpg",
                 description:
-                  "Ron is oprichter van WebBoost Partner en bouwt razendsnelle Next.js-websites voor ZZP en MKB in Rotterdam en omgeving.",
-                knowsAbout: ["Next.js", "React", "TypeScript", "SEO", "Core Web Vitals", "Webdesign"],
+                  "Ron is oprichter van WebBoost Partner en bouwt maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving.",
+                knowsAbout: [
+                  "Next.js",
+                  "React",
+                  "TypeScript",
+                  "SEO",
+                  "Core Web Vitals",
+                  "Webdesign",
+                ],
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Rotterdam",
@@ -126,28 +144,36 @@ export default function OverMijPage() {
 
             {/* Kort profiel */}
             <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle mb-10">
-              <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">Kort profiel</p>
+              <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
+                Kort profiel
+              </p>
               <p className="text-base leading-relaxed text-foreground-muted font-sans">
-                Ron is oprichter van <strong className="text-foreground font-semibold">WebBoost Partner</strong> (webboostpartner.nl), een Nederlands webbureau dat razendsnelle Next.js-websites bouwt voor ZZP en MKB in Rotterdam. Hij werkt bewust kleinschalig: u werkt direct met de bouwer, krijgt 100% eigenaarschap van de code en een vaste prijs vooraf.
+                Ik ben Ron, oprichter van{" "}
+                <strong className="text-foreground font-semibold">WebBoost Partner</strong>.
+                Ik bouw maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven.
+                Daarbij werk ik bewust kleinschalig: u heeft rechtstreeks contact
+                met mij, krijgt vooraf duidelijkheid over de kosten en behoudt
+                het eigenaarschap van uw website.
               </p>
             </div>
 
             <div className="space-y-6 text-lg sm:text-xl max-w-2xl leading-relaxed text-foreground-muted font-sans">
               <p>
-                Ik ben Ron, oprichter van WebBoost Partner. Ik bouw websites die
-                snel laden, beter scoren in Google en ondernemers helpen aan meer
-                aanvragen zonder jargon en zonder bureau-gedoe.
+                Ik bouw websites die snel laden, technisch goed zijn opgebouwd
+                en bijdragen aan uw online vindbaarheid. Daarbij kijk ik niet
+                alleen naar het ontwerp, maar ook naar gebruiksgemak,
+                technische SEO en het doel van uw website.
               </p>
               <p>
-                Wat begon als hobby naast mijn baan, groeide uit tot een
-                specialisme. Inmiddels heb ik meerdere projecten gebouwd voor
-                echte ondernemers: van schoonmaakbedrijven en rijscholen tot
-                zorgprofessionals.
+                Wat begon als een hobby naast mijn baan, groeide uit tot een
+                specialisme. Inmiddels heb ik websites gebouwd voor
+                uiteenlopende ondernemers, van schoonmaakbedrijven en
+                rijscholen tot zorgprofessionals.
               </p>
               <p>
-                Ik werk bewust kleinschalig. Geen accountmanagers, geen grote
-                teams <strong className="text-foreground font-semibold">u werkt rechtstreeks met mij</strong>. Duidelijk,
-                eerlijk en persoonlijk.
+                Ik werk bewust kleinschalig. U heeft rechtstreeks contact met
+                mij als webbouwer. Dat betekent korte lijnen, persoonlijk
+                advies en duidelijke afspraken, zonder onnodige tussenpersonen.
               </p>
             </div>
           </div>
@@ -173,9 +199,18 @@ export default function OverMijPage() {
       <section className="bg-background-secondary py-24 sm:py-32 border-y border-border-subtle">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-3 gap-8">
           {[
-            { title: "95+ PageSpeed", desc: "Websites die sneller laden dan 95% van alle sites — ook op mobiel." },
-            { title: "SEO vanaf de basis", desc: "Technische SEO en lokale vindbaarheid standaard meegenomen." },
-            { title: "Direct contact", desc: "U sparrt met mij, niet met een tussenpersoon of groot team." },
+            {
+              title: "Focus op snelheid",
+              desc: "Ik bouw websites met aandacht voor laadtijd, prestaties en een prettige ervaring op mobiel.",
+            },
+            {
+              title: "SEO vanaf de basis",
+              desc: "Technische SEO en lokale vindbaarheid neem ik vanaf het begin mee in de opbouw van uw website.",
+            },
+            {
+              title: "Direct contact",
+              desc: "U heeft rechtstreeks contact met mij als webbouwer, van kennismaking tot oplevering.",
+            },
           ].map((item, i) => (
             <div key={i} className="bg-background border border-border-subtle p-8 rounded-sm shadow-soft">
               <Sparkles className="text-brand mb-5" size={24} />
@@ -189,45 +224,72 @@ export default function OverMijPage() {
       {/* STORY / ARTIKEL */}
       <article className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-4 mb-6">Waarom ik WebBoost Partner ben gestart</h2>
+
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-4 mb-6">
+            Waarom ik WebBoost Partner ben gestart
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Jarenlang bouwde ik WordPress-websites. Dat werkt prima tot
-            ondernemers tegen dezelfde problemen aanlopen: trage laadtijden,
-            plugins die vastlopen, en SEO die stagneert. Een website hoort geen
-            bron van stress te zijn, maar een tool die klanten oplevert.
+            Jarenlang bouwde ik websites met WordPress. Dat platform biedt veel
+            mogelijkheden, maar ik merkte ook dat websites door een combinatie
+            van thema's en plugins soms onnodig complex worden. Denk aan
+            afhankelijkheden, extra onderhoud en prestaties die aandacht vragen.
+            Ik wilde een aanpak waarbij snelheid, overzicht en technische
+            kwaliteit vanaf het begin centraal staan.
           </p>
           <p className="text-foreground-muted leading-relaxed mb-10 text-lg">
-            Daarom bouw ik nu op een moderne, schone basis. Snel, veilig en
-            onderhoudsarm. Voor u betekent dat: een site die professioneel oogt,
-            prettig werkt voor bezoekers en beter presteert in Google.
+            Daarom richt ik mij op Next.js. Met deze moderne techniek kan ik
+            websites op maat bouwen, met veel controle over de code en de
+            prestaties. Voor u betekent dat een professionele website die
+            prettig werkt voor bezoekers en technisch klaar is om verder te
+            groeien.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Hoe we samenwerken</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Zo werk ik met u samen
+          </h2>
           <ul className="space-y-6 mb-12 text-foreground-muted text-lg font-sans">
             <li className="flex items-start gap-4">
               <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">1</span>
-              <span><strong className="text-foreground font-semibold">Kennismaking</strong> — We bespreken uw bedrijf, doelgroep en doelen. U krijgt een helder voorstel met vaste prijs.</span>
+              <span>
+                <strong className="text-foreground font-semibold">Kennismaking</strong>{" "}
+                Ik bespreek met u uw bedrijf, doelgroep en plannen. Op basis
+                daarvan ontvangt u een helder voorstel met een vaste prijs.
+              </span>
             </li>
             <li className="flex items-start gap-4">
               <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">2</span>
-              <span><strong className="text-foreground font-semibold">Design</strong> — Een uniek ontwerp dat past bij uw merk en is ingericht op conversie. Geen templates.</span>
+              <span>
+                <strong className="text-foreground font-semibold">Ontwerp</strong>{" "}
+                Ik maak een ontwerp dat aansluit bij uw onderneming, uw
+                uitstraling en de verwachtingen van uw bezoekers.
+              </span>
             </li>
             <li className="flex items-start gap-4">
               <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">3</span>
-              <span><strong className="text-foreground font-semibold">Bouw</strong> — De website wordt strak opgebouwd, met snelheid en vindbaarheid als uitgangspunt.</span>
+              <span>
+                <strong className="text-foreground font-semibold">Bouw</strong>{" "}
+                Ik bouw uw website op met aandacht voor snelheid, technische
+                SEO, veiligheid en gebruiksgemak.
+              </span>
             </li>
             <li className="flex items-start gap-4">
               <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">4</span>
-              <span><strong className="text-foreground font-semibold">Live &amp; nazorg</strong> — Na controle zetten we de site live. Ook daarna kunt u bij mij terecht.</span>
+              <span>
+                <strong className="text-foreground font-semibold">Livegang en nazorg</strong>{" "}
+                Na een zorgvuldige controle zet ik uw website live. Ook na de
+                oplevering kunt u bij mij terecht voor vragen en ondersteuning.
+              </span>
             </li>
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Werkgebied</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Mijn werkgebied
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-8 text-lg">
-            Ik werk landelijk, maar het zwaartepunt ligt in Rotterdam en
-            omgeving. Lokaal schakelen werkt het prettigst: ik begrijp uw markt
-            en concurrentie. Kennismaken kan op locatie of online.
+            Ik werk voor ondernemers door heel Nederland. Mijn focus ligt op
+            Rotterdam en omliggende plaatsen. Door mijn regionale betrokkenheid
+            kan ik goed inspelen op de wensen van ondernemers in deze omgeving.
+            Een kennismaking kan bij u op locatie of eenvoudig online.
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -245,7 +307,9 @@ export default function OverMijPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">Recent werk</p>
+              <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">
+                Recent werk
+              </p>
               <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight">
                 Projecten die <span className="text-brand italic">presteren</span>
               </h2>
@@ -270,8 +334,12 @@ export default function OverMijPage() {
       <section className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl sm:text-5xl text-foreground mb-4">Veelgestelde vragen</h2>
-            <p className="text-foreground-muted font-sans">Alles wat je wilt weten over samenwerken met WebBoost Partner.</p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-foreground mb-4">
+              Veelgestelde vragen
+            </h2>
+            <p className="text-foreground-muted font-sans">
+              Wat wilt u weten over mij, mijn werkwijze of WebBoost Partner?
+            </p>
           </div>
           <FAQ items={faqs} schemaId="over-mij" />
         </div>
@@ -279,9 +347,9 @@ export default function OverMijPage() {
 
       {/* CTA Sectie */}
       <CTASection
-        title="Laten we kennismaken"
-        subtitle="Vrijblijvend sparren op locatie of online? Vertel waar u staat — ik luister en geef eerlijk advies."
-        button="Plan adviesgesprek"
+        title="Kennismaken met mij?"
+        subtitle="Vrijblijvend kennismaken op locatie of online? Vertel mij over uw plannen. Ik luister, denk met u mee en geef eerlijk advies."
+        button="Plan een adviesgesprek"
         href="/contact?intent=advies"
       />
     </>
