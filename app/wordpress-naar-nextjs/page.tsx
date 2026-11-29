@@ -5,14 +5,23 @@ import FAQ from "@/components/FAQ";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "WordPress naar Next.js migratie | Behoud rankings, 10x sneller | WebBoost Partner",
+  title: "WordPress naar Next.js migreren | WebBoost Partner",
   description:
-    "Veilig overstappen van WordPress naar Next.js zonder verlies van Google-posities. Bliksemsnelle laadtijden, minder onderhoud en een stabiele website. Migratie vanaf €1.495.",
+    "Overstappen van WordPress naar Next.js? Ontdek hoe ik uw website zorgvuldig migreer met aandacht voor SEO, snelheid, redirects en behoud van content.",
   alternates: { canonical: "/wordpress-naar-nextjs" },
-  keywords: ["WordPress naar Next.js", "WordPress migratie", "website migratie", "WordPress alternatief", "trage WordPress website", "Next.js migratie", "WordPress naar moderne website"],
+  keywords: [
+    "WordPress naar Next.js",
+    "WordPress migratie",
+    "website migratie",
+    "WordPress alternatief",
+    "trage WordPress website",
+    "Next.js migratie",
+    "WordPress naar moderne website",
+  ],
   openGraph: {
-    title: "WordPress naar Next.js migratie | Rankings behouden, site 10x sneller",
-    description: "Overstappen van WordPress zonder SEO-verlies. Sneller, veiliger, minder onderhoud. Vaste prijs, gratis migratie-analyse.",
+    title: "WordPress naar Next.js migreren | WebBoost Partner",
+    description:
+      "Ontdek de voordelen van een overstap van WordPress naar Next.js. Persoonlijke begeleiding, aandacht voor SEO en een zorgvuldig migratietraject.",
     url: "https://www.webboostpartner.nl/wordpress-naar-nextjs",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -20,44 +29,48 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "WordPress naar Next.js migratie | Rankings behouden",
-    description: "Veilig overstappen. Bliksemsnel, minder onderhoud, Google-posities behouden. Gratis analyse.",
+    title: "WordPress naar Next.js migreren | WebBoost Partner",
+    description:
+      "Een zorgvuldige overstap van WordPress naar Next.js, met aandacht voor snelheid, SEO en behoud van content.",
   },
 };
 
-interface FAQItem { q: string; a: string }
+interface FAQItem {
+  q: string;
+  a: string;
+}
 
 const faqs: FAQItem[] = [
   {
     q: "Verlies ik mijn posities in Google tijdens de migratie?",
-    a: "Nee, mits de migratie zorgvuldig wordt uitgevoerd. Bestaande URL's, metadata en interne links worden in kaart gebracht. Waar nodig richten we 301-redirects in. In de praktijk stijgen websites vaak in ranking na een migratie dankzij de veel betere laadsnelheid en schone code.",
+    a: "Een migratie brengt altijd een zeker SEO-risico met zich mee. Ik beperk dat risico door bestaande URL's, metadata, content en interne links vooraf in kaart te brengen. Waar nodig stel ik 301-redirects in en controleer ik de nieuwe website na de livegang. Een gelijkblijvende positie of stijging kan ik niet garanderen, maar een zorgvuldige aanpak helpt onnodig verlies van vindbaarheid te voorkomen.",
   },
   {
     q: "Wat gebeurt er met mijn teksten, blogs en afbeeldingen?",
-    a: "Al uw content wordt volledig overgezet. U kunt WordPress houden als 'headless' CMS (u werkt zoals u gewend bent), of overstappen naar een moderner, onderhoudsarm systeem. Dat kiezen we samen.",
+    a: "Bestaande teksten, blogs en afbeeldingen neem ik mee in het migratieplan. Afhankelijk van uw wensen kan WordPress als headless CMS behouden blijven. U blijft dan uw vertrouwde omgeving gebruiken voor contentbeheer, terwijl Next.js de website aan de voorkant verzorgt. Een ander CMS is eveneens mogelijk.",
   },
   {
     q: "Hoe lang duurt een migratie?",
-    a: "Voor een gemiddelde MKB-website duurt het 2 tot 4 weken. Grotere sites met veel pagina's of maatwerk krijgen vooraf een heldere planning.",
+    a: "Een gemiddeld migratietraject duurt ongeveer 2 tot 4 weken. De planning hangt af van het aantal pagina's, de hoeveelheid content, bestaande functionaliteiten en eventuele koppelingen. Vooraf ontvangt u een duidelijke planning.",
   },
   {
     q: "Wat kost een WordPress naar Next.js migratie?",
-    a: "Migraties starten vanaf €1.495 excl. btw. De exacte prijs hangt af van de omvang van uw huidige site. U krijgt altijd vooraf een vaste prijsopgave — geen verrassingen.",
+    a: "Een migratie start vanaf € 1.495 excl. btw. De uiteindelijke prijs hangt af van de omvang van uw website, de gewenste functionaliteiten en de complexiteit van de bestaande omgeving. Na beoordeling ontvangt u vooraf een duidelijke offerte met een vaste prijs.",
   },
   {
     q: "Kan ik na de migratie zelf content aanpassen?",
-    a: "Ja. We koppelen een gebruiksvriendelijk CMS. U past teksten, afbeeldingen en blogs zelf aan — zonder plugin-updates of technische risico's.",
+    a: "Ja. Ik kan een gebruiksvriendelijk CMS koppelen waarmee u zelf teksten, afbeeldingen en blogs aanpast. WordPress kan hiervoor ook behouden blijven als headless CMS. De keuze hangt af van uw wensen en de manier waarop u uw website wilt beheren.",
   },
   {
     q: "Ik ken Next.js niet. Is dat een probleem?",
-    a: "Nee. U hoeft er niets van te weten. Next.js is de techniek achter de schermen (gebruikt door o.a. Nike en Netflix). U merkt vooral: de site is sneller, stabieler en veiliger. Het beheer blijft eenvoudig.",
+    a: "Nee. U hoeft geen technische kennis van Next.js te hebben. Ik verzorg de technische opbouw en bespreek vooraf hoe u uw content kunt beheren. U kunt zich richten op uw onderneming, terwijl de techniek achter uw website goed wordt ingericht.",
   },
 ];
 
 export default function WordPressNaarNextjsPage() {
   return (
     <>
-      {/* Schema - Ongewijzigd */}
+      {/* SCHEMA */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -68,11 +81,18 @@ export default function WordPressNaarNextjsPage() {
                 "@type": "WebPage",
                 "@id": "https://www.webboostpartner.nl/wordpress-naar-nextjs#webpage",
                 url: "https://www.webboostpartner.nl/wordpress-naar-nextjs",
-                name: "WordPress naar Next.js migratie | Behoud rankings, 10x sneller",
-                description: "Veilig overstappen van WordPress naar Next.js zonder verlies van Google-posities. Sneller, veiliger, minder onderhoud.",
-                isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
-                about: { "@id": "https://www.webboostpartner.nl/#organization" },
-                author: { "@id": "https://www.webboostpartner.nl/over-mij#person" },
+                name: "WordPress naar Next.js migreren | WebBoost Partner",
+                description:
+                  "Persoonlijke begeleiding bij de overstap van WordPress naar Next.js, met aandacht voor SEO, snelheid, redirects en behoud van content.",
+                isPartOf: {
+                  "@id": "https://www.webboostpartner.nl/#website",
+                },
+                about: {
+                  "@id": "https://www.webboostpartner.nl/#organization",
+                },
+                author: {
+                  "@id": "https://www.webboostpartner.nl/over-mij#person",
+                },
                 inLanguage: "nl-NL",
               },
               {
@@ -80,8 +100,11 @@ export default function WordPressNaarNextjsPage() {
                 "@id": "https://www.webboostpartner.nl/wordpress-naar-nextjs#service",
                 name: "WordPress naar Next.js migratie",
                 serviceType: "Website-migratie",
-                description: "Veilige website-migratie van WordPress naar Next.js met behoud van SEO-posities, 301-redirects en vaste prijs vanaf €1.495.",
-                provider: { "@id": "https://www.webboostpartner.nl/#organization" },
+                description:
+                  "Website-migratie van WordPress naar Next.js met aandacht voor SEO, URL-structuur, 301-redirects, content en prestaties.",
+                provider: {
+                  "@id": "https://www.webboostpartner.nl/#organization",
+                },
                 areaServed: [
                   { "@type": "City", name: "Rotterdam" },
                   { "@type": "Country", name: "Nederland" },
@@ -90,7 +113,8 @@ export default function WordPressNaarNextjsPage() {
                   "@type": "Offer",
                   priceCurrency: "EUR",
                   price: "1495",
-                  description: "WordPress naar Next.js migratie vanaf €1.495 excl. btw",
+                  description:
+                    "WordPress naar Next.js migratie vanaf € 1.495 excl. btw",
                 },
               },
             ],
@@ -104,37 +128,59 @@ export default function WordPressNaarNextjsPage() {
           <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
             WordPress naar Next.js
           </p>
+
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            WordPress naar <span className="text-brand italic">Next.js</span> migratie
+            WordPress naar{" "}
+            <span className="text-brand italic">Next.js</span> migreren
           </h1>
+
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Is uw WordPress-site traag op mobiel, lastig bij te houden of stagneert de
-            vindbaarheid? Een migratie naar een moderne website lost dat op:{" "}
-            <strong className="text-foreground font-semibold">sneller, veiliger en beter vindbaar</strong> — met behoud van uw
-            Google-posities. U hoeft niets van de techniek te weten; u merkt vooral het
-            resultaat.
+            Is uw WordPress-website traag, lastig te onderhouden of blijft de
+            online groei achter? Dan kan een overstap naar Next.js interessant
+            zijn. Ik bouw uw website opnieuw op met aandacht voor{" "}
+            <strong className="text-foreground font-semibold">
+              snelheid, technische SEO en gebruiksgemak
+            </strong>
+            . Daarbij besteed ik extra aandacht aan uw bestaande content,
+            URL-structuur en vindbaarheid in Google.
           </p>
 
           {/* TL;DR */}
           <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl mb-10">
-            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">Kort antwoord</p>
+            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
+              Kort antwoord
+            </p>
             <p className="text-base leading-relaxed text-foreground-muted font-sans">
-              Een migratie van WordPress naar Next.js kost bij WebBoost Partner <strong className="text-foreground font-semibold">vanaf €1.495 excl. btw</strong>, duurt <strong className="text-foreground font-semibold">2–4 weken</strong> en behoudt je Google-posities via 301-redirects. Je site wordt 10x sneller, heeft geen plugin-onderhoud meer en je behoudt <strong className="text-foreground font-semibold">100% eigenaarschap</strong> van de code.
+              Een migratie van WordPress naar Next.js start bij WebBoost Partner
+              vanaf{" "}
+              <strong className="text-foreground font-semibold">
+                € 1.495 excl. btw
+              </strong>{" "}
+              en duurt gemiddeld{" "}
+              <strong className="text-foreground font-semibold">
+                2 tot 4 weken
+              </strong>
+              . Ik verzorg de technische overstap, met aandacht voor bestaande
+              Google-posities, content en 301-redirects. U behoudt bovendien{" "}
+              <strong className="text-foreground font-semibold">
+                100% eigenaarschap van de opgeleverde code
+              </strong>
+              .
             </p>
           </div>
 
           <ul className="flex flex-wrap items-center gap-x-8 gap-y-4 text-sm font-medium text-foreground mb-12">
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> Rankings behouden
+              <Check size={18} className="text-brand" /> Aandacht voor SEO
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> 95+ PageSpeed
+              <Check size={18} className="text-brand" /> Focus op snelheid
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> Vanaf €1.495
+              <Check size={18} className="text-brand" /> Vanaf € 1.495
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> Gratis analyse
+              <Check size={18} className="text-brand" /> Persoonlijke analyse
             </li>
           </ul>
 
@@ -158,211 +204,457 @@ export default function WordPressNaarNextjsPage() {
       {/* CONTENT / ARTIKEL */}
       <article className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          
           <p className="text-sm font-sans text-foreground-muted mb-10">
             Geschreven door{" "}
-            <Link href="/over-mij" className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-              Ron — WebBoost Partner
+            <Link
+              href="/over-mij"
+              className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              Ron, WebBoost Partner
             </Link>
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Herkent u dit bij uw WordPress-website?</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Herkent u deze problemen bij uw WordPress-website?
+          </h2>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            WordPress is een sterk systeem en heeft miljoenen websites groot gemaakt.
-            Maar naarmate een bedrijf groeit, komen dezelfde problemen terug:
+            WordPress is een veelzijdig en veelgebruikt websiteplatform. Toch
+            kunnen bepaalde websites na verloop van tijd steeds meer onderhoud
+            vragen of tegen technische beperkingen aanlopen. Bijvoorbeeld:
           </p>
+
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">De site wordt trager</strong> — vooral op de telefoon. Bezoekers haken af.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  De website wordt trager
+                </strong>{" "}
+                Vooral op mobiele apparaten kan een zware website voor een
+                minder prettige bezoekerservaring zorgen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Updates en plugins kosten tijd en stress</strong> — of iets gaat kapot na een update.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Updates en plugins vragen aandacht
+                </strong>{" "}
+                Updates moeten regelmatig worden uitgevoerd en kunnen soms
+                problemen met andere onderdelen veroorzaken.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Onderhoud en beveiliging blijven terugkomen</strong> — structureel budget en aandacht.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Onderhoud en beveiliging kosten tijd
+                </strong>{" "}
+                Een WordPress-website vraagt om regelmatige controle van
+                software, plugins en beveiligingsinstellingen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Google-posities stagneren</strong> — de mobiele ervaring en Core Web Vitals zijn niet sterk genoeg.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  De online vindbaarheid blijft achter
+                </strong>{" "}
+                Technische beperkingen, trage pagina&apos;s of een minder goede
+                mobiele ervaring kunnen de prestaties van uw website
+                beïnvloeden.
+              </span>
             </li>
           </ul>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een migratie is dan geen technische hobby, maar een{" "}
-            <strong className="text-foreground font-semibold">strategische keuze</strong>: meer aanvragen, minder gedoe, een
-            website die meegroeit.
+            Een overstap naar Next.js kan dan een verstandige investering zijn.
+            Niet omdat WordPress per definitie slecht is, maar omdat een andere
+            technische basis beter kan aansluiten op de eisen en plannen van uw
+            onderneming.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Wat levert de overstap u op?</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Wat levert de overstap naar Next.js op?
+          </h2>
+
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Merkbaar sneller</strong> — pagina&apos;s laden in minder dan een seconde. Minder afhakers, meer conversie.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Snelle laadtijden
+                </strong>{" "}
+                Next.js biedt veel mogelijkheden om pagina&apos;s, afbeeldingen
+                en andere onderdelen efficiënt te laden.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Sterkere positie in Google</strong> — betere scores op de factoren die Google meet (snelheid, stabiliteit, mobiel).</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Een sterke technische SEO-basis
+                </strong>{" "}
+                Ik richt onder andere metadata, interne links, structured data
+                en technische indexeerbaarheid zorgvuldig in.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Minder onderhoud</strong> — geen wekelijkse plugin-updates of onverwachte crashes.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Minder afhankelijkheid van plugins
+                </strong>{" "}
+                Functionaliteiten worden gericht opgebouwd, waardoor minder
+                losse WordPress-plugins nodig zijn.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Veiliger</strong> — geen openbare inlogpagina&apos;s die constant aangevallen worden.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Meer controle over de techniek
+                </strong>{" "}
+                De website wordt opgebouwd met moderne technologie en een
+                overzichtelijke codebasis.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Professionele uitstraling</strong> — maatwerk design, geen standaard thema.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Een ontwerp op maat
+                </strong>{" "}
+                Geen afhankelijkheid van een standaard WordPress-thema, maar
+                een website die aansluit op uw onderneming en doelgroep.
+              </span>
             </li>
           </ul>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Next.js is de techniek achter sites van onder andere Nike, Netflix en
-            Notion. U hoeft die naam niet te onthouden: u merkt vooral dat de site
-            sneller en rustiger aanvoelt.
+            De uiteindelijke prestaties zijn afhankelijk van de technische
+            uitwerking, hosting, content en optimalisatie. Daarom besteed ik
+            tijdens de bouw aandacht aan zowel de techniek als de
+            gebruikerservaring.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Uw Google-posities blijven behouden</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Uw Google-posities tijdens de migratie
+          </h2>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            De belangrijkste vraag: <em className="italic">&quot;Verlies ik mijn rankings?&quot;</em> Het antwoord
-            is: <strong className="text-foreground font-semibold">nee</strong>, als de migratie goed wordt gedaan. Dit doen we standaard:
+            Een belangrijke vraag bij een website-migratie is:{" "}
+            <em className="italic">
+              &quot;Wat gebeurt er met mijn vindbaarheid in Google?&quot;
+            </em>{" "}
+            Een overstap naar een ander platform kan invloed hebben op uw
+            posities. Daarom behandel ik SEO als een vast onderdeel van het
+            migratietraject.
           </p>
+
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">URL-mapping + 301-redirects</strong> — oude links blijven werken en geven hun waarde door.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  URL-mapping en 301-redirects
+                </strong>{" "}
+                Ik breng bestaande URL&apos;s in kaart en stel redirects in
+                wanneer pagina-adressen veranderen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Metadata meenemen</strong> — titles, descriptions, headings en alt-teksten verhuizen mee.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Metadata en content behouden
+                </strong>{" "}
+                Bestaande paginatitels, metabeschrijvingen, koppen en relevante
+                content neem ik mee in de nieuwe website.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Schema / structured data</strong> — opnieuw en beter ingericht.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Structured data controleren
+                </strong>{" "}
+                Ik controleer bestaande gestructureerde gegevens en richt deze
+                waar nodig opnieuw in.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Direct na livegang</strong> — nieuwe sitemap indienen in Google Search Console en de crawl in de gaten houden.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Controle na livegang
+                </strong>{" "}
+                Ik dien de nieuwe sitemap in bij Google Search Console en
+                controleer de indexering en eventuele fouten.
+              </span>
             </li>
           </ul>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            In de praktijk zien we vaak dat rankings na een paar weken{" "}
-            <strong className="text-foreground font-semibold">stijgen</strong>, juist door de betere snelheid en schonere techniek.
+            Een zorgvuldige migratie verkleint het risico op onnodig verlies van
+            vindbaarheid. Toch kan niemand vooraf garanderen dat alle
+            Google-posities gelijk blijven. Daarom is controle na de livegang
+            belangrijk.
           </p>
 
-          {/* Snelheidstabel */}
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Snelheid: voor en na</h2>
-          <p className="text-foreground-muted leading-relaxed mb-8 text-lg">Gemiddelde resultaten na een migratie van WordPress naar Next.js:</p>
-          
+          {/* SNELHEIDSTABEL */}
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            WordPress en Next.js: verschil in prestaties
+          </h2>
+
+          <p className="text-foreground-muted leading-relaxed mb-8 text-lg">
+            De prestaties van een website hangen af van de technische
+            uitvoering. Onderstaande vergelijking laat zien waar de verschillen
+            in mogelijkheden liggen.
+          </p>
+
           <div className="overflow-x-auto border border-border-subtle rounded-sm shadow-soft mb-8">
             <table className="w-full text-sm font-sans">
               <thead>
                 <tr className="bg-background-secondary text-foreground border-b border-border-subtle">
-                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs">Metric</th>
-                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs">Voor (WordPress)</th>
-                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs text-brand">Na (Next.js)</th>
+                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs">
+                    Onderdeel
+                  </th>
+                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs">
+                    WordPress
+                  </th>
+                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs text-brand">
+                    Next.js
+                  </th>
                 </tr>
               </thead>
               <tbody className="text-foreground-muted">
                 <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">Mobiele laadtijd (LCP)</td>
-                  <td className="p-4 sm:p-5">3,4s</td>
-                  <td className="p-4 sm:p-5 text-brand font-semibold">0,8s</td>
+                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
+                    Laadtijd
+                  </td>
+                  <td className="p-4 sm:p-5">
+                    Afhankelijk van thema, plugins en hosting
+                  </td>
+                  <td className="p-4 sm:p-5 text-brand font-semibold">
+                    Veel controle over optimalisatie
+                  </td>
                 </tr>
                 <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">Google PageSpeed</td>
-                  <td className="p-4 sm:p-5">52/100</td>
-                  <td className="p-4 sm:p-5 text-brand font-semibold">95+/100</td>
+                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
+                    Technische SEO
+                  </td>
+                  <td className="p-4 sm:p-5">
+                    Afhankelijk van instellingen en plugins
+                  </td>
+                  <td className="p-4 sm:p-5 text-brand font-semibold">
+                    Direct in de code in te richten
+                  </td>
+                </tr>
+                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
+                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
+                    Onderhoud
+                  </td>
+                  <td className="p-4 sm:p-5">
+                    Regelmatige updates van software en plugins
+                  </td>
+                  <td className="p-4 sm:p-5 text-brand font-semibold">
+                    Minder afhankelijkheid van plugins
+                  </td>
                 </tr>
                 <tr className="hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">Eerste serverreactie (TTFB)</td>
-                  <td className="p-4 sm:p-5">1,8s</td>
-                  <td className="p-4 sm:p-5 text-brand font-semibold">0,1s</td>
+                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
+                    Uitbreidbaarheid
+                  </td>
+                  <td className="p-4 sm:p-5">
+                    Via thema&apos;s, plugins en maatwerk
+                  </td>
+                  <td className="p-4 sm:p-5 text-brand font-semibold">
+                    Flexibel maatwerk in de code
+                  </td>
                 </tr>
               </tbody>
             </table>
           </div>
+
           <p className="text-sm text-foreground-muted leading-relaxed mb-10">
-            Lees hoe Google{" "}
-            <a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener noreferrer" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
+            Lees ook hoe Google{" "}
+            <a
+              href="https://developers.google.com/search/docs/appearance/core-web-vitals"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
               Core Web Vitals meet
             </a>{" "}
-            en waarom dit direct invloed heeft op je ranking.
+            en welke rol deze meetwaarden spelen bij de gebruikerservaring.
           </p>
 
-          {/* Wanneer géén goed idee */}
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Wanneer is deze migratie géén goed idee?</h2>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">Eerlijk advies hoort erbij. Een migratie is niet voor iedereen de juiste stap:</p>
+          {/* WANNEER GEEN GOED IDEE */}
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Wanneer is een migratie geen goede keuze?
+          </h2>
+
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Een overstap naar Next.js is niet voor iedere website noodzakelijk.
+            Soms is het verstandiger om de bestaande WordPress-website te
+            verbeteren.
+          </p>
+
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Je website is net nieuw</strong> (jonger dan 1 jaar) en presteert nog prima.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Uw website is relatief nieuw
+                </strong>{" "}
+                en presteert technisch en inhoudelijk al naar behoren.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Je hebt een kleine statische site</strong> zonder groeiproblemen of trage laadtijden.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  U heeft een eenvoudige website
+                </strong>{" "}
+                zonder problemen met snelheid, onderhoud of uitbreidbaarheid.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Je budget ligt onder €1.495</strong> — dan is een migratie niet realistisch.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Uw budget is beperkt
+                </strong>{" "}
+                en een migratie past op dit moment niet binnen uw financiële
+                mogelijkheden.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Je gebruikt specifieke WordPress-plugins</strong> die essentieel zijn en niet eenvoudig te vervangen zijn.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  U bent afhankelijk van specifieke WordPress-functionaliteiten
+                </strong>{" "}
+                die niet eenvoudig te vervangen zijn.
+              </span>
             </li>
           </ul>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            In die gevallen is het verstandiger om je WordPress-site te optimaliseren
-            in plaats van te migreren. Ik zeg dat liever vooraf dan dat je onnodig investeert.
+            In zulke situaties adviseer ik liever eerst optimalisatie van uw
+            bestaande website. Zo voorkomt u een investering die op dit moment
+            weinig meerwaarde oplevert.
           </p>
 
-          {/* Traject */}
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Het traject in vijf stappen</h2>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">1. Analyse van uw huidige site</h3>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">We brengen structuur, sterke pagina&apos;s, content en technische knelpunten in kaart. U krijgt een helder migratieplan en een vaste prijs.</p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">2. Architectuur en content</h3>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">We bepalen wat behouden blijft en waar we meteen conversie verbeteren. U kiest hoe u content wilt beheren: vertrouwd (bijv. WordPress headless) of een moderner, lichter systeem.</p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">3. Herbouw</h3>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">De site wordt schoon opgebouwd. Snelheid, mobiel en design krijgen prioriteit. Geen oude ballast.</p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">4. Redirects en livegang</h3>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">Alle belangrijke URL&apos;s worden getest. Livegang op een rustig moment, daarna direct de sitemap naar Google.</p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">5. Nazorg</h3>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">De eerste weken monitoren we rankings, indexering en eventuele fouten in Search Console. Zo blijft de overstap stabiel.</p>
+          {/* TRAJECT */}
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Het migratietraject in vijf stappen
+          </h2>
 
-          {/* Kosten */}
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Wat kost een migratie?</h2>
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
+            1. Analyse van uw huidige website
+          </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Migraties starten vanaf <strong className="text-foreground font-semibold">€1.495 excl. btw</strong>. De prijs hangt
-            af van het aantal pagina&apos;s en de complexiteit. U krijgt altijd vooraf een
-            vaste offerte — geen uurtje-factuurtje.
+            Ik breng de structuur, belangrijke pagina&apos;s, content,
+            functionaliteiten en technische knelpunten in kaart. Op basis
+            daarvan ontvangt u een helder migratieplan en een vaste prijs.
           </p>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
+            2. Architectuur en content
+          </h3>
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Ik bepaal samen met u welke onderdelen behouden blijven en waar
+            verbetering mogelijk is. Ook bespreek ik hoe u uw content wilt
+            beheren, bijvoorbeeld met WordPress als headless CMS of een ander
+            beheersysteem.
+          </p>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
+            3. Herbouw met Next.js
+          </h3>
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Ik bouw uw website opnieuw op met Next.js. Daarbij besteed ik
+            aandacht aan het ontwerp, de mobiele ervaring, laadtijden,
+            toegankelijkheid en technische SEO.
+          </p>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
+            4. Redirects en livegang
+          </h3>
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Ik controleer de belangrijke URL&apos;s, stel waar nodig
+            301-redirects in en test de nieuwe website. Na de laatste controle
+            verzorg ik de livegang en dien ik de nieuwe sitemap in bij Google
+            Search Console.
+          </p>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
+            5. Controle en nazorg
+          </h3>
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Na de livegang controleer ik de indexering, eventuele foutmeldingen
+            en de belangrijkste pagina&apos;s. Zo kan ik problemen tijdig
+            signaleren en waar nodig bijsturen.
+          </p>
+
+          {/* KOSTEN */}
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Wat kost een WordPress naar Next.js migratie?
+          </h2>
+
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Een migratie start vanaf{" "}
+            <strong className="text-foreground font-semibold">
+              € 1.495 excl. btw
+            </strong>
+            . De uiteindelijke prijs hangt af van het aantal pagina&apos;s, de
+            bestaande functionaliteiten en de complexiteit van uw website. U
+            ontvangt vooraf een duidelijke offerte met een vaste prijs.
+          </p>
+
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
-            Liever een complete nieuwe site met migratie van content? Bekijk ook{" "}
-            <Link href="/website-laten-maken-rotterdam" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-              website laten maken in Rotterdam
+            Overweegt u een compleet nieuwe website? Bekijk dan ook mijn pagina
+            over{" "}
+            <Link
+              href="/website-laten-maken-rotterdam"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              een website laten maken in Rotterdam
             </Link>{" "}
-            of de <Link href="/pakketten" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">pakketten en prijzen</Link>. Twijfel je nog tussen blijven of overstappen? Lees{" "}
-            <Link href="/nextjs-vs-wordpress" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">Next.js vs WordPress</Link>.
+            of bekijk de{" "}
+            <Link
+              href="/pakketten"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              websitepakketten en prijzen
+            </Link>
+            . Twijfelt u nog tussen WordPress en Next.js? Lees dan mijn
+            vergelijking:{" "}
+            <Link
+              href="/nextjs-vs-wordpress"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              Next.js vs WordPress
+            </Link>
+            .
           </p>
 
           <div className="pt-12 border-t border-border-subtle mt-16">
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">Veelgestelde vragen</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">
+              Veelgestelde vragen over WordPress naar Next.js
+            </h2>
             <FAQ items={faqs} schemaId="wordpress-naar-nextjs" />
           </div>
         </div>
       </article>
 
-      {/* CTA Sectie */}
+      {/* CTA SECTIE */}
       <CTASection
-        title="Gratis migratie-analyse aanvragen"
-        subtitle="Stuur de URL van uw WordPress-site. Ik beoordeel snelheid en kansen en stuur binnen 48 uur een vrijblijvend advies — zonder verplichtingen."
+        title="Ontdek wat een migratie voor uw website oplevert"
+        subtitle="Stuur mij de URL van uw huidige WordPress-website. Ik bekijk de technische aandachtspunten en bespreek vrijblijvend de mogelijkheden voor een overstap naar Next.js."
         button="Vraag gratis migratie-analyse aan"
         href="/contact?intent=migratie_analyse"
       />
