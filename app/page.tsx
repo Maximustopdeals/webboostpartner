@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -43,7 +43,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Wat kost professioneel webdesign in Rotterdam?",
-    a: "Mijn websitepakketten beginnen bij â‚¬ 1.950 excl. btw. De uiteindelijke investering hangt af van de omvang, functionaliteit en wensen van uw website. U ontvangt vooraf een duidelijk voorstel. Bekijk de pakketten en prijzen voor meer informatie.",
+    a: "Mijn websitepakketten beginnen bij € 1.950 excl. btw. De uiteindelijke investering hangt af van de omvang, functionaliteit en wensen van uw website. U ontvangt vooraf een duidelijk voorstel. Bekijk de pakketten en prijzen voor meer informatie.",
   },
   {
     q: "Wat moet ik zelf aanleveren voor mijn website?",
@@ -76,7 +76,7 @@ const structuredData = {
       name: "WebBoost Partner",
       image: "https://www.webboostpartner.nl/og.jpg",
       url: "https://www.webboostpartner.nl/",
-      priceRange: "â‚¬â‚¬",
+      priceRange: "€€",
       description:
         "Persoonlijk webdesign en Next.js-websiteontwikkeling voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving.",
       address: {
@@ -225,14 +225,14 @@ export default function HomePage() {
                 >
                   Website laten maken
                 </Link>
-                {" Â· "}
+                {" · "}
                 <Link
                   href="/seo-rotterdam"
                   className="underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-accessible hover:decoration-brand-accessible"
                 >
                   SEO Rotterdam
                 </Link>
-                {" Â· "}
+                {" · "}
                 <Link
                   href="/pakketten"
                   className="underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-accessible hover:decoration-brand-accessible"
@@ -251,14 +251,14 @@ export default function HomePage() {
                 >
                   Over mij
                 </Link>
-                {" Â· "}
+                {" · "}
                 <Link
                   href="/wordpress-naar-nextjs"
                   className="underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-accessible hover:decoration-brand-accessible"
                 >
                   WordPress naar Next.js
                 </Link>
-                {" Â· "}
+                {" · "}
                 <Link
                   href="/nextjs-vs-wordpress"
                   className="underline decoration-transparent underline-offset-4 transition-colors hover:text-brand-accessible hover:decoration-brand-accessible"
