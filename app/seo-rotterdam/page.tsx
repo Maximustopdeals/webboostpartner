@@ -5,14 +5,22 @@ import FAQ from "@/components/FAQ";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SEO Rotterdam | Lokale SEO die uw website vindbaar maakt | WebBoost Partner",
+  title: "SEO Rotterdam | Technische en lokale SEO | WebBoost Partner",
   description:
-    "SEO Rotterdam voor ondernemers die gevonden willen worden. Lokale SEO, technische SEO en Core Web Vitals. Specialist in Next.js websites met 95+ PageSpeed. Gratis analyse.",
+    "Meer lokale vindbaarheid in Rotterdam? Ik help ondernemers met technische SEO, lokale SEO en Core Web Vitals. Bekijk mijn aanpak en vraag een gratis websitecheck aan.",
   alternates: { canonical: "/seo-rotterdam" },
-  keywords: ["SEO Rotterdam", "lokale SEO Rotterdam", "SEO specialist Rotterdam", "technische SEO", "vindbare website Rotterdam", "SEO bureau Rotterdam"],
+  keywords: [
+    "SEO Rotterdam",
+    "lokale SEO Rotterdam",
+    "SEO specialist Rotterdam",
+    "technische SEO",
+    "vindbare website Rotterdam",
+    "SEO voor zzp en mkb",
+  ],
   openGraph: {
-    title: "SEO Rotterdam | Lokale SEO die resultaat oplevert",
-    description: "SEO voor Rotterdamse ondernemers. Technische SEO, lokale vindbaarheid en Core Web Vitals. Gratis analyse binnen 48 uur.",
+    title: "SEO Rotterdam | Technische en lokale SEO",
+    description:
+      "Persoonlijke SEO-begeleiding voor ondernemers in Rotterdam. Aandacht voor techniek, lokale vindbaarheid en een sterke websitebasis.",
     url: "https://www.webboostpartner.nl/seo-rotterdam",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -20,45 +28,54 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO Rotterdam | Lokale SEO die resultaat oplevert",
-    description: "Technische SEO, lokale vindbaarheid en Core Web Vitals voor ondernemers in Rotterdam.",
+    title: "SEO Rotterdam | WebBoost Partner",
+    description:
+      "Technische SEO en lokale vindbaarheid voor zzp'ers en mkb-bedrijven in Rotterdam.",
   },
 };
 
-interface MetricItem { k: string; v: string; num: string }
-interface FAQItem { q: string; a: string }
+interface MetricItem {
+  k: string;
+  v: string;
+  num: string;
+}
+
+interface FAQItem {
+  q: string;
+  a: string;
+}
 
 const faqs: FAQItem[] = [
   {
     q: "Wat kost SEO in Rotterdam?",
-    a: "WebBoost Partner start elk SEO-traject met een gratis analyse. Daarna volgt een voorstel op maat, afhankelijk van de huidige staat van je website, concurrentie en doelen. SEO is standaard inbegrepen bij elke website uit de pakketten; losse SEO-trajecten worden per maand of per project geoffreerd.",
+    a: "Ik begin met een vrijblijvende analyse van uw website. Daarna bespreek ik welke verbeteringen zinvol zijn en ontvangt u, indien gewenst, een voorstel op maat. Technische SEO is standaard onderdeel van mijn websitepakketten. Voor aanvullende SEO-werkzaamheden bespreek ik vooraf de werkzaamheden en kosten.",
   },
   {
-    q: "Hoe lang duurt het voordat ik resultaat zie van SEO?",
-    a: "De eerste technische verbeteringen zijn binnen 2 tot 4 weken meetbaar. Voor duurzame positiestijgingen op concurrerende zoekwoorden in Rotterdam moet je rekenen op 3 tot 6 maanden. Lokale SEO (Google Business Profile, NAP-consistentie) levert vaak sneller zichtbaar resultaat.",
+    q: "Hoe lang duurt het voordat SEO resultaat oplevert?",
+    a: "Dat verschilt per website, zoekwoord en concurrentie. Technische verbeteringen kunnen relatief snel worden doorgevoerd. Het effect op organische vindbaarheid wordt meestal pas na verloop van tijd zichtbaar. Bij concurrerende zoekopdrachten kan het meerdere maanden duren voordat veranderingen in posities merkbaar worden. Een vaste termijn of positie kan ik niet garanderen.",
   },
   {
     q: "Wat is het verschil tussen technische SEO en lokale SEO?",
-    a: "Technische SEO gaat over hoe goed Google je website kan lezen en indexeren: schone HTML, schema markup, sitemap, Core Web Vitals en canonical URLs. Lokale SEO gaat over hoe zichtbaar je bent in Rotterdam: Google Business Profile, lokale schema markup, NAP-consistentie en Rotterdam-gerichte content.",
+    a: "Technische SEO richt zich op de technische toegankelijkheid en structuur van uw website. Denk aan indexeerbaarheid, metadata, sitemap, gestructureerde data en laadtijden. Lokale SEO helpt zoekmachines en potentiële klanten begrijpen in welke regio u actief bent. Denk aan uw Google Bedrijfsprofiel, consistente bedrijfsgegevens en relevante lokale content.",
   },
   {
-    q: "Werken jullie met Google Business Profile?",
-    a: "Ja. WebBoost Partner optimaliseert je Google Business Profile volledig: categorieën, beschrijving, foto's, openingstijden, diensten en reviewstrategie. Dit is een van de snelste manieren om lokaal in Rotterdam zichtbaar te worden.",
+    q: "Kan ik hulp krijgen met mijn Google Bedrijfsprofiel?",
+    a: "Ja, ik kan met u meekijken naar de inrichting en optimalisatie van uw Google Bedrijfsprofiel. Daarbij kijk ik onder andere naar de bedrijfscategorie, bedrijfsomschrijving, diensten, contactgegevens en de aansluiting op uw website. Een goed ingericht profiel ondersteunt uw lokale online zichtbaarheid, maar garandeert geen bepaalde positie in Google.",
   },
   {
-    q: "Kan ik SEO los afnemen of alleen bij een website?",
-    a: "Beide. SEO is standaard inbegrepen bij elke website uit de pakketten (technische SEO). Daarnaast kun je een los doorlopend SEO-traject afnemen voor bestaande websites, ongeacht of die door WebBoost Partner zijn gebouwd.",
+    q: "Kan ik SEO los afnemen of alleen bij een nieuwe website?",
+    a: "Technische SEO is standaard inbegrepen bij mijn websitepakketten. Heeft u al een bestaande website, dan kan ik eerst de technische en inhoudelijke verbeterpunten beoordelen. Op basis daarvan bespreek ik welke aanvullende werkzaamheden mogelijk en zinvol zijn.",
   },
   {
-    q: "Doen jullie ook linkbuilding?",
-    a: "Ja, gericht op lokale en relevante vermeldingen: regionale platforms, branchegidsen en samenwerkingspartners in Rotterdam. Geen massale linknetwerken, maar duurzame, relevante links die Google waardeert.",
+    q: "Doet WebBoost Partner ook aan linkbuilding?",
+    a: "Ik kijk naar de kwaliteit en relevantie van externe verwijzingen naar uw website. Waar dat passend is, bespreek ik mogelijkheden voor relevante lokale vermeldingen en samenwerkingen. Ik richt mij liever op duurzame, relevante verwijzingen dan op grote aantallen links zonder duidelijke waarde.",
   },
 ];
 
 export default function SeoRotterdamPage() {
   return (
     <>
-      {/* JSON-LD Schema - Ongewijzigd */}
+      {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -69,8 +86,9 @@ export default function SeoRotterdamPage() {
                 "@type": "WebPage",
                 "@id": "https://www.webboostpartner.nl/seo-rotterdam#webpage",
                 url: "https://www.webboostpartner.nl/seo-rotterdam",
-                name: "SEO Rotterdam | Lokale SEO die uw website vindbaar maakt",
-                description: "SEO Rotterdam voor ondernemers. Lokale SEO, technische SEO en Core Web Vitals. Specialist in Next.js.",
+                name: "SEO Rotterdam | Technische en lokale SEO",
+                description:
+                  "Technische en lokale SEO voor ondernemers in Rotterdam. Aandacht voor websiteprestaties, structuur en lokale vindbaarheid.",
                 isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
                 about: { "@id": "https://www.webboostpartner.nl/#organization" },
                 author: { "@id": "https://www.webboostpartner.nl/over-mij#person" },
@@ -80,8 +98,14 @@ export default function SeoRotterdamPage() {
                 "@type": "Service",
                 "@id": "https://www.webboostpartner.nl/seo-rotterdam#service",
                 name: "SEO Rotterdam",
-                serviceType: ["SEO", "Lokale SEO", "Technische SEO", "Core Web Vitals optimalisatie"],
-                description: "Lokale en technische SEO voor ondernemers in Rotterdam. Inclusief Core Web Vitals, Google Business Profile en schema markup.",
+                serviceType: [
+                  "Technische SEO",
+                  "Lokale SEO",
+                  "Websiteoptimalisatie",
+                  "Core Web Vitals optimalisatie",
+                ],
+                description:
+                  "Technische en lokale SEO voor ondernemers in Rotterdam en omgeving. Met aandacht voor websiteprestaties, indexeerbaarheid, gestructureerde data en lokale vindbaarheid.",
                 provider: { "@id": "https://www.webboostpartner.nl/#organization" },
                 areaServed: [
                   { "@type": "City", name: "Rotterdam" },
@@ -93,15 +117,26 @@ export default function SeoRotterdamPage() {
                   "@type": "Offer",
                   priceCurrency: "EUR",
                   price: "0",
-                  description: "Gratis SEO-analyse. Doorlopende SEO-trajecten op aanvraag.",
+                  description:
+                    "Vrijblijvende eerste websitecheck. Aanvullende SEO-werkzaamheden op aanvraag.",
                 },
               },
               {
                 "@type": "BreadcrumbList",
                 "@id": "https://www.webboostpartner.nl/seo-rotterdam#breadcrumb",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.webboostpartner.nl/" },
-                  { "@type": "ListItem", position: 2, name: "SEO Rotterdam", item: "https://www.webboostpartner.nl/seo-rotterdam" },
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: "https://www.webboostpartner.nl/",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "SEO Rotterdam",
+                    item: "https://www.webboostpartner.nl/seo-rotterdam",
+                  },
                 ],
               },
               {
@@ -110,7 +145,10 @@ export default function SeoRotterdamPage() {
                 mainEntity: faqs.map((f) => ({
                   "@type": "Question",
                   name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: f.a,
+                  },
                 })),
               },
             ],
@@ -125,19 +163,39 @@ export default function SeoRotterdamPage() {
             SEO Rotterdam
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            SEO Rotterdam die uw website <span className="text-brand italic">vindbaar maakt</span>
+            SEO Rotterdam voor een website die{" "}
+            <span className="text-brand italic">gevonden wordt</span>
           </h1>
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Een website heeft pas waarde als hij gevonden wordt. WebBoost Partner helpt
-            Rotterdamse ondernemers met <strong className="text-foreground font-semibold">SEO Rotterdam</strong>: technische SEO,
-            lokale vindbaarheid en Core Web Vitals die meetbaar meer aanvragen opleveren.
+            Een professionele website is een goed begin. Maar hoe vinden
+            potentiële klanten uw bedrijf in Google? Ik help zzp&apos;ers en
+            mkb-bedrijven in Rotterdam met{" "}
+            <strong className="text-foreground font-semibold">
+              technische SEO en lokale vindbaarheid
+            </strong>
+            . Zo krijgt uw website een sterke basis om online beter zichtbaar
+            te worden.
           </p>
 
           {/* TL;DR */}
           <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl mb-10">
-            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">Kort antwoord</p>
+            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
+              Kort antwoord
+            </p>
             <p className="text-base leading-relaxed text-foreground-muted font-sans">
-              WebBoost Partner verzorgt <strong className="text-foreground font-semibold">technische SEO</strong> en <strong className="text-foreground font-semibold">lokale SEO</strong> voor ZZP en MKB in Rotterdam. SEO is standaard inbegrepen bij elke website uit de pakketten; losse SEO-trajecten starten met een <strong className="text-foreground font-semibold">gratis analyse</strong>. Next.js-websites halen standaard 95+ PageSpeed, wat direct bijdraagt aan je ranking.
+              Ik help ondernemers in Rotterdam met{" "}
+              <strong className="text-foreground font-semibold">
+                technische SEO
+              </strong>{" "}
+              en{" "}
+              <strong className="text-foreground font-semibold">
+                lokale SEO
+              </strong>
+              . Denk aan een goede websitestructuur, indexeerbaarheid,
+              gestructureerde data, Core Web Vitals en lokale bedrijfsinformatie.
+              Technische SEO is standaard onderdeel van mijn websitepakketten.
+              Heeft u al een website? Dan kunt u beginnen met een gratis en
+              vrijblijvende websitecheck.
             </p>
           </div>
 
@@ -149,10 +207,10 @@ export default function SeoRotterdamPage() {
               <Check size={18} className="text-brand" /> Technische SEO
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> 95+ PageSpeed
+              <Check size={18} className="text-brand" /> Core Web Vitals
             </li>
             <li className="flex items-center gap-2">
-              <Check size={18} className="text-brand" /> Gratis analyse
+              <Check size={18} className="text-brand" /> Gratis websitecheck
             </li>
           </ul>
 
@@ -161,7 +219,7 @@ export default function SeoRotterdamPage() {
               href="/contact?intent=analyse"
               className="inline-flex items-center justify-center gap-2 bg-brand text-white font-sans font-medium px-8 py-4 rounded-sm hover:bg-brand-hover transition-all duration-300"
             >
-              Vraag gratis SEO-analyse aan <ArrowRight size={18} />
+              Vraag gratis websitecheck aan <ArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -171,14 +229,33 @@ export default function SeoRotterdamPage() {
       <section className="bg-background-secondary py-24 sm:py-32 border-y border-border-subtle">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-3 gap-8">
           {[
-            { k: "Technische SEO", v: "Schema, sitemap, semantische HTML", num: "100%" },
-            { k: "Lokale SEO", v: "Rotterdam + regio focus", num: "Top 3" },
-            { k: "Core Web Vitals", v: "LCP, INP, CLS optimalisatie", num: "95+" },
+            {
+              k: "Technische SEO",
+              v: "Metadata, indexeerbaarheid en gestructureerde data",
+              num: "01",
+            },
+            {
+              k: "Lokale SEO",
+              v: "Bedrijfsprofiel, bedrijfsgegevens en regionale content",
+              num: "02",
+            },
+            {
+              k: "Websiteprestaties",
+              v: "Aandacht voor LCP, INP en CLS",
+              num: "03",
+            },
           ].map((m: MetricItem, index: number) => (
-            <div key={index} className="bg-background border border-border-subtle p-8 sm:p-10 rounded-sm shadow-soft flex flex-col items-start">
-              <p className="font-sans text-xs uppercase tracking-widest text-foreground-muted font-semibold mb-4">{m.k}</p>
+            <div
+              key={index}
+              className="bg-background border border-border-subtle p-8 sm:p-10 rounded-sm shadow-soft flex flex-col items-start"
+            >
+              <p className="font-sans text-xs uppercase tracking-widest text-foreground-muted font-semibold mb-4">
+                {m.k}
+              </p>
               <p className="font-serif text-6xl text-brand mb-4">{m.num}</p>
-              <p className="text-foreground-muted font-sans leading-relaxed">{m.v}</p>
+              <p className="text-foreground-muted font-sans leading-relaxed">
+                {m.v}
+              </p>
             </div>
           ))}
         </div>
@@ -187,175 +264,384 @@ export default function SeoRotterdamPage() {
       {/* CONTENT / ARTIKEL */}
       <article className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          
           <p className="text-sm font-sans text-foreground-muted mb-10">
             Geschreven door{" "}
-            <Link href="/over-mij" className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-              Ron — WebBoost Partner
+            <Link
+              href="/over-mij"
+              className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              Ron · WebBoost Partner
             </Link>
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Waarom SEO Rotterdam het verschil maakt</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Waarom SEO in Rotterdam belangrijk is
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            SEO is geen trucje. Het is een combinatie van techniek, structuur en autoriteit. Voor ondernemers in Rotterdam begint dat bij een website die Google goed kan lezen én die lokaal relevant is.
+            Wanneer iemand in Rotterdam zoekt naar een product of dienst, wilt
+            u dat uw bedrijf tussen de relevante zoekresultaten verschijnt.
+            Daarvoor is meer nodig dan alleen een website met de juiste
+            zoekwoorden. Google moet uw website goed kunnen begrijpen en
+            bezoekers moeten snel vinden wat zij zoeken.
           </p>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Mijn aanpak rust op drie pijlers: <strong className="text-foreground font-semibold">technische SEO</strong> (hoe begrijpt Google uw site), <strong className="text-foreground font-semibold">lokale SEO</strong> (hoe zichtbaar bent u in Rotterdam) en <strong className="text-foreground font-semibold">contentstructuur</strong> (wat u vertelt aan bezoekers én zoekmachines).
+            Mijn aanpak bestaat uit drie onderdelen:{" "}
+            <strong className="text-foreground font-semibold">
+              technische SEO
+            </strong>
+            ,{" "}
+            <strong className="text-foreground font-semibold">
+              lokale SEO
+            </strong>{" "}
+            en een duidelijke{" "}
+            <strong className="text-foreground font-semibold">
+              contentstructuur
+            </strong>
+            . Samen vormen deze onderdelen een goede basis voor uw online
+            vindbaarheid.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Technische SEO</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Technische SEO
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Technische SEO is het fundament van iedere vindbare website. Dit implementeer ik standaard:
+            Technische SEO zorgt ervoor dat zoekmachines uw website goed kunnen
+            crawlen, begrijpen en indexeren. Bij het bouwen en optimaliseren
+            van websites besteed ik onder andere aandacht aan:
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Schema.org markup</strong> — gestructureerde data voor rich snippets.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Schema.org markup
+                </strong>{" "}
+                · Gestructureerde gegevens die zoekmachines extra context
+                geven over uw website en bedrijf.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Semantische HTML</strong> — correcte heading-structuur en toegankelijke markup.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Semantische HTML
+                </strong>{" "}
+                · Een logische heading-structuur en toegankelijke
+                HTML-elementen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Sitemap.xml</strong> — direct ingediend bij Google Search Console.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Sitemap.xml
+                </strong>{" "}
+                · Een overzicht van belangrijke pagina&apos;s dat zoekmachines
+                helpt uw website te ontdekken.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Robots.txt</strong> — duidelijke instructies voor crawlers.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Robots.txt
+                </strong>{" "}
+                · Duidelijke crawlrichtlijnen voor zoekmachines.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Open Graph tags</strong> — professionele previews op social media.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Metadata en Open Graph
+                </strong>{" "}
+                · Passende paginatitels, beschrijvingen en previews voor
+                sociale media.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Canonical URLs</strong> — voorkomt duplicate content.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Canonical URLs
+                </strong>{" "}
+                · Helpen zoekmachines de voorkeursversie van een pagina te
+                herkennen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">SSL/HTTPS</strong> — beveiligde verbinding als rankingfactor.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  SSL en HTTPS
+                </strong>{" "}
+                · Een beveiligde verbinding tussen uw website en bezoekers.
+              </span>
             </li>
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Lokale SEO Rotterdam</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Lokale SEO Rotterdam
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Voor lokale ondernemers is vindbaarheid in Rotterdam cruciaal. Wanneer iemand zoekt op &ldquo;dienst + Rotterdam&rdquo;, wilt u bovenaan staan. Daarom optimaliseer ik gericht op lokale signalen:
+            Lokale SEO helpt uw bedrijf zichtbaar te worden bij zoekopdrachten
+            met een plaatsnaam of regionale intentie. Denk aan iemand die in
+            Rotterdam zoekt naar een loodgieter, fysiotherapeut of
+            webbouwer. Ik kijk daarbij naar verschillende lokale signalen:
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Google Business Profile</strong> — volledig geoptimaliseerd profiel.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Google Bedrijfsprofiel
+                </strong>{" "}
+                · Een volledig en actueel bedrijfsprofiel met de juiste
+                gegevens en categorieën.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Lokale schema markup</strong> — LocalBusiness structured data.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Lokale structured data
+                </strong>{" "}
+                · Bedrijfsinformatie die zoekmachines helpt uw onderneming
+                beter te begrijpen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">NAP-consistentie</strong> — identieke bedrijfsgegevens overal.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  NAP-consistentie
+                </strong>{" "}
+                · Overal dezelfde naam, adresgegevens en contactinformatie.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Rotterdam-gerichte content</strong> — pagina&apos;s die uw regio benadrukken.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Lokale content
+                </strong>{" "}
+                · Relevante informatie over uw diensten en het gebied waarin
+                u actief bent.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Lokale linkbuilding</strong> — vermeldingen op regionale platforms.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Relevante vermeldingen
+                </strong>{" "}
+                · Vermeldingen op betrouwbare regionale websites en
+                brancheplatforms.
+              </span>
             </li>
           </ul>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik werk voor klanten in heel Rotterdam en omgeving: Centrum, Kralingen, Hillegersberg, Feijenoord, Capelle aan den IJssel, Schiedam en Barendrecht. Elke wijk heeft eigen zoekpatronen — daar speel ik op in.
+            Ik richt mij op ondernemers in Rotterdam en omliggende plaatsen,
+            waaronder Capelle aan den IJssel, Schiedam en Barendrecht. De
+            inhoud van uw website moet aansluiten op uw werkelijke
+            dienstverlening en het gebied waarin u klanten helpt. Alleen
+            plaatsnamen toevoegen is geen effectieve lokale SEO-strategie.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Core Web Vitals optimalisatie</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Core Web Vitals optimalisatie
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Core Web Vitals zijn officiële Google rankingfactoren. Ze meten de echte gebruikerservaring:
+            Een website moet niet alleen goed gevonden worden, maar ook prettig
+            werken. Google gebruikt Core Web Vitals om belangrijke onderdelen
+            van de gebruikerservaring te meten. De drie belangrijkste
+            meetwaarden zijn:
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">LCP</strong> — grootste element laadt snel.</span>
+              <span>
+                <strong className="text-foreground font-semibold">LCP</strong>{" "}
+                · Meet hoe snel het grootste zichtbare contentelement wordt
+                geladen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">INP</strong> — snelle reactie op interacties.</span>
+              <span>
+                <strong className="text-foreground font-semibold">INP</strong>{" "}
+                · Meet hoe snel de website reageert op interacties van
+                bezoekers.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">CLS</strong> — geen onverwachte layout-verschuivingen.</span>
+              <span>
+                <strong className="text-foreground font-semibold">CLS</strong>{" "}
+                · Meet hoeveel onverwachte verschuivingen er in de
+                pagina-indeling optreden.
+              </span>
             </li>
           </ul>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Door te bouwen in <strong className="text-foreground font-semibold">Next.js</strong> behaal ik standaard PageSpeed scores van 95+. Dat komt door SSG, automatische image-optimalisatie en edge delivery.
+            Ik bouw websites met{" "}
+            <strong className="text-foreground font-semibold">Next.js</strong>{" "}
+            en besteed aandacht aan laadtijden, afbeeldingen, lettertypen en
+            de opbouw van pagina&apos;s. Daarmee werk ik aan een snelle en
+            stabiele gebruikerservaring. De uiteindelijke prestaties zijn
+            afhankelijk van onder andere de inhoud, hosting en gebruikte
+            functionaliteiten.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">SEO voor Next.js websites</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            SEO voor Next.js websites
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Next.js biedt sterke SEO-voordelen ten opzichte van klassieke CMS&apos;en:
+            Next.js biedt veel mogelijkheden om technische SEO zorgvuldig in
+            te richten. Het framework is flexibel en geeft mij controle over
+            de manier waarop pagina&apos;s worden opgebouwd en aangeboden aan
+            zoekmachines. Ik maak onder andere gebruik van:
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">SSR / SSG</strong> — Google ziet direct volledige, snelle pagina&apos;s.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  SSR en SSG
+                </strong>{" "}
+                · Pagina&apos;s kunnen vooraf of op aanvraag aan de serverzijde
+                worden opgebouwd.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Metadata API</strong> — perfecte titles en descriptions per pagina.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Metadata API
+                </strong>{" "}
+                · Afzonderlijke titels, beschrijvingen en canonicals per
+                pagina.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">next/image</strong> — geoptimaliseerde afbeeldingen (AVIF/WebP).</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  next/image
+                </strong>{" "}
+                · Ondersteuning voor geoptimaliseerde afbeeldingen en
+                moderne afbeeldingsformaten.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">next/font</strong> — lokale fonts zonder vertraging.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  next/font
+                </strong>{" "}
+                · Lettertypen lokaal laden en externe fontverzoeken beperken.
+              </span>
             </li>
           </ul>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            De combinatie van Next.js en technische SEO geeft de beste uitgangspositie in Google — zeker voor concurrentiegevoelige zoekwoorden in Rotterdam.
+            Het gebruik van Next.js zorgt op zichzelf niet voor hogere
+            posities in Google. De technische mogelijkheden helpen wel om een
+            goede basis te bouwen. Uiteindelijk bepalen ook de inhoud,
+            concurrentie, relevantie en autoriteit van uw website hoe goed u
+            gevonden wordt.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">SEO-traject en werkwijze</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Mijn aanpak voor SEO
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Elk traject begint met een <strong className="text-foreground font-semibold">gratis SEO-analyse</strong>. Ik bekijk uw website, concurrentie en kansen in Rotterdam. Daarna volgt een helder plan:
+            Ik begin met een{" "}
+            <strong className="text-foreground font-semibold">
+              gratis websitecheck
+            </strong>
+            . Daarbij bekijk ik uw website en breng ik mogelijke verbeterpunten
+            in kaart. Denk aan de technische basis, paginastructuur,
+            vindbaarheid en gebruikerservaring. Vervolgens bespreek ik met u
+            welke stappen prioriteit hebben.
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Maand 1</strong> — audit, keyword research, concurrentieanalyse.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Analyse
+                </strong>{" "}
+                · Ik onderzoek de technische staat van uw website en de
+                belangrijkste kansen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Maand 2</strong> — technische optimalisaties en lokale SEO.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Prioriteiten bepalen
+                </strong>{" "}
+                · Ik bespreek welke verbeteringen het meeste aandacht
+                verdienen.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Maand 3</strong> — content, linkbuilding en monitoring.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Optimaliseren
+                </strong>{" "}
+                · De afgesproken technische en inhoudelijke verbeteringen
+                worden uitgevoerd.
+              </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span><strong className="text-foreground font-semibold">Doorlopend</strong> — rapportage en bijsturing.</span>
+              <span>
+                <strong className="text-foreground font-semibold">
+                  Controleren
+                </strong>{" "}
+                · Ik controleer de aanpassingen en kijk waar verdere
+                optimalisatie zinvol is.
+              </span>
             </li>
           </ul>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            U krijgt maandelijks een overzichtelijk rapport met posities, verkeer en conversies.
+            U ontvangt vooraf duidelijkheid over de werkzaamheden en de
+            kosten. Ik doe geen beloftes over vaste Google-posities, maar
+            richt mij op verbeteringen die technisch en inhoudelijk
+            onderbouwd zijn.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Website laten maken + SEO in één</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Website laten maken en SEO in één
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
-            De sterkste resultaten ontstaan wanneer website en SEO vanaf het begin samen worden opgezet. Bekijk ook{" "}
-            <Link href="/website-laten-maken-rotterdam" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-              website laten maken in Rotterdam
-            </Link>{" "}
-            — dan start u met een technisch perfecte basis én een SEO-strategie die daarop aansluit. SEO is standaard inbegrepen bij elk pakket: bekijk de{" "}
-            <Link href="/pakketten" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-              pakketten en prijzen
-            </Link>.
+            De technische basis van een website heeft invloed op de
+            mogelijkheden voor verdere SEO-optimalisatie. Daarom besteed ik
+            bij een nieuwe website vanaf het begin aandacht aan structuur,
+            snelheid, metadata en indexeerbaarheid. Bent u op zoek naar een
+            nieuwe website? Bekijk dan ook mijn pagina over{" "}
+            <Link
+              href="/website-laten-maken-rotterdam"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              een website laten maken in Rotterdam
+            </Link>
+            . Technische SEO is standaard opgenomen in mijn{" "}
+            <Link
+              href="/pakketten"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              websitepakketten en prijzen
+            </Link>
+            .
           </p>
 
           <div className="pt-12 border-t border-border-subtle mt-16">
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">Veelgestelde vragen</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">
+              Veelgestelde vragen over SEO in Rotterdam
+            </h2>
             <FAQ items={faqs} schemaId="seo-rotterdam" />
           </div>
         </div>
@@ -363,9 +649,9 @@ export default function SeoRotterdamPage() {
 
       {/* CTA Sectie */}
       <CTASection
-        title="Gratis SEO-analyse aanvragen"
-        subtitle="Stuur uw website-URL en ontvang binnen 48 uur een vrijblijvend advies met concrete actiepunten voor Rotterdam."
-        button="Analyse aanvragen"
+        title="Ontdek waar uw website SEO-kansen laat liggen"
+        subtitle="Stuur mij uw website en ik bekijk welke technische en lokale verbeterpunten aandacht verdienen. U ontvangt een persoonlijke en vrijblijvende terugkoppeling."
+        button="Vraag gratis websitecheck aan"
         href="/contact?intent=analyse"
       />
     </>
