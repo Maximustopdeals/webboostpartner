@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -23,7 +24,6 @@ interface PricingSectionProps {
   compact?: boolean;
 }
 
-// ✅ HIER IS JOUW DATA WEER INGEVULD
 const packages: PricingPackage[] = [
   {
     id: "starter",
@@ -31,15 +31,15 @@ const packages: PricingPackage[] = [
     price: "€1.950",
     priceIncl: "€2.359,50",
     icon: <Zap size={32} strokeWidth={1.5} />,
-    forWho: "Voor ZZP'ers en starters die een professioneel online visitekaartje willen.",
-    promise: "Snel, strak en klaar om leads te ontvangen.",
+    forWho: "Voor zzp'ers en starters die een professioneel online visitekaartje willen.",
+    promise: "Snel, strak en klaar om aanvragen te ontvangen.",
     features: [
       "3 tot 5 pagina's",
       "Maatwerk Next.js design",
       "95+ PageSpeed score",
-      "Technische SEO basis",
+      "Technische SEO-basis",
       "Contactformulier",
-      "Google Analytics 4 setup"
+      "Google Analytics 4 setup",
     ],
   },
   {
@@ -49,17 +49,17 @@ const packages: PricingPackage[] = [
     priceIncl: "€4.228,95",
     badge: "Meest gekozen",
     icon: <TrendingUp size={32} strokeWidth={1.5} />,
-    forWho: "Voor MKB-ondernemers die via Google actief leads en aanvragen willen genereren.",
-    promise: "Het perfecte fundament voor online groei en lokale vindbaarheid.",
+    forWho: "Voor mkb-ondernemers die via Google actief leads en aanvragen willen genereren.",
+    promise: "Een sterk fundament voor online groei en lokale vindbaarheid.",
     inheritFrom: "Starter",
     highlighted: true,
     features: [
       "Tot 10 pagina's",
       "Strategische landingspagina's",
       "Lokale SEO Rotterdam",
-      "Blog / nieuwsmodule",
+      "Blog- of nieuwsmodule",
       "Uitgebreide conversie-optimalisatie",
-      "WhatsApp-integratie"
+      "WhatsApp-integratie",
     ],
   },
   {
@@ -68,16 +68,16 @@ const packages: PricingPackage[] = [
     price: "€5.495",
     priceIncl: "€6.648,95",
     icon: <Star size={32} strokeWidth={1.5} />,
-    forWho: "Voor gevestigde bedrijven die online de absolute top in hun branche willen claimen.",
-    promise: "High-end maatwerk met diepgaande conversiepsychologie.",
+    forWho: "Voor gevestigde bedrijven die online een sterke positie in hun branche willen opbouwen.",
+    promise: "High-end maatwerk met aandacht voor conversie en gebruikservaring.",
     inheritFrom: "Professional",
     features: [
       "10 tot 20 pagina's",
       "Volledig custom platform",
       "Diepgaande conversiepsychologie",
       "Vloeiende animaties",
-      "CRM / boekingssysteem integraties",
-      "Uitgebreide SEO-strategie"
+      "CRM- en boekingssysteemintegraties",
+      "Uitgebreide SEO-strategie",
     ],
   },
   {
@@ -87,35 +87,34 @@ const packages: PricingPackage[] = [
     priceIncl: "Op aanvraag",
     icon: <Layers size={32} strokeWidth={1.5} />,
     forWho: "Voor organisaties met complexe digitale processen, grotere webshops of dashboards.",
-    promise: "Onbeperkte schaalbaarheid en volledige integratie met jouw systemen.",
+    promise: "Een schaalbare oplossing die aansluit op uw systemen en processen.",
     inheritFrom: "Premium",
     isCustom: true,
     features: [
-      "Volledig maatwerk & strategie",
-      "Headless CMS koppeling",
-      "Webshop / klantomgeving",
+      "Volledig maatwerk en strategie",
+      "Headless CMS-koppeling",
+      "Webshop of klantomgeving",
       "Complexe API-koppelingen",
-      "Uitgebreide nazorg & support",
-      "Schaalbaar voor honderden producten"
+      "Uitgebreide nazorg en support",
+      "Schaalbaar voor honderden producten",
     ],
   },
 ];
 
 export default function PricingSection({ compact = false }: PricingSectionProps) {
   return (
-    <section className={`py-24 sm:py-32 ${compact ? 'bg-transparent' : 'bg-background-secondary'}`}>
+    <section className={`py-24 sm:py-32 ${compact ? "bg-transparent" : "bg-background-secondary"}`}>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        
         {!compact && (
           <div className="max-w-3xl mb-16">
             <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">
-              Transparante Investeringen
+              Transparante investeringen
             </p>
             <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight mb-6">
-              Kies een pakket dat<br />bij jouw groeidoelen past.
+              Kies een pakket dat<br />bij uw groeidoelen past.
             </h2>
             <p className="text-lg text-foreground-muted max-w-2xl font-sans">
-              Vaste prijzen vooraf, zonder verrassingen achteraf. Altijd gebouwd op een bliksemsnel, veilig en optimaal vindbaar fundament.
+              U weet vooraf waar u aan toe bent. Ik bouw iedere website op een snel, veilig en technisch goed vindbaar fundament. Zonder onverwachte kosten achteraf.
             </p>
           </div>
         )}
@@ -190,7 +189,7 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
                     : "bg-background-secondary text-foreground hover:bg-border-subtle"
                 }`}
               >
-                Offerte Aanvragen <ArrowRight size={16} />
+                Offerte aanvragen <ArrowRight size={16} />
               </Link>
             </div>
           ))}

@@ -3,17 +3,17 @@ import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Check, ShoppingBag } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Website Laten Maken Prijzen & Pakketten | WebBoost Partner",
+  title: "Website Laten Maken: Prijzen & Pakketten | WebBoost Partner",
   description:
-    "Transparante tarieven voor een professionele Next.js website. Bekijk onze pakketten voor ZZP en MKB. Razendsnel, optimaal vindbaar en zonder verborgen kosten.",
+    "Wat kost een website laten maken? Bekijk mijn vier Next.js-websitepakketten vanaf € 1.950. Maatwerk webdesign, snelheid en SEO inbegrepen.",
   alternates: { canonical: "/pakketten" },
   openGraph: {
-    title: "Website Laten Maken Prijzen & Pakketten | WebBoost Partner",
+    title: "Website Laten Maken: Prijzen & Pakketten | WebBoost Partner",
     description:
-      "Vier heldere Next.js-pakketten vanaf €1.950. Maatwerk design, 95+ PageSpeed, SEO inbegrepen. Zonder verborgen kosten.",
+      "Bekijk mijn vier Next.js-websitepakketten vanaf € 1.950. Maatwerk webdesign, technische SEO en snelle laadtijden. Heldere prijzen vooraf.",
     url: "https://www.webboostpartner.nl/pakketten",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -21,38 +21,41 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Website Laten Maken Prijzen & Pakketten | WebBoost Partner",
+    title: "Website Laten Maken: Prijzen & Pakketten | WebBoost Partner",
     description:
-      "Vier heldere Next.js-pakketten vanaf €1.950. Maatwerk design, 95+ PageSpeed, SEO inbegrepen.",
+      "Vier professionele Next.js-websitepakketten vanaf € 1.950. Bekijk de mogelijkheden en ontdek welk pakket bij uw bedrijf past.",
   },
 };
 
-interface FAQItem { q: string; a: string }
+interface FAQItem {
+  q: string;
+  a: string;
+}
 
 const faqs: FAQItem[] = [
   {
-    q: "Wat kost een website bij WebBoost Partner?",
-    a: "WebBoost Partner biedt vier pakketten: Starter vanaf €1.950, Professional €3.495, Premium €5.495 en Enterprise vanaf €7.995 (alle prijzen excl. btw). De prijs hangt af van het aantal pagina's, functionaliteit en gewenste SEO-diepte. U krijgt altijd vooraf een vaste prijsopgave.",
+    q: "Wat kost een website laten maken bij WebBoost Partner?",
+    a: "Een professionele website laten maken kan bij WebBoost Partner vanaf € 1.950 excl. btw. Ik bied vier pakketten: Starter vanaf € 1.950, Professional € 3.495, Premium € 5.495 en Enterprise vanaf € 7.995. De uiteindelijke prijs hangt af van het aantal pagina's, de gewenste functionaliteit en de omvang van het project. U ontvangt vooraf altijd een duidelijke prijsopgave.",
   },
   {
-    q: "Wat is het verschil tussen de pakketten?",
-    a: "Starter is voor ZZP'ers die snel een professioneel online visitekaartje willen (3–5 pagina's). Professional voegt strategische landingspagina's, lokale SEO en een blogmodule toe voor MKB. Premium biedt een volledig custom platform (10–20 pagina's) met conversiepsychologie en animaties. Enterprise is voor complexe processen, webshops of dashboards met headless CMS en nazorg.",
+    q: "Wat is het verschil tussen de websitepakketten?",
+    a: "Het Starter-pakket is bedoeld voor zzp'ers en starters die een professionele website nodig hebben. Professional is geschikt voor mkb-bedrijven die meer pagina's, strategische landingspagina's en lokale SEO nodig hebben. Premium biedt uitgebreid maatwerk voor bedrijven met grotere ambities. Enterprise is bedoeld voor complexere projecten, zoals webshops, klantomgevingen en dashboards. Zo kies ik samen met u een pakket dat aansluit op uw bedrijf en doelstellingen.",
   },
   {
-    q: "Zijn er verborgen kosten?",
-    a: "Nee. WebBoost Partner werkt met een vaste prijs vooraf en twee betaaltermijnen: 50% bij de start en 50% bij livegang. Onderhoud, content schrijven, logo-ontwerp en doorlopende SEO vallen buiten de pakketten en worden apart geoffreerd of op uurtarief uitgevoerd.",
+    q: "Zijn er verborgen kosten bij het laten maken van een website?",
+    a: "Nee. Ik werk met een vooraf afgesproken vaste projectprijs. De betaling verloopt standaard in twee termijnen: 50% bij de start en 50% bij oplevering. Doorlopend onderhoud, het volledig schrijven van teksten, logo-ontwerp en aanvullende SEO-trajecten vallen buiten de standaardpakketten. Eventueel aanvullend werk bespreek ik vooraf met u.",
   },
   {
-    q: "Kan ik een pakket later uitbreiden?",
-    a: "Ja. Alle websites worden gebouwd op een schone Next.js-basis met 100% eigenaarschap van de code. U kunt later eenvoudig extra pagina's, een webshop, een klantomgeving of een CMS-koppeling toevoegen — zonder opnieuw te beginnen.",
+    q: "Kan ik mijn website later uitbreiden?",
+    a: "Ja. Ik bouw websites op een flexibele Next.js-basis. Daardoor kan uw website meegroeien met uw onderneming. Denk aan extra pagina's, een webshop, een klantomgeving, een blog of een CMS-koppeling. U behoudt bovendien het volledige eigenaarschap van de opgeleverde code.",
   },
   {
-    q: "Is onderhoud inbegrepen?",
-    a: "Nee, doorlopend onderhoud en SEO na oplevering vallen buiten de pakketten. U kunt wel een apart onderhoudscontract afsluiten of op uurtarief bijwerken. Doordat Next.js vrijwel onderhoudsvrij is, is de structurele belasting minimaal.",
+    q: "Is websiteonderhoud inbegrepen in de pakketten?",
+    a: "Doorlopend technisch onderhoud en SEO na oplevering zijn niet standaard inbegrepen. U kunt hiervoor een afzonderlijke onderhoudsafspraak maken of aanvullende werkzaamheden op uurbasis laten uitvoeren. De technische basis van Next.js is efficiënt en licht, maar periodiek onderhoud blijft belangrijk voor de veiligheid en betrouwbaarheid van uw website.",
   },
   {
-    q: "Wat zit er bewust niet in de pakketten?",
-    a: "Buiten scope vallen: het volledig schrijven of redigeren van paginateksten, het ontwerpen van een nieuw logo of huisstijl, doorlopend maandelijks SEO-onderhoud en linkbuilding, en het opzetten en beheren van betaalde advertentiecampagnes (Google Ads). Dit kan wel als aanvullend voorstel.",
+    q: "Wat is niet inbegrepen bij het laten maken van een website?",
+    a: "De standaardpakketten zijn exclusief het volledig schrijven of redigeren van paginateksten, het ontwerpen van een nieuw logo of een complete huisstijl, doorlopend SEO-onderhoud en linkbuilding en het beheren van betaalde advertentiecampagnes zoals Google Ads. Heeft u hierbij ondersteuning nodig? Dan bespreek ik graag de mogelijkheden en eventuele aanvullende kosten met u.",
   },
 ];
 
@@ -70,9 +73,9 @@ export default function PakkettenPage() {
                 "@type": "WebPage",
                 "@id": "https://www.webboostpartner.nl/pakketten#webpage",
                 url: "https://www.webboostpartner.nl/pakketten",
-                name: "Website Laten Maken Prijzen & Pakketten | WebBoost Partner",
+                name: "Website laten maken: prijzen en pakketten | WebBoost Partner",
                 description:
-                  "Transparante tarieven voor een professionele Next.js website. Vier pakketten voor ZZP en MKB, zonder verborgen kosten.",
+                  "Bekijk de vier websitepakketten van WebBoost Partner. Professioneel webdesign met Next.js, technische SEO en transparante prijzen.",
                 isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
                 about: { "@id": "https://www.webboostpartner.nl/#organization" },
                 author: { "@id": "https://www.webboostpartner.nl/over-mij#person" },
@@ -81,10 +84,10 @@ export default function PakkettenPage() {
               {
                 "@type": "Service",
                 "@id": "https://www.webboostpartner.nl/pakketten#service",
-                name: "Next.js website pakketten",
+                name: "Website laten maken met Next.js",
                 serviceType: "Webdesign en Next.js-websiteontwikkeling",
                 description:
-                  "Vier pakketten voor het laten maken van een Next.js-website: Starter, Professional, Premium en Enterprise.",
+                  "Professionele websites op maat voor zzp'ers en mkb-bedrijven. Vier websitepakketten met aandacht voor snelheid, techniek, SEO en gebruiksvriendelijkheid.",
                 provider: { "@id": "https://www.webboostpartner.nl/#organization" },
                 areaServed: [
                   { "@type": "City", name: "Rotterdam" },
@@ -92,50 +95,58 @@ export default function PakkettenPage() {
                 ],
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
-                  name: "Website pakketten",
+                  name: "Websitepakketten WebBoost Partner",
                   itemListElement: [
                     {
                       "@type": "Offer",
                       price: "1950",
                       priceCurrency: "EUR",
-                      description: "Starter — 3 tot 5 pagina's, SEO-basis, 95+ PageSpeed.",
+                      description:
+                        "Starter: 3 tot 5 pagina's, maatwerk Next.js-design en technische SEO-basis.",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Starter pakket",
-                        description: "Voor ZZP'ers en startende ondernemers: 3 tot 5 pagina's met solide SEO-basis.",
+                        name: "Starter websitepakket",
+                        description:
+                          "Voor zzp'ers en startende ondernemers die een professionele website nodig hebben.",
                       },
                     },
                     {
                       "@type": "Offer",
                       price: "3495",
                       priceCurrency: "EUR",
-                      description: "Professional — landingspagina's, lokale SEO Rotterdam, blogmodule.",
+                      description:
+                        "Professional: strategische landingspagina's, lokale SEO en blogmodule.",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Professional pakket",
-                        description: "Voor MKB: strategische landingspagina's, lokale SEO en blogmodule.",
+                        name: "Professional websitepakket",
+                        description:
+                          "Voor mkb-bedrijven die online willen groeien met strategische pagina's en lokale vindbaarheid.",
                       },
                     },
                     {
                       "@type": "Offer",
                       price: "5495",
                       priceCurrency: "EUR",
-                      description: "Premium — 10 tot 20 pagina's, conversiepsychologie, animaties, integraties.",
+                      description:
+                        "Premium: 10 tot 20 pagina's, maatwerkplatform, conversie-optimalisatie en integraties.",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Premium pakket",
-                        description: "Voor gevestigde bedrijven: custom platform met conversiepsychologie en integraties.",
+                        name: "Premium websitepakket",
+                        description:
+                          "Voor gevestigde bedrijven die een uitgebreid maatwerkplatform nodig hebben.",
                       },
                     },
                     {
                       "@type": "Offer",
                       price: "7995",
                       priceCurrency: "EUR",
-                      description: "Enterprise — vanaf €7.995. Complexe processen, webshops, dashboards, headless CMS.",
+                      description:
+                        "Enterprise: maatwerk voor complexe processen, webshops, dashboards en headless CMS.",
                       itemOffered: {
                         "@type": "Service",
-                        name: "Enterprise pakket",
-                        description: "Voor organisaties met complexe digitale processen, webshops of dashboards.",
+                        name: "Enterprise websitepakket",
+                        description:
+                          "Voor organisaties met complexe digitale processen en uitgebreide technische wensen.",
                       },
                     },
                   ],
@@ -145,8 +156,18 @@ export default function PakkettenPage() {
                 "@type": "BreadcrumbList",
                 "@id": "https://www.webboostpartner.nl/pakketten#breadcrumb",
                 itemListElement: [
-                  { "@type": "ListItem", position: 1, name: "Home", item: "https://www.webboostpartner.nl/" },
-                  { "@type": "ListItem", position: 2, name: "Pakketten", item: "https://www.webboostpartner.nl/pakketten" },
+                  {
+                    "@type": "ListItem",
+                    position: 1,
+                    name: "Home",
+                    item: "https://www.webboostpartner.nl/",
+                  },
+                  {
+                    "@type": "ListItem",
+                    position: 2,
+                    name: "Pakketten",
+                    item: "https://www.webboostpartner.nl/pakketten",
+                  },
                 ],
               },
               {
@@ -155,7 +176,10 @@ export default function PakkettenPage() {
                 mainEntity: faqs.map((f) => ({
                   "@type": "Question",
                   name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: f.a,
+                  },
                 })),
               },
             ],
@@ -167,20 +191,33 @@ export default function PakkettenPage() {
       <section className="bg-background pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="max-w-5xl mx-auto px-6 lg:px-8 text-center">
           <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
-            Investeringsopbouw
+            Transparante websiteprijzen
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            Transparante <span className="text-brand italic">tarieven</span>
+            Wat kost een website <span className="text-brand italic">laten maken?</span>
           </h1>
           <p className="text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed text-foreground-muted font-sans mb-10">
-            Duidelijkheid vooraf, maximaal resultaat achteraf. Vier heldere Next.js pakketten afgestemd op de groeifase van jouw onderneming. Altijd zonder onverwachte kosten tussendoor.
+            Een professionele website begint met een goed plan en duidelijke afspraken. Bekijk mijn vier Next.js-websitepakketten voor zzp en mkb. U weet vooraf wat u krijgt en wat uw investering is.
           </p>
 
           {/* TL;DR */}
           <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl mx-auto text-left">
-            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">Kort antwoord</p>
+            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
+              Kort antwoord
+            </p>
             <p className="text-base leading-relaxed text-foreground-muted font-sans">
-              WebBoost Partner biedt vier Next.js-pakketten: <strong className="text-foreground font-semibold">Starter €1.950</strong>, <strong className="text-foreground font-semibold">Professional €3.495</strong>, <strong className="text-foreground font-semibold">Premium €5.495</strong> en <strong className="text-foreground font-semibold">Enterprise vanaf €7.995</strong> (excl. btw). Alle pakketten inclusief maatwerk design, 95+ PageSpeed, technische SEO en 100% eigenaarschap. Betaling in twee termijnen (50/50).
+              Een website laten maken kan bij WebBoost Partner vanaf{" "}
+              <strong className="text-foreground font-semibold">€ 1.950</strong>{" "}
+              excl. btw. Ik bied vier pakketten: Starter{" "}
+              <strong className="text-foreground font-semibold">€ 1.950</strong>,
+              Professional{" "}
+              <strong className="text-foreground font-semibold">€ 3.495</strong>,
+              Premium{" "}
+              <strong className="text-foreground font-semibold">€ 5.495</strong>{" "}
+              en Enterprise vanaf{" "}
+              <strong className="text-foreground font-semibold">€ 7.995</strong>.
+              Elk pakket heeft een eigen omvang en mogelijkheden. U ontvangt vooraf
+              een duidelijke prijsopgave.
             </p>
           </div>
         </div>
@@ -194,78 +231,119 @@ export default function PakkettenPage() {
       {/* CONTENT SECTION */}
       <section className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          
           <p className="text-sm font-sans text-foreground-muted mb-10">
             Geschreven door{" "}
-            <Link href="/over-mij" className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">
-              Ron — WebBoost Partner
+            <Link
+              href="/over-mij"
+              className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              Ron, webbouwer bij WebBoost Partner
             </Link>
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Wat zit standaard in elk pakket?</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Wat zit standaard in elk websitepakket?
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ongeacht de omvang van je project, geloof ik dat elk digitaal fundament technisch perfect moet zijn. Daarom krijgt elke website deze basiselementen mee:
+            Of u nu een compacte website nodig heeft of een uitgebreider online platform, ik vind dat de technische basis altijd goed moet zijn. Daarom besteed ik bij ieder project aandacht aan snelheid, gebruiksvriendelijkheid en vindbaarheid in Google.
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             {[
-              { t: "Maatwerk Next.js ontwerp", d: "Geen dertien-in-een-dozijn sjablonen, maar een unieke uitstraling die past bij uw merkidentiteit." },
-              { t: "Responsive design", d: "Foutloze weergave en optimale gebruiksvriendelijkheid op smartphone, tablet en desktop." },
-              { t: "Technische SEO-optimalisatie", d: "Ingebouwde Google-richtlijnen zoals correcte metadata, sitemaps en gestructureerde data." },
-              { t: "Bliksemsnelle laadsnelheid", d: "Volledig geoptimaliseerd om afhakers op mobiele netwerken te voorkomen." },
-              { t: "Betrouwbare contactmogelijkheden", d: "Werkende formulieren inclusief directe e-mailnotificaties en eventuele WhatsApp-integratie." },
-              { t: "Conversiegericht fundament", d: "Logische navigatiestructuren en duidelijke knoppen die de bezoeker aanzetten tot actie." },
-              { t: "Google Analytics 4 setup", d: "Correct ingericht zodat u vanaf dag één uw bezoekersstromen nauwkeurig kunt meten." }
+              {
+                t: "Maatwerk Next.js-ontwerp",
+                d: "Geen standaard sjablonen, maar een professionele uitstraling die aansluit op uw onderneming en merkidentiteit.",
+              },
+              {
+                t: "Responsive webdesign",
+                d: "Een overzichtelijke website die goed werkt op smartphones, tablets en desktops.",
+              },
+              {
+                t: "Technische SEO-optimalisatie",
+                d: "Een goede technische basis met metadata, sitemaps en gestructureerde gegevens voor zoekmachines.",
+              },
+              {
+                t: "Snelle laadtijden",
+                d: "Geoptimaliseerde techniek en afbeeldingen voor een vlotte website-ervaring, ook op mobiele netwerken.",
+              },
+              {
+                t: "Betrouwbare contactmogelijkheden",
+                d: "Een werkend contactformulier met e-mailnotificaties en, waar gewenst, een WhatsApp-koppeling.",
+              },
+              {
+                t: "Conversiegericht ontwerp",
+                d: "Een logische navigatie en duidelijke actieknoppen die bezoekers helpen de volgende stap te zetten.",
+              },
+              {
+                t: "Google Analytics 4",
+                d: "Een correcte basisconfiguratie om inzicht te krijgen in het bezoek en gebruik van uw website.",
+              },
             ].map((item, i) => (
               <li key={i} className="flex items-start gap-3">
-                <Check className="text-brand shrink-0 mt-1" size={20} />
-                <span><strong className="text-foreground font-semibold">{item.t}</strong> — {item.d}</span>
+                <span className="text-brand shrink-0 mt-1 font-bold">✓</span>
+                <span>
+                  <strong className="text-foreground font-semibold">{item.t}</strong>{" "}
+                  {item.d}
+                </span>
               </li>
             ))}
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">Hoe kies je het juiste pakket?</h2>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">Starter — €1.950 excl. btw</h3>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">
+            Welk websitepakket past bij uw onderneming?
+          </h2>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">
+            Starter: € 1.950 excl. btw
+          </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Speciaal ontwikkeld voor ZZP&apos;ers en startende ondernemers die direct een serieus, professioneel online visitekaartje willen neerzetten. Dit omvat 3 tot 5 complete pagina&apos;s, een solide SEO-basis en een extreem snelle laadtijd om direct lokaal je stempel te drukken.
+            Het Starter-pakket is bedoeld voor zzp'ers en startende ondernemers die professioneel online zichtbaar willen zijn. U krijgt een maatwerkwebsite met 3 tot 5 pagina's, een technische SEO-basis en aandacht voor snelheid en gebruiksgemak. Een goede keuze als u een professioneel online visitekaartje wilt dat vertrouwen uitstraalt en aanvragen kan opleveren.
           </p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">Professional — €3.495 excl. btw</h3>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">
+            Professional: € 3.495 excl. btw
+          </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Jouw ideale keuze als MKB-ondernemer wanneer je website actief leads en aanvragen moet genereren via zoekmachines. Dit pakket is uitgebreid met strategische landingspagina&apos;s, lokale SEO-optimalisaties gericht op de regio Rotterdam, en een flexibele blog- of nieuwsmodule voor content marketing.
+            Het Professional-pakket is geschikt voor mkb-ondernemers die hun website actief willen inzetten om nieuwe klanten te bereiken. Naast de basis krijgt u onder andere strategische landingspagina's, lokale SEO gericht op Rotterdam en omgeving en een blog- of nieuwsmodule. Zo ontstaat er meer ruimte om uw diensten en expertise gericht onder de aandacht te brengen.
           </p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">Premium — €5.495 excl. btw</h3>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">
+            Premium: € 5.495 excl. btw
+          </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Voor gevestigde bedrijven die online de absolute top in hun branche willen claimen. Dit omvat een high-end, volledig custom platform (10 tot 20 pagina&apos;s), diepgaande conversiepsychologie, vloeiende animaties en naadloze integraties met jouw CRM- of online boekingssystemen.
+            Het Premium-pakket is bedoeld voor gevestigde bedrijven die behoefte hebben aan een uitgebreider digitaal platform. Ik realiseer een maatwerkwebsite met 10 tot 20 pagina's, aandacht voor conversie en passende animaties. Ook koppelingen met bijvoorbeeld een CRM- of boekingssysteem behoren tot de mogelijkheden.
           </p>
-          
-          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">Enterprise — vanaf €7.995 excl. btw</h3>
+
+          <h3 className="font-serif text-2xl text-foreground mt-8 mb-3">
+            Enterprise: vanaf € 7.995 excl. btw
+          </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Voor organisaties met complexe digitale processen, grotere webshops, klantomgevingen of dashboards. Inclusief complete merkstrategie, een headless CMS-koppeling voor flexibel beheer, en uitgebreide ondersteuning na livegang.
+            Het Enterprise-pakket is bedoeld voor organisaties met complexere digitale wensen. Denk aan grotere webshops, klantomgevingen, dashboards en uitgebreide API-koppelingen. Afhankelijk van het project kan ik een headless CMS integreren, zodat u uw content flexibel kunt beheren. De exacte investering bepaal ik op basis van uw wensen en de benodigde functionaliteit.
           </p>
+
           <p className="text-brand font-medium mb-8">
-            * Maatwerk is altijd mogelijk. Vraag gerust een voorstel op maat aan.
+            Heeft u andere wensen? Ik bespreek graag de mogelijkheden voor maatwerk.
           </p>
 
           {/* Callout box */}
           <div className="bg-background-secondary border-l-4 border-brand p-6 sm:p-8 my-10 rounded-r-sm">
             <h3 className="font-serif text-2xl text-foreground mb-3 flex items-center gap-2">
-              <ShoppingBag className="text-brand" size={24} /> Direct verkopen met een webshop?
+              <ShoppingBag className="text-brand" size={24} /> Een webshop laten maken?
             </h3>
             <p className="text-foreground-muted leading-relaxed text-lg">
-              Indien u producten online wilt verkopen, is het Enterprise-segment de juiste start. We integreren veilige betaalsystemen (iDEAL, Mollie, Stripe), richten overzichtelijke productpagina&apos;s in en leveren een stabiel admin-dashboard waarmee u eenvoudig zelf uw voorraad beheert. Dit is schaalbaar van 10 tot honderden producten.
+              Wilt u producten online verkopen? Dan is het Enterprise-pakket een mogelijk vertrekpunt. Ik kan onder andere veilige betaaloplossingen zoals iDEAL via Mollie of Stripe integreren, productpagina's inrichten en een beheersysteem realiseren waarmee u uw assortiment en voorraad kunt beheren. De exacte aanpak hangt af van het aantal producten en de gewenste functionaliteit.
             </p>
           </div>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Wat zit er bewust níet in?</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Wat is niet inbegrepen bij de websitepakketten?
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Eerlijkheid duurt het langst. Om misverstanden te voorkomen, vallen de volgende werkzaamheden buiten de scope van de standaardpakketten:
+            Ik vind het belangrijk dat vooraf duidelijk is wat u van een websitepakket mag verwachten. Daarom vallen de volgende werkzaamheden buiten de standaardpakketten:
           </p>
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>Het volledig schrijven of redigeren van de paginateksten (contentlevering).</span>
+              <span>Het volledig schrijven of redigeren van paginateksten.</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
@@ -273,40 +351,62 @@ export default function PakkettenPage() {
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>Doorlopend maandelijks SEO-onderhoud en linkbuilding na oplevering.</span>
+              <span>Doorlopend SEO-onderhoud en linkbuilding na oplevering.</span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>Het opzetten en beheren van betaalde advertentiecampagnes (Google Ads).</span>
+              <span>Het opzetten en beheren van betaalde advertentiecampagnes, zoals Google Ads.</span>
             </li>
           </ul>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Mocht u hier toch ondersteuning bij wensen, dan denk ik uiteraard graag met u mee via een aanvullend voorstel of een vast uurtarief.
+            Heeft u hierbij ondersteuning nodig? Dan bespreek ik graag met u wat nodig is en welk aanvullend voorstel daarbij past.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">Hoe verloopt de betaling?</h2>
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
+            Hoe verloopt de betaling?
+          </h2>
           <p className="text-foreground-muted leading-relaxed mb-10 text-lg">
-            Om het risico volledig transparant te verdelen, werk ik standaard in twee termijnen: 50% bij de start van het project en de resterende 50% pas wanneer de website volledig naar wens is gecontroleerd en live wordt gezet.
+            U betaalt standaard in twee termijnen: 50% bij de start van het project en de resterende 50% bij oplevering, nadat u de website heeft kunnen controleren. Zo zijn de afspraken vooraf helder en weet u precies waar u aan toe bent.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
-            Wil je eerst de techniek vergelijken? Lees{" "}
-            <Link href="/nextjs-vs-wordpress" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">Next.js vs WordPress</Link> of bekijk{" "}
-            <Link href="/website-laten-maken-rotterdam" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">website laten maken in Rotterdam</Link>.
-            SEO als los traject? Bekijk <Link href="/seo-rotterdam" className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors">SEO Rotterdam</Link>.
+            Wilt u weten waarom ik met Next.js werk? Lees dan{" "}
+            <Link
+              href="/nextjs-vs-wordpress"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              Next.js vs WordPress
+            </Link>{" "}
+            of bekijk mijn pagina over{" "}
+            <Link
+              href="/website-laten-maken-rotterdam"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              website laten maken in Rotterdam
+            </Link>
+            . Heeft u vooral hulp nodig bij uw online vindbaarheid? Bekijk dan{" "}
+            <Link
+              href="/seo-rotterdam"
+              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+            >
+              SEO Rotterdam
+            </Link>
+            .
           </p>
 
           <div className="pt-12 border-t border-border-subtle mt-16">
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">Veelgestelde vragen</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">
+              Veelgestelde vragen over websiteprijzen
+            </h2>
             <FAQ items={faqs} schemaId="pakketten" />
           </div>
         </div>
       </section>
 
       <CTASection
-        title="Ontdek welk pakket bij jouw doelen aansluit."
-        subtitle="Twijfel je over de juiste scope voor jouw onderneming? Plan een vrijblijvend adviesgesprek in en we kijken samen welk fundament jou het meeste rendement oplevert."
-        button="Plan gratis adviesgesprek"
+        title="Welk websitepakket past bij uw plannen?"
+        subtitle="Twijfelt u over de juiste aanpak of investering? Ik bespreek graag uw wensen en adviseer welk websitepakket het beste aansluit op uw onderneming."
+        button="Plan een vrijblijvend adviesgesprek"
         href="/contact?intent=advies"
       />
     </>
