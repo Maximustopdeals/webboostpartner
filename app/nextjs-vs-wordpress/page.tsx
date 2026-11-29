@@ -151,7 +151,7 @@ export default function NextjsVsWordpressPage() {
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-8">
           {/* WordPress Card */}
           <div className="bg-background border border-border-subtle p-8 sm:p-10 rounded-sm shadow-soft">
-            <p className="font-sans text-xs uppercase tracking-widest text-foreground-muted font-semibold mb-3">
+            <p className="font-sans text-xs uppercase tracking-widest text-[#B5DFC7] font-semibold mb-3">
               WordPress
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-5">
