@@ -2,9 +2,9 @@
 import { ArrowRight, Check } from "lucide-react";
 
 const benefits = [
-  "Controle van de mobiele en desktopprestaties",
+  "Controle van de prestaties op mobiel en desktop",
   "Beoordeling van belangrijke technische SEO-aspecten",
-  "Drie tot vijf concrete aandachtspunten",
+  "Drie tot vijf concrete verbeterpunten",
   "Persoonlijke terugkoppeling rechtstreeks van mij",
 ];
 
@@ -35,8 +35,8 @@ export default function WebsiteCheckSection() {
 
           <p className="max-w-2xl font-sans text-base leading-relaxed text-foreground-muted">
             U ontvangt een persoonlijke terugkoppeling met drie tot vijf
-            concrete aandachtspunten. Zo weet u waar uw website staat en
-            welke verbeteringen interessant kunnen zijn.
+            concrete verbeterpunten. Zo krijgt u inzicht in de sterke punten
+            van uw website en in wat eventueel beter kan.
           </p>
         </div>
 
@@ -70,8 +70,8 @@ export default function WebsiteCheckSection() {
             </Link>
 
             <p className="mt-5 text-center font-sans text-xs leading-relaxed text-foreground-muted">
-              Persoonlijke reactie binnen één tot twee werkdagen. Zonder
-              verplichtingen.
+              U ontvangt binnen één tot twee werkdagen een persoonlijke
+              reactie. Zonder verplichtingen.
             </p>
           </div>
         </div>
