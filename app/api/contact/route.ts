@@ -1,8 +1,34 @@
+
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { randomUUID } from "crypto";
+import { Redis } from "@upstash/redis";
+import { Ratelimit } from "@upstash/ratelimit";
 
 export const runtime = "nodejs";
+
+let rateLimiter: Ratelimit | null = null;
+
+function getRateLimiter(): Ratelimit {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!url || !token) {
+    throw new Error("Upstash Redis-configuratie ontbreekt.");
+  }
+
+  if (!rateLimiter) {
+    const redis = new Redis({ url, token });
+
+    rateLimiter = new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(5, "10 m"),
+      prefix: "webboostpartner:contact",
+    });
+  }
+
+  return rateLimiter;
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -39,6 +65,42 @@ function formatMessage(value: string): string {
 
 export async function POST(req: Request) {
   try {
+    // Rate limiting via Upstash Redis
+    const clientIp =
+      req.headers.get("x-real-ip")?.trim() ||
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      "unknown";
+
+    let withinLimit: boolean;
+
+    try {
+      const limiter = getRateLimiter();
+      const result = await limiter.limit(clientIp);
+
+      withinLimit = result.success;
+    } catch (error) {
+      console.error("Upstash Rate Limit Error:", error);
+
+      return NextResponse.json(
+        {
+          error:
+            "De beveiligingscontrole is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+        },
+        { status: 503 }
+      );
+    }
+
+    if (!withinLimit) {
+      return NextResponse.json(
+        {
+          error:
+            "U heeft tijdelijk te veel aanvragen verstuurd. Probeer het over enkele minuten opnieuw.",
+        },
+        { status: 429 }
+      );
+    }
+
+    // Resend API controleren
     const apiKey = process.env.RESEND_API_KEY;
 
     if (!apiKey) {
@@ -52,7 +114,15 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
 
+    // Formuliergegevens ophalen
     const data = await req.formData();
+
+    // Honeypot: automatisch ingevulde spam stil afhandelen
+    const honeypot = getText(data, "company_website", 200);
+
+    if (honeypot) {
+      return NextResponse.json({ success: true });
+    }
 
     const naam = getText(data, "naam", 150);
     const email = getText(data, "email", 254);
@@ -90,6 +160,7 @@ export async function POST(req: Request) {
       );
     }
 
+    // Bericht controleren
     if (bericht.length < 10) {
       return NextResponse.json(
         {
@@ -100,6 +171,7 @@ export async function POST(req: Request) {
       );
     }
 
+    // HTML-e-mail opbouwen
     const html = `
       <!DOCTYPE html>
       <html lang="nl">
@@ -223,6 +295,7 @@ export async function POST(req: Request) {
       </html>
     `;
 
+    // Platte tekstversie voor e-mailclients
     const plainText = `
 Nieuwe aanvraag via WebBoost Partner
 
@@ -246,11 +319,14 @@ Gevonden via: ${bron || "Niet opgegeven"}
 CTA-bron: ${ctaBron || "Geen"}
     `.trim();
 
+    // E-mail verzenden via Resend
+    const safeName = naam.replace(/[\r\n]+/g, " ");
+
     const { error } = await resend.emails.send({
       from: "WebBoost Partner <info@webboostpartner.nl>",
       to: ["info@webboostpartner.nl"],
       replyTo: email,
-      subject: `Nieuwe aanvraag via website van ${naam}`,
+      subject: `Nieuwe aanvraag via website van ${safeName}`,
       html,
       text: plainText,
       headers: {
@@ -283,4 +359,3 @@ CTA-bron: ${ctaBron || "Geen"}
     );
   }
 }
-

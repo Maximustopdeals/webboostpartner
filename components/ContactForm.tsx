@@ -1,5 +1,4 @@
-﻿
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -204,6 +203,24 @@ export default function ContactForm() {
       className="space-y-8 rounded-sm border border-border-subtle bg-background p-6 shadow-soft sm:p-10"
       data-testid="contact-form"
     >
+      {/* Verborgen spamcontrole (honeypot) */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+      >
+        <label htmlFor="company_website">
+          Laat dit veld leeg
+        </label>
+
+        <input
+          id="company_website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="mb-2 border-b border-border-subtle pb-6">
         <p className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           Persoonlijk contact
@@ -574,4 +591,3 @@ export default function ContactForm() {
     </form>
   );
 }
-
