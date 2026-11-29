@@ -19,8 +19,8 @@ export const projects: Project[] = [
     name: "De Islamitische Kraamzorg",
     url: "https://www.deislamitischekraamzorg.nl/",
     tagline:
-      "Liefdevolle Islamitische kraamzorg in Utrecht en omstreken. Een warme, toegankelijke website die 24/7 beschikbaarheid en vertrouwen uitstraalt.",
-    resultMetric: "Optimale gebruikerservaring en 24/7 bereikbaarheid",
+      "Een warme, toegankelijke website voor persoonlijke Islamitische kraamzorg in Utrecht en omgeving. De uitstraling sluit aan bij de zorg en aandacht die ouders mogen verwachten.",
+    resultMetric: "Warme uitstraling en duidelijke informatie",
     image: "/images/portfolio/Schermafbeelding-deislamitische-kraamzorg.webp",
     testimonial: {
       quote:
@@ -34,8 +34,8 @@ export const projects: Project[] = [
     name: "Kraamzorg 'T Gouden Hartje",
     url: "https://www.kraamzorg-tgoudenhartje.nl/",
     tagline:
-      "Een warm en persoonlijk platform voor kraamzorg. Gericht op rust, vertrouwen en een liefdevolle start voor het hele gezin.",
-    resultMetric: "Perfecte snelheidsscore en gebruikservaring",
+      "Een warm en persoonlijk platform voor kraamzorg. De website brengt rust, vertrouwen en de persoonlijke benadering van de praktijk samen.",
+    resultMetric: "Persoonlijke presentatie en gebruiksgemak",
     image: "/images/portfolio/Kraamzorg-tgoudenhartje-hero.jpg",
     testimonial: {
       quote:
@@ -49,8 +49,8 @@ export const projects: Project[] = [
     name: "Marley's Kraamzorg",
     url: "https://www.marleyskraamzorg.nl",
     tagline:
-      "Volledig maatwerk met een warme, betrouwbare uitstraling en een intuïtieve flow voor aanstaande ouders.",
-    resultMetric: "Laadtijd onder 1 seconde en 100% score",
+      "Een maatwerkwebsite met een warme, betrouwbare uitstraling en een intuïtieve aanmeldflow voor aanstaande ouders.",
+    resultMetric: "Maatwerkwebsite met gebruiksvriendelijke aanmeldflow",
     image: "/images/portfolio/marleyskraamzorg-hero.jpg",
     testimonial: {
       quote:
@@ -64,8 +64,8 @@ export const projects: Project[] = [
     name: "DTG Cleaning",
     url: "https://dtgcleaning.nl",
     tagline:
-      "Razendsnel lokaal platform, speciaal ingericht om direct meer offerte-aanvragen te ontvangen in de schoonmaakbranche.",
-    resultMetric: "Top 3 posities in Google en meer aanvragen",
+      "Een moderne website voor een schoonmaakbedrijf, met aandacht voor lokale vindbaarheid en een duidelijke route naar een offerteaanvraag.",
+    resultMetric: "Lokale vindbaarheid en offerteaanvragen",
     image: "/images/portfolio/dtg-cleaning.jpg",
     testimonial: {
       quote:
@@ -79,8 +79,8 @@ export const projects: Project[] = [
     name: "Autorijschool Valberg",
     url: "https://autorijschoolvalberg.nl",
     tagline:
-      "Overzichtelijke pagina's met slimme call-to-actions voor een constante stroom van nieuwe leerlingen.",
-    resultMetric: "5-Sterren gebruikerservaring en meer aanmeldingen",
+      "Een overzichtelijke website met duidelijke informatie over rijlessen en laagdrempelige mogelijkheden om contact op te nemen.",
+    resultMetric: "Overzichtelijke pagina's en duidelijke aanmeldroutes",
     image: "/images/portfolio/valberg.jpg",
     testimonial: {
       quote:
@@ -94,8 +94,8 @@ export const projects: Project[] = [
     name: "Luxe Webshop",
     url: "https://luxe-webshop.vercel.app",
     tagline:
-      "High-end e-commerce platform met een strak design en een vlekkeloos bestelproces.",
-    resultMetric: "Webshop op maat concept",
+      "Een concept voor een hoogwaardige webshop met een verzorgd ontwerp en een overzichtelijk bestelproces.",
+    resultMetric: "Concept voor een maatwerkwebshop",
     image: "/images/portfolio/luxe-webshop.jpg",
     isDemo: true,
   },
@@ -104,8 +104,8 @@ export const projects: Project[] = [
     name: "Inas Kraamzorg",
     url: "https://inaskraamzorg.nl",
     tagline:
-      "Zorgplatform met meertalige ondersteuning en een uiterst toegankelijke structuur voor mobiel gebruik.",
-    resultMetric: "Optimale mobiele ervaring en bereikbaarheid",
+      "Een website voor kraamzorg met meertalige informatie en een overzichtelijke structuur die prettig werkt op mobiele apparaten.",
+    resultMetric: "Meertalige informatie en mobiele toegankelijkheid",
     image: "/images/portfolio/inas.jpg",
     testimonial: {
       quote:
@@ -119,8 +119,8 @@ export const projects: Project[] = [
     name: "Cindy's Kraamzorg",
     url: "https://cindyskraamzorg.nl",
     tagline:
-      "Complete modernisering van een verouderde site. Nieuwe fotografie en een razendsnelle basis.",
-    resultMetric: "Lagere kosten en 3x snellere laadtijd",
+      "Een bestaande website is gemoderniseerd met een vernieuwde uitstraling, nieuwe fotografie en een technische basis voor de toekomst.",
+    resultMetric: "Modernisering en technische vernieuwing",
     image: "/images/portfolio/cindys-kraamzorg.jpg",
     testimonial: {
       quote:
@@ -134,9 +134,8 @@ export const projects: Project[] = [
     name: "Kraamzorg 't Gouden Wiegje",
     url: "https://kraamzorgtgoudenwiegje.nl/",
     tagline:
-      "Een zachte start. Een warme, rustgevende website die de persoonlijke kraamzorg van Vania perfect weerspiegelt en vertrouwen uitstraalt naar aanstaande ouders.",
-    resultMetric:
-      "Perfecte PageSpeed 100 (Desktop) & 95 (Mobiel) met 100 SEO-score",
+      "Een warme, rustgevende website die de persoonlijke kraamzorg van Vania weerspiegelt en aanstaande ouders een vertrouwd gevoel geeft.",
+    resultMetric: "Aandacht voor snelheid en technische optimalisatie",
     image: "/images/portfolio/Schermafbeelding -kraamzorgtgoudenwiegje.webp",
     testimonial: {
       quote:
