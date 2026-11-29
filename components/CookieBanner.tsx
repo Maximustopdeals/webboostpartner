@@ -19,6 +19,9 @@ declare global {
 function initializeGoogleTagManager() {
   if (typeof window === "undefined") return;
 
+  // Voorkom dubbele initialisatie en het opnieuw instellen van consent.
+  if (document.getElementById("google-tag-manager")) return;
+
   window.dataLayer = window.dataLayer || [];
 
   window.gtag =
@@ -27,6 +30,7 @@ function initializeGoogleTagManager() {
       window.dataLayer?.push(args);
     };
 
+  // Standaardinstellingen voordat Google Tag Manager wordt geladen.
   window.gtag("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -36,8 +40,6 @@ function initializeGoogleTagManager() {
     personalization_storage: "denied",
     security_storage: "granted",
   });
-
-  if (document.getElementById("google-tag-manager")) return;
 
   window.dataLayer.push({
     "gtm.start": new Date().getTime(),
@@ -56,9 +58,8 @@ function updateAnalyticsConsent(consent: Consent) {
   if (typeof window === "undefined") return;
 
   if (consent === "all") {
-    // DEZE REGEL IS CRUCIAAL VOOR NIEUWE BEZOEKERS
-    initializeGoogleTagManager(); 
-    
+    initializeGoogleTagManager();
+
     window.gtag?.("consent", "update", {
       analytics_storage: "granted",
       ad_storage: "denied",
@@ -86,7 +87,6 @@ export default function CookieBanner() {
       const stored = localStorage.getItem(STORAGE_KEY);
 
       if (stored === "all") {
-        initializeGoogleTagManager();
         updateAnalyticsConsent("all");
       }
 
@@ -120,7 +120,7 @@ export default function CookieBanner() {
     try {
       localStorage.setItem(STORAGE_KEY, consent);
     } catch {
-      if (consent === "all") return;
+      // De keuze geldt in deze sessie ook zonder browseropslag.
     }
 
     updateAnalyticsConsent(consent);
@@ -132,8 +132,7 @@ export default function CookieBanner() {
   return (
     <div
       className="fixed bottom-6 left-6 right-6 z-[60] rounded-md border border-border-subtle bg-background/95 shadow-xl backdrop-blur-md sm:right-auto sm:max-w-md"
-      role="dialog"
-      aria-modal="true"
+      role="region"
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-desc"
     >
@@ -155,13 +154,13 @@ export default function CookieBanner() {
               id="cookie-banner-desc"
               className="font-sans text-sm leading-relaxed text-foreground-muted"
             >
-              Wij gebruiken functionele cookies om de website goed te laten
-              werken. Met uw toestemming gebruiken wij daarnaast analytische
-              cookies om het gebruik van onze website te begrijpen. Lees meer
-              in ons{" "}
+              Ik gebruik functionele cookies om mijn website goed te laten
+              werken. Met uw toestemming gebruik ik daarnaast analytische
+              cookies om het gebruik van mijn website te begrijpen. Lees meer
+              in mijn{" "}
               <Link
                 href="/cookiebeleid"
-                className="font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
+                className="font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
               >
                 cookiebeleid
               </Link>.
@@ -172,7 +171,7 @@ export default function CookieBanner() {
             type="button"
             onClick={() => handleConsent("functional")}
             aria-label="Alleen functionele cookies gebruiken"
-            className="shrink-0 p-1 text-foreground-muted transition-colors hover:text-foreground"
+            className="shrink-0 rounded-sm p-1 text-foreground-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             <X size={18} />
           </button>
@@ -182,7 +181,7 @@ export default function CookieBanner() {
           <button
             type="button"
             onClick={() => handleConsent("all")}
-            className="flex-1 rounded-sm bg-brand px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-brand-hover"
+            className="flex-1 rounded-sm bg-brand px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Alles accepteren
           </button>
@@ -190,7 +189,7 @@ export default function CookieBanner() {
           <button
             type="button"
             onClick={() => handleConsent("functional")}
-            className="flex-1 rounded-sm bg-background-secondary px-4 py-3 font-sans text-sm font-medium text-foreground transition-colors hover:bg-border-subtle"
+            className="flex-1 rounded-sm bg-background-secondary px-4 py-3 font-sans text-sm font-medium text-foreground transition-colors hover:bg-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           >
             Alleen functioneel
           </button>
