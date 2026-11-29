@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -48,6 +49,9 @@ const dropdownId = "website-dropdown";
 const mobileMenuId = "mobile-navigation";
 const mobileSubmenuId = "mobile-website-submenu";
 
+const focusStyles =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2";
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -55,6 +59,9 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+
   const pathname = usePathname();
 
   useEffect(() => {
@@ -91,22 +98,6 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        setDropdownOpen(false);
-        setOpen(false);
-        setMobileSubOpen(false);
-      }
-    }
-
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, []);
-
-  useEffect(() => {
     setOpen(false);
     setDropdownOpen(false);
     setMobileSubOpen(false);
@@ -133,6 +124,25 @@ export default function Navbar() {
     setMobileSubOpen(false);
   };
 
+  const handleEscape = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Escape") {
+      return;
+    }
+
+    if (open) {
+      event.preventDefault();
+      closeMobileMenu();
+      mobileMenuButtonRef.current?.focus();
+      return;
+    }
+
+    if (dropdownOpen) {
+      event.preventDefault();
+      setDropdownOpen(false);
+      dropdownButtonRef.current?.focus();
+    }
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 w-full transition-[background-color,border-color,backdrop-filter,padding] duration-300 ${
@@ -141,15 +151,15 @@ export default function Navbar() {
           : "border-b border-transparent bg-transparent py-5"
       }`}
       data-testid="site-navbar"
+      onKeyDown={handleEscape}
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="flex items-center justify-between">
-
           {/* Logo */}
           <Link
             href="/"
             onClick={closeMobileMenu}
-            className="flex shrink-0 items-center gap-3 font-serif text-xl text-foreground transition-opacity hover:opacity-80 lg:text-2xl"
+            className={`flex shrink-0 items-center gap-3 font-serif text-xl text-foreground transition-opacity hover:opacity-80 lg:text-2xl ${focusStyles}`}
             aria-label="WebBoost Partner - Home"
           >
             <span className="grid h-9 w-9 place-items-center rounded-sm bg-brand text-white lg:h-10 lg:w-10">
@@ -173,15 +183,23 @@ export default function Navbar() {
                     className="relative"
                     onMouseEnter={() => setDropdownOpen(true)}
                     onMouseLeave={() => setDropdownOpen(false)}
-                    onFocus={() => setDropdownOpen(true)}
+                    onBlur={(event) => {
+                      if (
+                        !event.currentTarget.contains(
+                          event.relatedTarget as Node | null
+                        )
+                      ) {
+                        setDropdownOpen(false);
+                      }
+                    }}
                   >
                     <button
+                      ref={dropdownButtonRef}
                       type="button"
                       onClick={() => setDropdownOpen((value) => !value)}
                       aria-expanded={dropdownOpen}
                       aria-controls={dropdownId}
-                      aria-haspopup="true"
-                      className={`flex items-center gap-1.5 whitespace-nowrap text-sm font-medium transition-colors duration-200 ${
+                      className={`flex items-center gap-1.5 whitespace-nowrap text-sm font-medium transition-colors duration-200 ${focusStyles} ${
                         isSectionActive(item)
                           ? "text-brand"
                           : "text-foreground-muted hover:text-brand"
@@ -193,9 +211,7 @@ export default function Navbar() {
                         size={14}
                         aria-hidden="true"
                         className={`transition-transform duration-200 ${
-                          dropdownOpen
-                            ? "rotate-180 text-brand"
-                            : ""
+                          dropdownOpen ? "rotate-180 text-brand" : ""
                         }`}
                       />
                     </button>
@@ -205,30 +221,26 @@ export default function Navbar() {
                         id={dropdownId}
                         className="absolute left-0 top-full w-64 pt-4"
                       >
-                        <div
-                          role="menu"
-                          aria-label="Websitepagina's"
-                          className="overflow-hidden rounded-md border border-border-subtle bg-white py-2 shadow-elevated"
-                        >
+                        <ul className="overflow-hidden rounded-md border border-border-subtle bg-white py-2 shadow-elevated">
                           {item.children.map((child) => (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              role="menuitem"
-                              aria-current={
-                                isActive(child.href) ? "page" : undefined
-                              }
-                              onClick={() => setDropdownOpen(false)}
-                              className={`block px-5 py-3 text-sm transition-colors duration-200 ${
-                                isActive(child.href)
-                                  ? "bg-background-secondary/60 font-semibold text-brand"
-                                  : "text-foreground-muted hover:bg-background-secondary/40 hover:text-brand"
-                              }`}
-                            >
-                              {child.label}
-                            </Link>
+                            <li key={child.href}>
+                              <Link
+                                href={child.href}
+                                aria-current={
+                                  isActive(child.href) ? "page" : undefined
+                                }
+                                onClick={() => setDropdownOpen(false)}
+                                className={`block px-5 py-3 text-sm transition-colors duration-200 ${focusStyles} ${
+                                  isActive(child.href)
+                                    ? "bg-background-secondary/60 font-semibold text-brand"
+                                    : "text-foreground-muted hover:bg-background-secondary/40 hover:text-brand"
+                                }`}
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
                           ))}
-                        </div>
+                        </ul>
                       </div>
                     )}
                   </div>
@@ -239,7 +251,7 @@ export default function Navbar() {
                     aria-current={
                       isActive(item.href) ? "page" : undefined
                     }
-                    className={`whitespace-nowrap text-sm font-medium transition-colors duration-200 ${
+                    className={`whitespace-nowrap text-sm font-medium transition-colors duration-200 ${focusStyles} ${
                       isActive(item.href)
                         ? "text-brand"
                         : "text-foreground-muted hover:text-brand"
@@ -254,7 +266,7 @@ export default function Navbar() {
             {/* Desktop CTA */}
             <Link
               href="/contact?intent=quickscan"
-              className="ml-2 inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover focus-visible:outline-white"
+              className={`ml-2 inline-flex items-center gap-2 whitespace-nowrap rounded-sm bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover ${focusStyles}`}
             >
               <MonitorPlay size={16} aria-hidden="true" />
               Gratis Quickscan
@@ -263,9 +275,10 @@ export default function Navbar() {
 
           {/* Mobiele menuknop */}
           <button
+            ref={mobileMenuButtonRef}
             type="button"
             onClick={() => setOpen((value) => !value)}
-            className="grid h-10 w-10 place-items-center rounded-sm text-foreground transition-colors hover:bg-background-secondary hover:text-brand lg:hidden"
+            className={`grid h-10 w-10 place-items-center rounded-sm text-foreground transition-colors hover:bg-background-secondary hover:text-brand lg:hidden ${focusStyles}`}
             aria-label={open ? "Sluit menu" : "Open menu"}
             aria-expanded={open}
             aria-controls={mobileMenuId}
@@ -295,7 +308,7 @@ export default function Navbar() {
                       onClick={() =>
                         setMobileSubOpen((value) => !value)
                       }
-                      className={`flex w-full items-center justify-between rounded-sm py-3 text-sm font-semibold transition-colors ${
+                      className={`flex w-full items-center justify-between rounded-sm py-3 text-sm font-semibold transition-colors ${focusStyles} ${
                         isSectionActive(item)
                           ? "text-brand"
                           : "text-foreground hover:text-brand"
@@ -309,36 +322,35 @@ export default function Navbar() {
                         size={16}
                         aria-hidden="true"
                         className={`transition-transform duration-200 ${
-                          mobileSubOpen
-                            ? "rotate-180 text-brand"
-                            : ""
+                          mobileSubOpen ? "rotate-180 text-brand" : ""
                         }`}
                       />
                     </button>
 
                     {mobileSubOpen && (
-                      <div
+                      <ul
                         id={mobileSubmenuId}
                         className="ml-2 mt-1 space-y-1 border-l border-border-subtle py-2 pl-4"
                       >
                         {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={closeMobileMenu}
-                            aria-current={
-                              isActive(child.href) ? "page" : undefined
-                            }
-                            className={`block rounded-sm py-2 text-sm transition-colors ${
-                              isActive(child.href)
-                                ? "font-semibold text-brand"
-                                : "text-foreground-muted hover:text-brand"
-                            }`}
-                          >
-                            {child.label}
-                          </Link>
+                          <li key={child.href}>
+                            <Link
+                              href={child.href}
+                              onClick={closeMobileMenu}
+                              aria-current={
+                                isActive(child.href) ? "page" : undefined
+                              }
+                              className={`block rounded-sm py-2 text-sm transition-colors ${focusStyles} ${
+                                isActive(child.href)
+                                  ? "font-semibold text-brand"
+                                  : "text-foreground-muted hover:text-brand"
+                              }`}
+                            >
+                              {child.label}
+                            </Link>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     )}
                   </div>
                 ) : (
@@ -349,7 +361,7 @@ export default function Navbar() {
                     aria-current={
                       isActive(item.href) ? "page" : undefined
                     }
-                    className={`block rounded-sm py-3 text-sm font-semibold transition-colors ${
+                    className={`block rounded-sm py-3 text-sm font-semibold transition-colors ${focusStyles} ${
                       isActive(item.href)
                         ? "text-brand"
                         : "text-foreground hover:text-brand"
@@ -365,7 +377,7 @@ export default function Navbar() {
             <Link
               href="/contact?intent=quickscan"
               onClick={closeMobileMenu}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover"
+              className={`mt-5 flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-brand-hover ${focusStyles}`}
             >
               <MonitorPlay size={16} aria-hidden="true" />
               Gratis Quickscan
