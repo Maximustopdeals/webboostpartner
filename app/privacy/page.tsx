@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacyverklaring | WebBoost Partner",
   description:
-    "Privacyverklaring van WebBoost Partner. Lees hoe ik omga met uw persoonsgegevens, cookies en uw privacyrechten.",
+    "Lees hoe WebBoost Partner omgaat met uw persoonsgegevens, contactaanvragen, cookies en uw privacyrechten.",
   alternates: {
     canonical: "/privacy",
   },
@@ -23,10 +23,11 @@ export default function PrivacyPage() {
           <p className="text-lg leading-relaxed text-foreground-muted font-sans max-w-2xl">
             Laatst bijgewerkt:{" "}
             <strong className="text-foreground font-semibold">
-              19-09-2026
+              29-11-2026
             </strong>
             . WebBoost Partner respecteert uw privacy en gaat zorgvuldig om met
-            persoonsgegevens. In deze verklaring leest u hoe wij dat doen.
+            uw persoonsgegevens. In deze verklaring leest u welke gegevens ik
+            verwerk, waarom ik dat doe en welke rechten u heeft.
           </p>
         </div>
       </section>
@@ -34,14 +35,14 @@ export default function PrivacyPage() {
       {/* Content */}
       <section className="bg-background-secondary py-16 sm:py-24 border-t border-border-subtle">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          {/* 1. Wie zijn wij? */}
+          {/* 1. Wie ben ik? */}
           <div className="mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4 pb-3 border-b border-border-subtle">
-              1. Wie zijn wij?
+              1. Wie ben ik?
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
               WebBoost Partner is een eenmanszaak gevestigd aan de Neeltje
-              Griffijnstraat 12, 3065 KD Rotterdam. Wij zijn verantwoordelijk
+              Griffijnstraat 12, 3065 KD Rotterdam. Ik ben verantwoordelijk
               voor de verwerking van persoonsgegevens zoals beschreven in deze
               privacyverklaring.
             </p>
@@ -49,18 +50,26 @@ export default function PrivacyPage() {
               <strong className="text-foreground font-semibold">
                 Contact:
               </strong>{" "}
-              info@webboostpartner.nl &middot; 06-42628242
+              <a
+                href="mailto:info@webboostpartner.nl"
+                className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors font-medium"
+              >
+                info@webboostpartner.nl
+              </a>{" "}
+              &middot; 06-42628242
             </p>
           </div>
 
-          {/* 2. Welke gegevens verzamelen wij? */}
+          {/* 2. Welke gegevens verwerk ik? */}
           <div className="mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4 pb-3 border-b border-border-subtle">
-              2. Welke gegevens verzamelen wij?
+              2. Welke gegevens verwerk ik?
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij verwerken alleen persoonsgegevens die noodzakelijk zijn voor
-              onze dienstverlening. Dit kan onder meer betreffen:
+              Ik verwerk alleen persoonsgegevens die nodig zijn voor het
+              beantwoorden van aanvragen, het uitvoeren van opdrachten en het
+              functioneren en beveiligen van mijn website. Afhankelijk van uw
+              contact met mij kan het gaan om:
             </p>
             <ul className="space-y-3 text-base text-foreground-muted leading-relaxed font-sans pl-2">
               <li className="flex items-start gap-3">
@@ -69,7 +78,20 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Contactgegevens:
                   </strong>{" "}
-                  naam, e-mailadres, telefoonnummer, bedrijfsnaam en adres.
+                  uw naam, e-mailadres, telefoonnummer en bedrijfsnaam. Het
+                  telefoonnummer en de bedrijfsnaam zijn niet verplicht in het
+                  contactformulier.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Website- en aanvraaggegevens:
+                  </strong>{" "}
+                  het adres van uw website, uw bericht of toelichting en uw
+                  voorkeur voor bijvoorbeeld een website-analyse, offerte of
+                  adviesgesprek.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -78,8 +100,20 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Communicatie:
                   </strong>{" "}
-                  berichten die u ons toestuurt via het contactformulier,
-                  e-mail of telefoon.
+                  berichten die u mij toestuurt via het contactformulier,
+                  e-mail of telefoon en eventuele vervolgcommunicatie over uw
+                  aanvraag of opdracht.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Herkomstgegevens:
+                  </strong>{" "}
+                  informatie die u vrijwillig invult over hoe u WebBoost
+                  Partner heeft gevonden. Ook kan de website een aanvraagbron
+                  registreren die via de gebruikte link wordt meegestuurd.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -88,8 +122,11 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Technische gegevens:
                   </strong>{" "}
-                  IP-adres, browsertype, besturingssysteem en bezochte pagina&apos;s
-                  (via Google Analytics, voor zover van toepassing).
+                  gegevens die nodig kunnen zijn voor het functioneren en
+                  beveiligen van de website, zoals IP-adres, browsertype,
+                  bezochte pagina&apos;s en technische verbindingsgegevens.
+                  Wanneer u toestemming geeft voor statistieken, kunnen
+                  aanvullende gegevens via Google Analytics worden verwerkt.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -98,20 +135,23 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Opdrachtgegevens:
                   </strong>{" "}
-                  informatie die u aanlevert in het kader van een project, zoals
-                  teksten, afbeeldingen en logo&apos;s.
+                  informatie die u tijdens een project aanlevert, zoals
+                  teksten, afbeeldingen, logo&apos;s en andere gegevens die
+                  nodig zijn om uw website te realiseren.
                 </span>
               </li>
             </ul>
           </div>
 
-          {/* 3. Waarom verwerken wij uw gegevens? */}
+          {/* 3. Waarom verwerk ik uw gegevens? */}
           <div className="mb-12">
             <h2 className="font-serif text-2xl sm:text-3xl text-foreground mb-4 pb-3 border-b border-border-subtle">
-              3. Waarom verwerken wij uw gegevens?
+              3. Waarom verwerk ik uw gegevens?
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij gebruiken uw persoonsgegevens voor de volgende doeleinden:
+              Ik gebruik uw persoonsgegevens uitsluitend voor doelen die
+              verband houden met mijn dienstverlening en de werking van de
+              website:
             </p>
             <ul className="space-y-3 text-base text-foreground-muted leading-relaxed font-sans pl-2">
               <li className="flex items-start gap-3">
@@ -126,16 +166,28 @@ export default function PrivacyPage() {
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-                <span>Het onderhouden van de contactrelatie en nazorg.</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-                <span>Het verbeteren van onze website en diensten.</span>
+                <span>
+                  Het onderhouden van contact over uw aanvraag of opdracht en
+                  het verlenen van nazorg.
+                </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
                 <span>
-                  Het voldoen aan wettelijke verplichtingen, zoals de
+                  Het analyseren en verbeteren van de website en mijn
+                  dienstverlening, voor zover dit is toegestaan.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  Het beveiligen van de website en het voorkomen van misbruik.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  Het voldoen aan wettelijke verplichtingen, zoals de fiscale
                   administratie.
                 </span>
               </li>
@@ -148,27 +200,20 @@ export default function PrivacyPage() {
               4. Rechtsgrondslag
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij verwerken uw gegevens op basis van de volgende
-              rechtsgrondslagen uit de AVG:
+              Ik verwerk uw persoonsgegevens alleen wanneer daarvoor een
+              geldige rechtsgrondslag uit de Algemene Verordening
+              Gegevensbescherming (AVG) bestaat. Dit kan zijn:
             </p>
             <ul className="space-y-3 text-base text-foreground-muted leading-relaxed font-sans pl-2">
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    Toestemming:
+                    Uitvoering van een overeenkomst of voorbereidende
+                    werkzaamheden:
                   </strong>{" "}
-                  wanneer u toestemming geeft voor een verwerking waarvoor dat
-                  vereist is.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-                <span>
-                  <strong className="text-foreground font-semibold">
-                    Uitvoering van een overeenkomst:
-                  </strong>{" "}
-                  voor het leveren van onze diensten.
+                  bijvoorbeeld wanneer u een offerte aanvraagt of een opdracht
+                  met mij aangaat.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -177,7 +222,8 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Wettelijke verplichting:
                   </strong>{" "}
-                  bijvoorbeeld voor de fiscale administratie.
+                  bijvoorbeeld voor het bewaren van gegevens die nodig zijn
+                  voor mijn fiscale administratie.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -186,8 +232,22 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Gerechtvaardigd belang:
                   </strong>{" "}
-                  voor zover dit wettelijk is toegestaan, bijvoorbeeld voor
-                  het verbeteren van onze website en dienstverlening.
+                  bijvoorbeeld voor het beveiligen van de website, het
+                  beantwoorden van zakelijke correspondentie en het verbeteren
+                  van mijn dienstverlening, voor zover mijn belangen zwaarder
+                  wegen dan uw privacybelangen.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Toestemming:
+                  </strong>{" "}
+                  bijvoorbeeld voor het plaatsen van niet-noodzakelijke
+                  analytische cookies en het verzamelen van statistieken
+                  waarvoor toestemming vereist is. U kunt uw toestemming
+                  intrekken.
                 </span>
               </li>
             </ul>
@@ -199,12 +259,59 @@ export default function PrivacyPage() {
               5. Bewaartermijn
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij bewaren uw persoonsgegevens niet langer dan noodzakelijk is
-              voor het doel waarvoor zij zijn verzameld. Offertes en
-              correspondentie bewaren wij maximaal 2 jaar na afloop van het
-              contact. Financiële gegevens bewaren wij conform de wettelijke
-              bewaartermijn van 7 jaar. U kunt te allen tijde verzoeken om
-              verwijdering van uw gegevens.
+              Ik bewaar uw persoonsgegevens niet langer dan noodzakelijk is
+              voor het doel waarvoor ze zijn verzameld. Daarbij hanteer ik de
+              volgende uitgangspunten:
+            </p>
+            <ul className="space-y-3 text-base text-foreground-muted leading-relaxed font-sans pl-2">
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Aanvragen, offertes en correspondentie:
+                  </strong>{" "}
+                  in beginsel maximaal 2 jaar na het laatste contact, tenzij
+                  een langere bewaartermijn noodzakelijk is voor een lopende
+                  opdracht, een geschil of een wettelijke verplichting.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Financiële administratie:
+                  </strong>{" "}
+                  de gegevens die onder de fiscale bewaarplicht vallen, bewaar
+                  ik in principe 7 jaar, conform de wettelijke termijn.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Opdrachtgegevens:
+                  </strong>{" "}
+                  deze bewaar ik zolang dat nodig is voor de uitvoering,
+                  afronding en eventuele nazorg van de opdracht en voor zover
+                  wettelijke verplichtingen dat vereisen.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Analyticsgegevens:
+                  </strong>{" "}
+                  de bewaartermijn is afhankelijk van de instellingen van de
+                  gebruikte analysedienst.
+                </span>
+              </li>
+            </ul>
+            <p className="text-base text-foreground-muted leading-relaxed mt-4 font-sans">
+              Wanneer gegevens niet meer nodig zijn, verwijder ik deze of
+              anonimiseer ik ze. Een verzoek tot verwijdering betekent niet
+              automatisch dat ik gegevens kan verwijderen die ik wettelijk
+              verplicht ben te bewaren.
             </p>
           </div>
 
@@ -214,50 +321,68 @@ export default function PrivacyPage() {
               6. Delen met derden
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij verkopen uw gegevens niet aan derden. Wij delen uw gegevens
-              alleen wanneer dit noodzakelijk is voor onze dienstverlening:
+              Ik verkoop uw persoonsgegevens niet aan derden. Wel maak ik
+              gebruik van dienstverleners die bepaalde gegevens verwerken
+              wanneer dat nodig is voor mijn website en dienstverlening:
             </p>
             <ul className="space-y-3 text-base text-foreground-muted leading-relaxed font-sans pl-2">
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    Hosting:
+                    Vercel:
                   </strong>{" "}
-                  Vercel (voor het hosten van de website).
+                  voor de hosting en technische werking van mijn website.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    E-mailverwerking:
+                    Resend:
                   </strong>{" "}
-                  Resend (voor het verwerken en verzenden van berichten via het
-                  contactformulier).
+                  voor het verwerken en verzenden van berichten die via het
+                  contactformulier worden ingediend. Uw aanvraag wordt per
+                  e-mail naar info@webboostpartner.nl verzonden. Het
+                  e-mailadres dat u invult, wordt gebruikt als antwoordadres.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    Analytics:
+                    Google Tag Manager en Google Analytics:
                   </strong>{" "}
-                  Google Analytics, indien deze dienst op de website actief is
-                  en gegevens verzamelt.
+                  voor het beheren van meetinstrumenten en het verzamelen van
+                  websitegegevens wanneer de betreffende diensten actief zijn
+                  en u daarvoor toestemming heeft gegeven.
                 </span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
                 <span>
                   <strong className="text-foreground font-semibold">
-                    Overheid:
+                    Overheidsinstanties:
                   </strong>{" "}
-                  indien wettelijk verplicht, bijvoorbeeld voor de
-                  Belastingdienst.
+                  wanneer ik daartoe wettelijk verplicht ben, bijvoorbeeld op
+                  verzoek van de Belastingdienst.
                 </span>
               </li>
             </ul>
+            <p className="text-base text-foreground-muted leading-relaxed mt-4 font-sans">
+              Met dienstverleners die namens mij persoonsgegevens verwerken,
+              worden waar vereist afspraken gemaakt over de bescherming van
+              deze gegevens. Afhankelijk van de gebruikte dienst en de
+              technische instellingen kan verwerking buiten de Europese
+              Economische Ruimte plaatsvinden. In dat geval moet deze
+              verwerking voldoen aan de wettelijke vereisten voor
+              internationale doorgifte van persoonsgegevens.
+            </p>
+            <p className="text-base text-foreground-muted leading-relaxed mt-4 font-sans">
+              Via het contactformulier worden aanvragen per e-mail verzonden.
+              De contactformulierroute slaat de inhoud van uw aanvraag niet op
+              in een eigen database.
+            </p>
           </div>
 
           {/* 7. Beveiliging */}
@@ -266,11 +391,18 @@ export default function PrivacyPage() {
               7. Beveiliging
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij nemen passende technische en organisatorische maatregelen om
-              uw gegevens te beschermen tegen verlies, onbevoegde toegang of
-              wijziging. Onze website gebruikt HTTPS-encryptie. Wij maken
-              daarnaast gebruik van dienstverleners die nodig zijn voor het
-              functioneren van onze website en dienstverlening.
+              Ik neem passende technische en organisatorische maatregelen om
+              uw persoonsgegevens te beschermen tegen verlies, onbevoegde
+              toegang, misbruik of ongewenste wijziging. De website maakt
+              gebruik van een beveiligde HTTPS-verbinding. Daarnaast maak ik
+              gebruik van dienstverleners die nodig zijn voor de hosting en
+              verwerking van berichten.
+            </p>
+            <p className="text-base text-foreground-muted leading-relaxed font-sans">
+              Ondanks deze maatregelen kan geen enkele gegevensoverdracht via
+              internet of digitale opslag volledige veiligheid garanderen.
+              Heeft u het vermoeden dat uw gegevens niet goed zijn beveiligd?
+              Neem dan contact met mij op.
             </p>
           </div>
 
@@ -280,8 +412,9 @@ export default function PrivacyPage() {
               8. Uw rechten
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Onder de Algemene Verordening Gegevensbescherming (AVG) heeft u de
-              volgende rechten:
+              Op grond van de Algemene Verordening Gegevensbescherming (AVG)
+              heeft u verschillende rechten met betrekking tot uw
+              persoonsgegevens:
             </p>
             <ul className="space-y-3 text-base text-foreground-muted leading-relaxed font-sans pl-2">
               <li className="flex items-start gap-3">
@@ -290,7 +423,7 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Recht op inzage:
                   </strong>{" "}
-                  u mag weten welke gegevens wij van u hebben.
+                  u mag opvragen welke persoonsgegevens ik van u verwerk.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -299,7 +432,7 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Recht op correctie:
                   </strong>{" "}
-                  u mag onjuiste gegevens laten aanpassen.
+                  u mag onjuiste of onvolledige gegevens laten aanpassen.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -308,8 +441,8 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Recht op verwijdering:
                   </strong>{" "}
-                  u mag verzoeken om verwijdering van uw gegevens (&quot;recht
-                  om vergeten te worden&quot;).
+                  u mag verzoeken om verwijdering van uw persoonsgegevens,
+                  voor zover ik deze niet wettelijk hoef te bewaren.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -318,7 +451,8 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Recht op beperking:
                   </strong>{" "}
-                  u mag verzoeken om beperking van de verwerking.
+                  u mag in bepaalde situaties verzoeken om de verwerking van
+                  uw gegevens tijdelijk te beperken.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -327,8 +461,8 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Recht op dataportabiliteit:
                   </strong>{" "}
-                  u mag uw gegevens in een gestructureerd formaat ontvangen,
-                  voor zover dit recht van toepassing is.
+                  u mag uw gegevens in een gestructureerd en gangbaar digitaal
+                  formaat ontvangen, wanneer dit recht van toepassing is.
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -337,21 +471,35 @@ export default function PrivacyPage() {
                   <strong className="text-foreground font-semibold">
                     Recht van bezwaar:
                   </strong>{" "}
-                  u mag bezwaar maken tegen de verwerking van uw gegevens,
-                  voor zover de AVG dit recht biedt.
+                  u mag bezwaar maken tegen bepaalde verwerkingen op basis van
+                  een gerechtvaardigd belang.
+                </span>
+              </li>
+              <li className="flex items-start gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+                <span>
+                  <strong className="text-foreground font-semibold">
+                    Recht om toestemming in te trekken:
+                  </strong>{" "}
+                  wanneer een verwerking op uw toestemming is gebaseerd, kunt
+                  u deze toestemming op ieder moment intrekken. Dit heeft geen
+                  terugwerkende kracht.
                 </span>
               </li>
             </ul>
             <p className="text-base text-foreground-muted leading-relaxed mt-6 font-sans">
-              Om deze rechten uit te oefenen, kunt u contact met ons opnemen
-              via{" "}
+              U kunt uw verzoek indienen via{" "}
               <a
                 href="mailto:info@webboostpartner.nl"
                 className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors font-medium"
               >
                 info@webboostpartner.nl
               </a>
-              . Wij reageren in principe binnen één maand op uw verzoek.
+              . Om misbruik te voorkomen, kan ik u vragen uw identiteit te
+              bevestigen. Ik reageer in principe binnen één maand. In
+              uitzonderlijke gevallen kan deze termijn volgens de AVG met
+              maximaal twee maanden worden verlengd. Als dat nodig is, informeer
+              ik u daarover.
             </p>
           </div>
 
@@ -361,9 +509,13 @@ export default function PrivacyPage() {
               9. Klachten
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Heeft u een klacht over de verwerking van uw persoonsgegevens?
-              Neem dan contact met ons op. U heeft ook het recht om een klacht
-              in te dienen bij de Autoriteit Persoonsgegevens:{" "}
+              Heeft u een klacht over de manier waarop ik met uw
+              persoonsgegevens omga? Neem dan eerst contact met mij op, zodat
+              ik kan proberen het probleem op te lossen.
+            </p>
+            <p className="text-base text-foreground-muted leading-relaxed font-sans">
+              U heeft daarnaast het recht om een klacht in te dienen bij de
+              Autoriteit Persoonsgegevens. Meer informatie vindt u op{" "}
               <a
                 href="https://autoriteitpersoonsgegevens.nl"
                 target="_blank"
@@ -382,9 +534,11 @@ export default function PrivacyPage() {
               10. Wijzigingen
             </h2>
             <p className="text-base text-foreground-muted leading-relaxed mb-4 font-sans">
-              Wij kunnen deze privacyverklaring van tijd tot tijd wijzigen. De
-              meest actuele versie is altijd beschikbaar op deze pagina. Wij
-              raden u aan om deze verklaring regelmatig te raadplegen.
+              Ik kan deze privacyverklaring aanpassen wanneer mijn
+              dienstverlening, website of de wet- en regelgeving daarom vraagt.
+              De meest actuele versie staat altijd op deze pagina. Bovenaan de
+              verklaring vindt u de datum waarop deze voor het laatst is
+              bijgewerkt.
             </p>
           </div>
 
