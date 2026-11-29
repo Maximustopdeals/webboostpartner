@@ -168,7 +168,7 @@ export default function NextjsVsWordpressPage() {
           {/* Next.js Card */}
           <div className="bg-foreground text-white p-8 sm:p-10 rounded-sm shadow-soft relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-bl-full pointer-events-none" />
-            <p className="font-sans text-xs uppercase tracking-widest text-brand font-semibold mb-3">
+            <p className="font-sans text-xs uppercase tracking-widest text-[#D1FAE5] font-semibold mb-3">
               Moderne website (Next.js)
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl text-white mb-5">
