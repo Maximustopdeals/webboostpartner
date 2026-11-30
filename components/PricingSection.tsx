@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -136,7 +135,7 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
                 </div>
               )}
 
-              <div className={`mb-6 ${pkg.highlighted ? "text-brand" : "text-brand"}`}>
+              <div className={`mb-6 ${pkg.highlighted ? "text-emerald-300" : "text-brand"}`}>
                 {pkg.icon}
               </div>
 
