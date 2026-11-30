@@ -109,9 +109,11 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
             <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">
               Transparante investeringen
             </p>
+
             <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight mb-6">
               Kies een pakket dat<br />bij uw groeidoelen past.
             </h2>
+
             <p className="text-lg text-foreground-muted max-w-2xl font-sans">
               U weet vooraf waar u aan toe bent. Ik bouw iedere website op een snel, veilig en technisch goed vindbaar fundament. Zonder onverwachte kosten achteraf.
             </p>
@@ -145,8 +147,12 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
 
               <div className="mb-5">
                 <p className={`font-serif text-4xl tracking-tight ${pkg.highlighted ? "text-white" : "text-foreground"}`}>
-                  {pkg.price} <span className="text-sm font-sans font-medium text-foreground-muted">excl. btw</span>
+                  {pkg.price}{" "}
+                  <span className={`text-sm font-sans font-medium ${pkg.highlighted ? "text-white/70" : "text-foreground-muted"}`}>
+                    excl. btw
+                  </span>
                 </p>
+
                 <p className={`text-xs mt-2 font-sans ${pkg.highlighted ? "text-white/60" : "text-foreground-muted"}`}>
                   ({pkg.priceIncl} incl. 21% btw)
                 </p>
@@ -161,7 +167,7 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
               </p>
 
               {pkg.inheritFrom && (
-                <p className={`font-sans text-xs uppercase tracking-widest mb-4 font-semibold ${pkg.highlighted ? "text-brand" : "text-foreground-muted"}`}>
+                <p className={`font-sans text-xs uppercase tracking-widest mb-4 font-semibold ${pkg.highlighted ? "text-emerald-300" : "text-foreground-muted"}`}>
                   Alles uit {pkg.inheritFrom}, plus:
                 </p>
               )}
@@ -171,8 +177,9 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
                   <li key={idx} className="flex items-start gap-3">
                     <Check
                       size={18}
-                      className={`mt-0.5 shrink-0 ${pkg.highlighted ? "text-brand" : "text-brand"}`}
+                      className={`mt-0.5 shrink-0 ${pkg.highlighted ? "text-emerald-300" : "text-brand"}`}
                     />
+
                     <span className={`text-sm font-sans leading-snug ${pkg.highlighted ? "text-white/90" : "text-foreground-muted"}`}>
                       {feature}
                     </span>
