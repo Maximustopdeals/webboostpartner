@@ -12,6 +12,14 @@ import {
   MessageSquare,
 } from "lucide-react";
 
+const CONSENT_STORAGE_KEY = "cookie-consent";
+
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 interface FieldProps {
   label: string;
   name: string;
@@ -72,6 +80,30 @@ const isOfferteIntent = (value: string | null): boolean =>
 
 const isAdviesIntent = (value: string | null): boolean =>
   value === "advies" || value === "gesprek" || value === "adviesgesprek";
+
+function trackSuccessfulLead(leadType: "contact" | "website_check"): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    // Alleen meten wanneer analytische cookies zijn geaccepteerd.
+    if (localStorage.getItem(CONSENT_STORAGE_KEY) !== "all") {
+      return;
+    }
+
+    // GTM moet door de cookiebanner zijn geïnitialiseerd.
+    if (!Array.isArray(window.dataLayer)) {
+      return;
+    }
+
+    // Geen persoonsgegevens meesturen.
+    window.dataLayer.push({
+      event: "generate_lead",
+      lead_type: leadType,
+    });
+  } catch (error) {
+    console.error("GA4 conversiemeting kon niet worden uitgevoerd:", error);
+  }
+}
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -154,6 +186,14 @@ export default function ContactForm() {
         );
         setStatus("error");
         return;
+      }
+
+      // Alleen echte, succesvol verwerkte aanvragen meten.
+      // Honeypot-inzendingen tellen niet mee.
+      if (result?.success === true && result?.spam !== true) {
+        trackSuccessfulLead(
+          isWebsiteCheck ? "website_check" : "contact"
+        );
       }
 
       setStatus("success");

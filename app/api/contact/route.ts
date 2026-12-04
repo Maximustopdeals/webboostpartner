@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { randomUUID } from "crypto";
@@ -117,11 +116,14 @@ export async function POST(req: Request) {
     // Formuliergegevens ophalen
     const data = await req.formData();
 
-    // Honeypot: automatisch ingevulde spam stil afhandelen
+    // Honeypot: spam stil afhandelen zonder conversie te registreren
     const honeypot = getText(data, "company_website", 200);
 
     if (honeypot) {
-      return NextResponse.json({ success: true });
+      return NextResponse.json({
+        success: true,
+        spam: true,
+      });
     }
 
     const naam = getText(data, "naam", 150);
