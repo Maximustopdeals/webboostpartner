@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,6 +11,14 @@ import {
   Globe,
   MessageSquare,
 } from "lucide-react";
+
+const CONSENT_STORAGE_KEY = "cookie-consent";
+
+declare global {
+  interface Window {
+    dataLayer?: unknown[];
+  }
+}
 
 interface FieldProps {
   label: string;
@@ -55,7 +62,7 @@ function Field({
         placeholder={placeholder}
         autoComplete={autoComplete}
         data-testid={testid}
-        className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20"
+        className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
       />
     </div>
   );
@@ -73,6 +80,30 @@ const isOfferteIntent = (value: string | null): boolean =>
 
 const isAdviesIntent = (value: string | null): boolean =>
   value === "advies" || value === "gesprek" || value === "adviesgesprek";
+
+function trackSuccessfulLead(leadType: "contact" | "website_check"): void {
+  if (typeof window === "undefined") return;
+
+  try {
+    // Alleen meten wanneer analytische cookies zijn geaccepteerd.
+    if (localStorage.getItem(CONSENT_STORAGE_KEY) !== "all") {
+      return;
+    }
+
+    // GTM moet door de cookiebanner zijn geïnitialiseerd.
+    if (!Array.isArray(window.dataLayer)) {
+      return;
+    }
+
+    // Geen persoonsgegevens meesturen.
+    window.dataLayer.push({
+      event: "generate_lead",
+      lead_type: leadType,
+    });
+  } catch (error) {
+    console.error("GA4 conversiemeting kon niet worden uitgevoerd:", error);
+  }
+}
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
@@ -157,6 +188,14 @@ export default function ContactForm() {
         return;
       }
 
+      // Alleen echte, succesvol verwerkte aanvragen meten.
+      // Honeypot-inzendingen tellen niet mee.
+      if (result?.success === true && result?.spam !== true) {
+        trackSuccessfulLead(
+          isWebsiteCheck ? "website_check" : "contact"
+        );
+      }
+
       setStatus("success");
       form.reset();
 
@@ -204,6 +243,24 @@ export default function ContactForm() {
       className="space-y-8 rounded-sm border border-border-subtle bg-background p-6 shadow-soft sm:p-10"
       data-testid="contact-form"
     >
+      {/* Verborgen spamcontrole (honeypot) */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+      >
+        <label htmlFor="company_website">
+          Laat dit veld leeg
+        </label>
+
+        <input
+          id="company_website"
+          name="company_website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="mb-2 border-b border-border-subtle pb-6">
         <p className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
           Persoonlijk contact
@@ -356,7 +413,7 @@ export default function ContactForm() {
                 maxLength={5000}
                 rows={4}
                 placeholder="Zijn er specifieke punten waar u benieuwd naar bent? Dan kunt u dat hier aangeven."
-                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20"
+                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
                 data-testid="field-toelichting"
               />
             </div>
@@ -397,7 +454,7 @@ export default function ContactForm() {
                 maxLength={5000}
                 rows={5}
                 placeholder="Vertel kort iets over uw bedrijf, uw website of uw plannen. Waar kan ik u bij helpen?"
-                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20"
+                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
                 data-testid="field-bericht"
               />
 
@@ -512,7 +569,7 @@ export default function ContactForm() {
               name="bron"
               defaultValue=""
               data-testid="field-bron"
-              className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/20"
+              className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
             >
               <option value="">Maak een keuze</option>
               <option value="Google">Google</option>
@@ -549,7 +606,7 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-base font-semibold text-white transition-all duration-300 hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-base font-semibold text-white transition-all duration-300 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "loading" ? (
             <>
