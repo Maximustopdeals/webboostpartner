@@ -4,27 +4,32 @@ import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact | Website Laten Maken Rotterdam | WebBoost Partner",
+  title: "Contact | WebBoost Partner Rotterdam",
   description:
-    "Neem contact op met WebBoost Partner voor een website laten maken in Rotterdam, een gratis websitecheck of persoonlijk Next.js-advies. Rechtstreeks contact met Ron.",
+    "Neem contact op met Ron van WebBoost Partner. Bespreek uw plannen voor een nieuwe website, websiteverbetering of overstap naar Next.js. Persoonlijk advies en duidelijke afspraken.",
   alternates: { canonical: "/contact" },
 };
 
 interface ContactCardProps {
-  icon: React.ComponentType<{ size: number; strokeWidth?: number; className?: string }>;
+  icon: React.ComponentType<{
+    size: number;
+    strokeWidth?: number;
+    className?: string;
+  }>;
   label: string;
   children: React.ReactNode;
 }
 
 function ContactCard({ icon: Icon, label, children }: ContactCardProps) {
   return (
-    <div className="bg-background border border-border-subtle p-6 rounded-sm shadow-sm hover:shadow-soft hover:-translate-y-1 transition-all duration-300">
+    <div className="bg-background border border-border-subtle p-6 rounded-sm">
       <div className="flex items-start gap-4">
-        <div className="w-12 h-12 grid place-items-center bg-brand/10 text-brand rounded-full shrink-0">
-          <Icon size={22} strokeWidth={2} />
+        <div className="w-11 h-11 grid place-items-center bg-brand/10 text-brand rounded-full shrink-0">
+          <Icon size={21} strokeWidth={1.8} />
         </div>
-        <div>
-          <p className="font-sans text-xs uppercase tracking-widest text-foreground-muted font-semibold mb-1.5">
+
+        <div className="min-w-0">
+          <p className="font-sans text-sm text-foreground-muted mb-1.5">
             {label}
           </p>
           <div className="text-foreground font-sans">{children}</div>
@@ -37,35 +42,40 @@ function ContactCard({ icon: Icon, label, children }: ContactCardProps) {
 export default function ContactPage() {
   return (
     <>
-      {/* HERO */}
-      <section className="bg-background pt-32 pb-24 lg:pt-40 lg:pb-32">
+      {/* Hero */}
+      <section className="bg-background pt-32 pb-20 lg:pt-40 lg:pb-24">
         <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
-            Vrijblijvend advies
+          <p className="font-sans text-sm text-brand font-medium mb-5">
+            Contact
           </p>
 
           <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            Neem <span className="text-brand italic">contact</span> op.
+            Laten we uw plannen{" "}
+            <span className="text-brand italic">bespreken.</span>
           </h1>
 
-          <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Wilt u weten waar uw website online kansen laat liggen, een nieuwe website laten maken of overstappen naar Next.js? Stuur mij gerust een bericht. U ontvangt <strong className="text-foreground font-semibold">binnen 24 uur</strong> een persoonlijk antwoord rechtstreeks van mij, Ron. Geen geautomatiseerde berichten, maar eerlijk advies en een helder antwoord op uw vraag.
+          <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans">
+            Heeft u een nieuwe website nodig, wilt u uw bestaande website
+            verbeteren of overweegt u een overstap naar Next.js? Vertel mij
+            wat u voor ogen heeft. Ik denk met u mee en geef u eerlijk advies
+            over de mogelijkheden en de kosten.
           </p>
         </div>
       </section>
 
-      {/* CONTACT GRID */}
-      <section className="bg-background-secondary py-24 sm:py-32 border-t border-border-subtle">
+      {/* Contactgegevens en formulier */}
+      <section className="bg-background-secondary py-20 sm:py-24 border-t border-border-subtle">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-5 gap-12 lg:gap-16">
-
-          {/* LINKERKOLOM: Directe contactgegevens */}
+          {/* Contactgegevens */}
           <div className="lg:col-span-2 space-y-8">
             <div>
               <h2 className="font-serif text-3xl text-foreground mb-4">
-                Rechtstreeks contact
+                Persoonlijk contact
               </h2>
+
               <p className="text-foreground-muted font-sans leading-relaxed">
-                Heeft u een korte vraag of bespreekt u uw plannen liever telefonisch? Ik sta u graag persoonlijk te woord.
+                U heeft rechtstreeks contact met mij. U kunt uw vraag
+                hieronder sturen, maar natuurlijk ook bellen of mailen.
               </p>
             </div>
 
@@ -76,7 +86,7 @@ export default function ContactPage() {
                   className="hover:text-brand font-medium transition-colors text-lg"
                   data-testid="contact-phone"
                 >
-                  06‑42628242
+                  06-42628242
                 </a>
               </ContactCard>
 
@@ -90,28 +100,38 @@ export default function ContactPage() {
                 </a>
               </ContactCard>
 
-              <ContactCard icon={MapPin} label="Regio Rotterdam">
-                <span className="font-medium text-lg">Rotterdam, NL</span>
+              <ContactCard icon={MapPin} label="Rotterdam en omgeving">
+                <span className="font-medium text-lg">Rotterdam</span>
+
                 <p className="text-sm text-foreground-muted mt-2 leading-relaxed">
-                  Ik kom graag bij u langs in Rotterdam, Capelle aan den IJssel, Barendrecht, Schiedam, Ridderkerk of Krimpen aan den IJssel.
+                  Ik werk voor ondernemers in Rotterdam en omliggende
+                  plaatsen, waaronder Capelle aan den IJssel, Krimpen aan
+                  den IJssel, Ridderkerk, Barendrecht en Schiedam.
                 </p>
               </ContactCard>
 
-              <ContactCard icon={Clock} label="Persoonlijke reactie">
-                <span className="font-medium text-lg">Binnen 24 uur</span>
-                <p className="text-sm text-foreground-muted mt-2">
-                  Op werkdagen ontvangt u persoonlijk antwoord op uw bericht.
+              <ContactCard icon={Clock} label="Reactietijd">
+                <span className="font-medium text-lg">
+                  Binnen 24 tot 48 uur
+                </span>
+
+                <p className="text-sm text-foreground-muted mt-2 leading-relaxed">
+                  U ontvangt persoonlijk antwoord op uw bericht. Geen
+                  standaardreactie, maar een antwoord dat aansluit op uw
+                  vraag.
                 </p>
               </ContactCard>
             </div>
           </div>
 
-          {/* RECHTERKOLOM: Het dynamische contactformulier */}
+          {/* Contactformulier */}
           <div className="lg:col-span-3">
             <Suspense
               fallback={
-                <div className="bg-background border border-border-subtle p-8 rounded-sm shadow-soft">
-                  <p className="font-sans text-sm text-foreground-muted">Formulier laden...</p>
+                <div className="bg-background border border-border-subtle p-8 rounded-sm">
+                  <p className="font-sans text-sm text-foreground-muted">
+                    Het contactformulier wordt geladen...
+                  </p>
                 </div>
               }
             >
