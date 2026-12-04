@@ -2,7 +2,14 @@
 
 import React from "react";
 import Link from "next/link";
-import { Check, Zap, TrendingUp, Star, Layers, ArrowRight } from "lucide-react";
+import {
+  Check,
+  Zap,
+  TrendingUp,
+  Star,
+  Layers,
+  ArrowRight,
+} from "lucide-react";
 
 interface PricingPackage {
   id: string;
@@ -29,16 +36,17 @@ const packages: PricingPackage[] = [
     name: "Starter",
     price: "€1.950",
     priceIncl: "€2.359,50",
-    icon: <Zap size={32} strokeWidth={1.5} />,
-    forWho: "Voor zzp'ers en starters die een professioneel online visitekaartje willen.",
-    promise: "Snel, strak en klaar om aanvragen te ontvangen.",
+    icon: <Zap size={28} strokeWidth={1.5} />,
+    forWho:
+      "Voor zzp'ers en starters die een professionele website nodig hebben.",
+    promise:
+      "Een overzichtelijke website met de belangrijkste onderdelen voor uw onderneming.",
     features: [
       "3 tot 5 pagina's",
-      "Maatwerk Next.js design",
-      "95+ PageSpeed score",
+      "Maatwerk Next.js-ontwerp",
       "Technische SEO-basis",
       "Contactformulier",
-      "Google Analytics 4 setup",
+      "Google Analytics 4-configuratie",
     ],
   },
   {
@@ -47,9 +55,11 @@ const packages: PricingPackage[] = [
     price: "€3.495",
     priceIncl: "€4.228,95",
     badge: "Meest gekozen",
-    icon: <TrendingUp size={32} strokeWidth={1.5} />,
-    forWho: "Voor mkb-ondernemers die via Google actief leads en aanvragen willen genereren.",
-    promise: "Een sterk fundament voor online groei en lokale vindbaarheid.",
+    icon: <TrendingUp size={28} strokeWidth={1.5} />,
+    forWho:
+      "Voor mkb-ondernemers die hun diensten uitgebreider online willen presenteren.",
+    promise:
+      "Meer ruimte voor pagina's, lokale vindbaarheid en aanvullende functionaliteit.",
     inheritFrom: "Starter",
     highlighted: true,
     features: [
@@ -57,8 +67,9 @@ const packages: PricingPackage[] = [
       "Strategische landingspagina's",
       "Lokale SEO Rotterdam",
       "Blog- of nieuwsmodule",
-      "Uitgebreide conversie-optimalisatie",
+      "Conversie-optimalisatie",
       "WhatsApp-integratie",
+      "3 maanden hosting inbegrepen",
     ],
   },
   {
@@ -66,14 +77,16 @@ const packages: PricingPackage[] = [
     name: "Premium",
     price: "€5.495",
     priceIncl: "€6.648,95",
-    icon: <Star size={32} strokeWidth={1.5} />,
-    forWho: "Voor gevestigde bedrijven die online een sterke positie in hun branche willen opbouwen.",
-    promise: "High-end maatwerk met aandacht voor conversie en gebruikservaring.",
+    icon: <Star size={28} strokeWidth={1.5} />,
+    forWho:
+      "Voor gevestigde bedrijven die een uitgebreidere maatwerkwebsite nodig hebben.",
+    promise:
+      "Een uitgebreider platform met ruimte voor maatwerk en systeemkoppelingen.",
     inheritFrom: "Professional",
     features: [
       "10 tot 20 pagina's",
-      "Volledig custom platform",
-      "Diepgaande conversiepsychologie",
+      "Volledig maatwerkplatform",
+      "Uitgebreide conversie-optimalisatie",
       "Vloeiende animaties",
       "CRM- en boekingssysteemintegraties",
       "Uitgebreide SEO-strategie",
@@ -84,38 +97,48 @@ const packages: PricingPackage[] = [
     name: "Enterprise",
     price: "€7.995+",
     priceIncl: "Op aanvraag",
-    icon: <Layers size={32} strokeWidth={1.5} />,
-    forWho: "Voor organisaties met complexe digitale processen, grotere webshops of dashboards.",
-    promise: "Een schaalbare oplossing die aansluit op uw systemen en processen.",
+    icon: <Layers size={28} strokeWidth={1.5} />,
+    forWho:
+      "Voor organisaties met complexe digitale wensen en uitgebreide functionaliteit.",
+    promise:
+      "Een oplossing op maat, afgestemd op uw systemen en bedrijfsprocessen.",
     inheritFrom: "Premium",
     isCustom: true,
     features: [
-      "Volledig maatwerk en strategie",
+      "Maatwerk en projectstrategie",
       "Headless CMS-koppeling",
       "Webshop of klantomgeving",
       "Complexe API-koppelingen",
-      "Uitgebreide nazorg en support",
-      "Schaalbaar voor honderden producten",
+      "Aanvullende nazorg en support",
+      "Mogelijkheden voor grote productcatalogi",
     ],
   },
 ];
 
-export default function PricingSection({ compact = false }: PricingSectionProps) {
+export default function PricingSection({
+  compact = false,
+}: PricingSectionProps) {
   return (
-    <section className={`py-24 sm:py-32 ${compact ? "bg-transparent" : "bg-background-secondary"}`}>
+    <section
+      className={`py-20 sm:py-24 ${
+        compact ? "bg-transparent" : "bg-background-secondary"
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {!compact && (
-          <div className="max-w-3xl mb-16">
-            <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">
-              Transparante investeringen
+          <div className="max-w-3xl mb-14">
+            <p className="font-sans text-sm text-brand font-medium mb-4">
+              Websitepakketten
             </p>
 
             <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight mb-6">
-              Kies een pakket dat<br />bij uw groeidoelen past.
+              Een website die past bij uw onderneming.
             </h2>
 
-            <p className="text-lg text-foreground-muted max-w-2xl font-sans">
-              U weet vooraf waar u aan toe bent. Ik bouw iedere website op een snel, veilig en technisch goed vindbaar fundament. Zonder onverwachte kosten achteraf.
+            <p className="text-lg text-foreground-muted max-w-2xl font-sans leading-relaxed">
+              Bekijk de mogelijkheden en kies het pakket dat aansluit op uw
+              wensen. U ontvangt vooraf een duidelijke prijsopgave, zodat u
+              weet welke werkzaamheden en kosten u kunt verwachten.
             </p>
           </div>
         )}
@@ -125,62 +148,119 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
             <div
               key={pkg.id}
               id={`pakket-${pkg.id}`}
-              className={`relative flex flex-col p-8 rounded-sm transition-all duration-300 scroll-mt-24 ${
+              className={`relative flex flex-col p-7 sm:p-8 rounded-sm transition-all duration-300 scroll-mt-24 ${
                 pkg.highlighted
-                  ? "bg-foreground text-white shadow-soft lg:-translate-y-4 border border-foreground"
+                  ? "bg-foreground text-white shadow-soft border border-foreground"
                   : "bg-background border border-border-subtle shadow-sm hover:shadow-soft hover:border-foreground-muted/30"
               }`}
             >
               {pkg.badge && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-white px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-wider whitespace-nowrap z-20">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-white px-4 py-1 rounded-full text-xs font-medium whitespace-nowrap z-20">
                   {pkg.badge}
                 </div>
               )}
 
-              <div className={`mb-6 ${pkg.highlighted ? "text-emerald-300" : "text-brand"}`}>
+              <div
+                className={`mb-6 ${
+                  pkg.highlighted ? "text-emerald-300" : "text-brand"
+                }`}
+              >
                 {pkg.icon}
               </div>
 
-              <h3 className={`font-serif text-2xl mb-2 ${pkg.highlighted ? "text-white" : "text-foreground"}`}>
+              <h3
+                className={`font-serif text-2xl mb-3 ${
+                  pkg.highlighted ? "text-white" : "text-foreground"
+                }`}
+              >
                 {pkg.name}
               </h3>
 
-              <div className="mb-5">
-                <p className={`font-serif text-4xl tracking-tight ${pkg.highlighted ? "text-white" : "text-foreground"}`}>
+              <div className="mb-6">
+                <p
+                  className={`font-serif text-4xl tracking-tight ${
+                    pkg.highlighted ? "text-white" : "text-foreground"
+                  }`}
+                >
                   {pkg.price}{" "}
-                  <span className={`text-sm font-sans font-medium ${pkg.highlighted ? "text-white/70" : "text-foreground-muted"}`}>
+                  <span
+                    className={`text-sm font-sans font-medium ${
+                      pkg.highlighted
+                        ? "text-white/70"
+                        : "text-foreground-muted"
+                    }`}
+                  >
                     excl. btw
                   </span>
                 </p>
 
-                <p className={`text-xs mt-2 font-sans ${pkg.highlighted ? "text-white/60" : "text-foreground-muted"}`}>
-                  ({pkg.priceIncl} incl. 21% btw)
+                <p
+                  className={`text-xs mt-2 font-sans ${
+                    pkg.highlighted
+                      ? "text-white/60"
+                      : "text-foreground-muted"
+                  }`}
+                >
+                  {pkg.priceIncl === "Op aanvraag"
+                    ? "Prijs inclusief btw op aanvraag"
+                    : `${pkg.priceIncl} incl. 21% btw`}
                 </p>
               </div>
 
-              <p className={`text-sm leading-relaxed mb-4 font-sans ${pkg.highlighted ? "text-white/80" : "text-foreground-muted"}`}>
+              <p
+                className={`text-sm leading-relaxed mb-4 font-sans ${
+                  pkg.highlighted
+                    ? "text-white/80"
+                    : "text-foreground-muted"
+                }`}
+              >
                 {pkg.forWho}
               </p>
 
-              <p className={`text-sm font-medium leading-relaxed mb-6 pb-6 border-b ${pkg.highlighted ? "text-white border-white/20" : "text-foreground border-border-subtle"}`}>
+              <p
+                className={`text-sm font-medium leading-relaxed mb-6 pb-6 border-b ${
+                  pkg.highlighted
+                    ? "text-white border-white/20"
+                    : "text-foreground border-border-subtle"
+                }`}
+              >
                 {pkg.promise}
               </p>
 
               {pkg.inheritFrom && (
-                <p className={`font-sans text-xs uppercase tracking-widest mb-4 font-semibold ${pkg.highlighted ? "text-emerald-300" : "text-foreground-muted"}`}>
+                <p
+                  className={`font-sans text-xs mb-4 font-semibold ${
+                    pkg.highlighted
+                      ? "text-emerald-300"
+                      : "text-foreground-muted"
+                  }`}
+                >
                   Alles uit {pkg.inheritFrom}, plus:
                 </p>
               )}
 
               <ul className="space-y-4 mb-8 flex-1">
-                {pkg.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start gap-3">
+                {pkg.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-3"
+                  >
                     <Check
-                      size={18}
-                      className={`mt-0.5 shrink-0 ${pkg.highlighted ? "text-emerald-300" : "text-brand"}`}
+                      size={17}
+                      className={`mt-0.5 shrink-0 ${
+                        pkg.highlighted
+                          ? "text-emerald-300"
+                          : "text-brand"
+                      }`}
                     />
 
-                    <span className={`text-sm font-sans leading-snug ${pkg.highlighted ? "text-white/90" : "text-foreground-muted"}`}>
+                    <span
+                      className={`text-sm font-sans leading-relaxed ${
+                        pkg.highlighted
+                          ? "text-white/90"
+                          : "text-foreground-muted"
+                      }`}
+                    >
                       {feature}
                     </span>
                   </li>
@@ -189,17 +269,24 @@ export default function PricingSection({ compact = false }: PricingSectionProps)
 
               <Link
                 href={`/contact?intent=pakket_${pkg.id}`}
-                className={`mt-auto inline-flex items-center justify-center gap-2 font-sans font-medium px-6 py-3.5 rounded-sm transition-colors duration-200 text-sm ${
+                className={`mt-auto inline-flex items-center justify-center gap-2 font-sans font-medium px-5 py-3.5 rounded-sm transition-colors duration-200 text-sm ${
                   pkg.highlighted
                     ? "bg-brand text-white hover:bg-brand-hover"
                     : "bg-background-secondary text-foreground hover:bg-border-subtle"
                 }`}
               >
-                Offerte aanvragen <ArrowRight size={16} />
+                Offerte aanvragen
+                <ArrowRight size={16} />
               </Link>
             </div>
           ))}
         </div>
+
+        <p className="text-sm text-foreground-muted leading-relaxed mt-8 max-w-3xl">
+          Alle prijzen zijn exclusief btw. U levert zelf de teksten en foto's
+          aan. Aanvullende werkzaamheden, zoals tekstschrijven of uitgebreid
+          tekstredigeren, bespreek ik vooraf met u.
+        </p>
       </div>
     </section>
   );
