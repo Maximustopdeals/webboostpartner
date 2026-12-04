@@ -34,11 +34,11 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Wat kost een website laten maken bij WebBoost Partner?",
-    a: "Een website laten maken kan bij WebBoost Partner vanaf € 1.950 excl. btw. Het Starter-pakket kost € 1.950, Professional € 3.495 en Premium € 5.495. Het Enterprise-pakket begint bij € 7.995. De uiteindelijke prijs hangt onder andere af van het aantal pagina's, de gewenste functionaliteit en de omvang van het project. U ontvangt vooraf een duidelijke prijsopgave.",
+    a: "Een website laten maken kan bij WebBoost Partner vanaf € 1.950 excl. btw. Het Starter-pakket kost € 1.950, Professional € 3.495 en Premium € 5.495. Het Enterprise-pakket begint bij € 7.995 excl. btw. De uiteindelijke prijs hangt onder andere af van het aantal pagina's, de gewenste functionaliteit en de omvang van het project. U ontvangt vooraf een duidelijke prijsopgave.",
   },
   {
     q: "Wat is het verschil tussen de websitepakketten?",
-    a: "Starter is bedoeld voor zzp'ers en startende ondernemers die een professionele website nodig hebben. Professional biedt meer ruimte voor pagina's, strategische landingspagina's, lokale SEO en een blog- of nieuwsmodule. Premium is gericht op uitgebreid maatwerk, met onder andere 10 tot 20 pagina's en mogelijke systeemintegraties. Enterprise is bedoeld voor complexere projecten, zoals een webshop, klantomgeving of API-koppelingen.",
+    a: "Starter is bedoeld voor zzp'ers en startende ondernemers die een professionele website nodig hebben. Professional biedt meer ruimte voor pagina's, strategische landingspagina's, lokale SEO en een blog- of nieuwsmodule. Premium is gericht op uitgebreid maatwerk, met onder andere 10 tot 20 pagina's, conversie-optimalisatie en mogelijkheden voor systeemintegraties. Enterprise is bedoeld voor complexere projecten, zoals een webshop, klantomgeving of uitgebreide API-koppelingen.",
   },
   {
     q: "Zijn er verborgen kosten bij het laten maken van een website?",
@@ -123,7 +123,7 @@ const structuredData = {
             price: "5495",
             priceCurrency: "EUR",
             description:
-              "Maatwerkwebsite met 10 tot 20 pagina's, conversie-optimalisatie, animaties en mogelijkheden voor CRM- en boekingssysteemintegraties.",
+              "Maatwerkwebsite met 10 tot 20 pagina's, conversie-optimalisatie, animaties en mogelijkheden voor CRM- en boekingssysteemintegraties. De precieze mogelijkheden zijn afhankelijk van de gewenste koppeling en projectomvang.",
             itemOffered: {
               "@type": "Service",
               name: "Premium websitepakket",
@@ -135,7 +135,7 @@ const structuredData = {
             price: "7995",
             priceCurrency: "EUR",
             description:
-              "Maatwerkoplossing vanaf € 7.995 voor onder andere webshops, klantomgevingen, headless CMS en complexe API-koppelingen. De uiteindelijke prijs is afhankelijk van de projectomvang.",
+              "Maatwerkoplossing vanaf € 7.995 excl. btw voor onder andere webshops, klantomgevingen, headless CMS en complexe API-koppelingen, inclusief mogelijkheden voor aanvullende nazorg en support. De uiteindelijke prijs is afhankelijk van de projectomvang.",
             itemOffered: {
               "@type": "Service",
               name: "Enterprise websitepakket",
@@ -212,12 +212,14 @@ export default function PakkettenPage() {
             <p className="text-foreground-muted leading-relaxed font-sans">
               De pakketten beginnen bij{" "}
               <strong className="text-foreground font-semibold">
-                € 1.950 excl. btw
+                € 1.950 excl. btw (€ 2.359,50 incl. btw)
               </strong>
-              . Starter kost € 1.950, Professional € 3.495 en Premium €
-              5.495. Voor Enterprise beginnen de prijzen bij € 7.995. De
-              uiteindelijke investering hangt af van de omvang en functionaliteit
-              van uw website.
+              . Starter kost € 1.950 excl. btw (€ 2.359,50 incl. btw),
+              Professional € 3.495 excl. btw (€ 4.228,95 incl. btw) en Premium
+              € 5.495 excl. btw (€ 6.648,95 incl. btw). Enterprise begint bij
+              € 7.995 excl. btw (€ 9.673,95 incl. btw). De uiteindelijke
+              investering hangt af van de omvang en functionaliteit van uw
+              website.
             </p>
           </div>
         </div>
@@ -338,7 +340,10 @@ export default function PakkettenPage() {
             maatwerkwebsite nodig hebben. U krijgt 10 tot 20 pagina&apos;s,
             een maatwerkplatform en extra aandacht voor de gebruikerservaring
             en conversie. Ook animaties en koppelingen met bijvoorbeeld een
-            CRM- of boekingssysteem behoren tot de mogelijkheden.
+            CRM- of boekingssysteem behoren tot de mogelijkheden. De precieze
+            mogelijkheden en kosten van deze koppelingen zijn afhankelijk van
+            het gewenste systeem en de projectomvang. Dit bespreek ik vooraf
+            met u.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-10 mb-3">
@@ -348,8 +353,10 @@ export default function PakkettenPage() {
             Enterprise is bedoeld voor organisaties met uitgebreidere
             technische wensen of complexe digitale processen. Denk aan een
             webshop, klantomgeving, headless CMS of koppelingen met externe
-            systemen via API&apos;s. De precieze invulling en investering
-            bespreek ik op basis van uw wensen en de benodigde functionaliteit.
+            systemen via API&apos;s. Ook aanvullende nazorg en support kunnen
+            onderdeel zijn van het project. De precieze invulling, benodigde
+            functionaliteit en investering bespreek ik op basis van uw wensen
+            en de omvang van het project.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">

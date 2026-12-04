@@ -1,36 +1,41 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, X } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Next.js vs WordPress: wat past bij uw bedrijf? | WebBoost Partner",
+  title: "Next.js vs WordPress: welk platform kiest u? | WebBoost Partner",
   description:
-    "Next.js of WordPress? Vergelijk beide systemen op snelheid, SEO, veiligheid, onderhoud en kosten. Ontdek welk websiteplatform bij uw onderneming past.",
-  alternates: { canonical: "/nextjs-vs-wordpress" },
+    "Next.js of WordPress voor uw bedrijf? Vergelijk snelheid, SEO, veiligheid, onderhoud en kosten. Ontdek welk websiteplatform bij uw onderneming past.",
+  alternates: {
+    canonical: "/nextjs-vs-wordpress",
+  },
   keywords: [
     "Next.js vs WordPress",
-    "WordPress alternatief",
+    "Next.js of WordPress",
     "WordPress of Next.js",
-    "moderne website vs WordPress",
-    "trage WordPress website",
-    "website snelheid",
+    "WordPress alternatief",
+    "verschil Next.js en WordPress",
+    "Next.js website",
+    "WordPress website",
+    "moderne website laten maken",
+    "WordPress naar Next.js",
   ],
   openGraph: {
-    title: "Next.js vs WordPress: wat past bij uw bedrijf?",
+    title: "Next.js vs WordPress: welk platform kiest u?",
     description:
-      "Een eerlijke vergelijking van Next.js en WordPress op snelheid, SEO, onderhoud en veiligheid. Ontdek welk platform bij uw onderneming past.",
+      "Een eerlijke vergelijking van Next.js en WordPress. Bekijk de verschillen in snelheid, SEO, onderhoud, veiligheid en kosten.",
     url: "https://www.webboostpartner.nl/nextjs-vs-wordpress",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
-    type: "website",
+    type: "article",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Next.js vs WordPress: wat past bij uw bedrijf?",
+    title: "Next.js vs WordPress: welk platform kiest u?",
     description:
-      "Snelheid, vindbaarheid, onderhoud en kosten. Ontdek de verschillen tussen Next.js en WordPress.",
+      "Vergelijk Next.js en WordPress op snelheid, SEO, onderhoud en kosten. Ontdek wat bij uw onderneming past.",
   },
 };
 
@@ -42,507 +47,704 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Is Next.js beter voor SEO dan WordPress?",
-    a: "Niet automatisch. Met beide systemen kunt u goed vindbaar worden in Google. Next.js biedt veel controle over technische SEO, metadata, gestructureerde gegevens en de opbouw van pagina's. WordPress kan eveneens uitstekend presteren, maar de uiteindelijke resultaten hangen onder andere af van de technische inrichting, hosting, content en optimalisatie. Next.js biedt een sterke technische basis voor websites waarbij snelheid en prestaties belangrijk zijn.",
+    a: "Niet automatisch. Met beide systemen kunt u goed vindbaar worden in Google. Next.js geeft veel controle over technische SEO, metadata, gestructureerde gegevens en de opbouw van pagina's. WordPress kan eveneens uitstekend presteren. Uiteindelijk bepalen onder andere de kwaliteit van de content, techniek, gebruikerservaring en optimalisatie hoe goed een website presteert in zoekmachines.",
   },
   {
-    q: "Kan ik zelf content aanpassen in een Next.js-website?",
-    a: "Ja. Ik kan een Next.js-website koppelen aan een gebruiksvriendelijk contentmanagementsysteem (CMS), bijvoorbeeld Sanity of headless WordPress. Daarmee kunt u teksten, afbeeldingen en blogartikelen zelf aanpassen. Welke mogelijkheden u krijgt, stem ik vooraf af op uw wensen.",
+    q: "Is Next.js sneller dan WordPress?",
+    a: "Next.js biedt veel mogelijkheden om websites efficiënt en snel op te bouwen. Dat betekent niet dat iedere Next.js-website automatisch sneller is dan een WordPress-website. Een goed geoptimaliseerde WordPress-website kan eveneens uitstekende prestaties leveren. De hosting, code, afbeeldingen, scripts en technische inrichting maken het verschil.",
+  },
+  {
+    q: "Kan ik zelf teksten en afbeeldingen aanpassen op een Next.js-website?",
+    a: "Ja, dat is mogelijk. Een Next.js-website kan worden gekoppeld aan een contentmanagementsysteem (CMS), zoals Sanity of headless WordPress. Daarmee kunt u zelf teksten, afbeeldingen en blogartikelen beheren. De inrichting en mogelijkheden worden vooraf afgestemd op uw wensen.",
   },
   {
     q: "Wat kost een overstap van WordPress naar Next.js?",
-    a: "Een migratie start bij WebBoost Partner vanaf € 1.495 exclusief btw. De uiteindelijke prijs hangt af van het aantal pagina's, de bestaande functionaliteiten en de complexiteit van uw website. Vooraf ontvangt u een duidelijke offerte met een vaste prijs.",
+    a: "Een WordPress naar Next.js migratie start bij WebBoost Partner vanaf € 1.495 exclusief btw. De uiteindelijke investering hangt af van het aantal pagina's, de bestaande functionaliteiten, de gewenste vormgeving en de complexiteit van de website. Vooraf ontvangt u een duidelijke offerte met een vaste prijs.",
   },
   {
-    q: "Verlies ik mijn Google-posities bij een overstap?",
-    a: "Dat hoeft niet. Een zorgvuldige migratie begint met het in kaart brengen van bestaande URL's, metadata en interne links. Als URL's veranderen, stel ik passende 301-redirects in. Ook controleer ik de technische SEO na de overstap. Zo beperk ik het risico op verlies van bestaande vindbaarheid.",
+    q: "Verlies ik mijn Google-posities bij een overstap naar Next.js?",
+    a: "Een overstap hoeft niet tot verlies van bestaande Google-posities te leiden, maar vraagt om een zorgvuldige aanpak. Ik breng bestaande URL's, metadata en interne links in kaart. Wanneer URL's veranderen, stel ik passende 301-redirects in. Ook controleer ik de technische SEO na de migratie. Volledig behoud van posities kan echter nooit worden gegarandeerd.",
   },
   {
-    q: "Wanneer is WordPress de betere keuze?",
-    a: "WordPress kan een goede keuze zijn als u snel en voordelig online wilt, afhankelijk bent van specifieke plugins of graag werkt met de vertrouwde beheeromgeving. Voor eenvoudige websites die goed functioneren, is overstappen niet altijd nodig.",
+    q: "Wanneer kan ik beter bij WordPress blijven?",
+    a: "Als uw WordPress-website goed functioneert, snel genoeg is en aansluit bij uw wensen, is overstappen niet noodzakelijk. WordPress kan ook een goede keuze zijn wanneer u afhankelijk bent van specifieke plugins of de bestaande beheeromgeving prettig vindt. Een migratie moet een duidelijk voordeel opleveren.",
+  },
+  {
+    q: "Heb ik bij Next.js een CMS nodig?",
+    a: "Niet altijd. Als uw website voornamelijk uit vaste pagina's bestaat en wijzigingen via uw webbouwer verlopen, kan een afzonderlijk CMS overbodig zijn. Wanneer u regelmatig zelf teksten, afbeeldingen of artikelen wilt aanpassen, kan een gekoppeld CMS juist een praktische oplossing zijn.",
+  },
+];
+
+const comparisonRows = [
+  {
+    criterion: "Snelheid",
+    wordpress: "Afhankelijk van hosting, thema, plugins en optimalisatie.",
+    nextjs: "Veel controle over code, rendering en prestaties.",
+  },
+  {
+    criterion: "Technische SEO",
+    wordpress: "Veel mogelijkheden via instellingen en SEO-plugins.",
+    nextjs: "Metadata, structured data en technische SEO rechtstreeks in de code.",
+  },
+  {
+    criterion: "Onderhoud",
+    wordpress: "Regelmatige updates van WordPress, thema's en plugins.",
+    nextjs: "Updates van gebruikte packages en technische onderdelen.",
+  },
+  {
+    criterion: "Veiligheid",
+    wordpress: "Aandacht voor updates, plugins, accounts en hosting.",
+    nextjs: "Minder afhankelijk van plugins, maar applicatieonderhoud blijft nodig.",
+  },
+  {
+    criterion: "Startinvestering",
+    wordpress: "Vaak voordeliger om mee te beginnen.",
+    nextjs: "Maatwerk vraagt doorgaans een hogere initiële investering.",
+  },
+  {
+    criterion: "Content beheren",
+    wordpress: "Uitgebreide standaard beheeromgeving.",
+    nextjs: "Mogelijk via een gekoppeld CMS of maatwerkoplossing.",
+  },
+  {
+    criterion: "Ontwerp",
+    wordpress: "Veel bestaande thema's en mogelijkheden voor maatwerk.",
+    nextjs: "Volledig op maat op te bouwen.",
+  },
+  {
+    criterion: "Eigenaarschap",
+    wordpress: "Afhankelijk van hosting, licenties en afspraken.",
+    nextjs: "Toegang tot de eigen broncode en repository volgens de gemaakte afspraken.",
+  },
+  {
+    criterion: "Uitbreidbaarheid",
+    wordpress: "Uit te breiden met plugins en maatwerk.",
+    nextjs: "Flexibel uit te breiden met eigen functionaliteiten en koppelingen.",
   },
 ];
 
 export default function NextjsVsWordpressPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#webpage",
+        url: "https://www.webboostpartner.nl/nextjs-vs-wordpress",
+        name: "Next.js vs WordPress: welk platform kiest u?",
+        description:
+          "Een eerlijke vergelijking tussen WordPress en Next.js op het gebied van snelheid, SEO, veiligheid, onderhoud en kosten.",
+        isPartOf: {
+          "@id": "https://www.webboostpartner.nl/#website",
+        },
+        about: {
+          "@id": "https://www.webboostpartner.nl/#organization",
+        },
+        author: {
+          "@id": "https://www.webboostpartner.nl/over-mij#person",
+        },
+        inLanguage: "nl-NL",
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#article",
+        headline: "Next.js vs WordPress: welk platform kiest u?",
+        description:
+          "Een praktische vergelijking van Next.js en WordPress voor ondernemers die een website willen laten maken of hun bestaande website willen verbeteren.",
+        author: {
+          "@id": "https://www.webboostpartner.nl/over-mij#person",
+        },
+        publisher: {
+          "@id": "https://www.webboostpartner.nl/#organization",
+        },
+        mainEntityOfPage: {
+          "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#webpage",
+        },
+        inLanguage: "nl-NL",
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#faq",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#breadcrumbs",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.webboostpartner.nl",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Next.js vs WordPress",
+            item: "https://www.webboostpartner.nl/nextjs-vs-wordpress",
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <>
-      {/* JSON-LD */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "WebPage",
-                "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#webpage",
-                url: "https://www.webboostpartner.nl/nextjs-vs-wordpress",
-                name: "Next.js vs WordPress: wat past bij uw bedrijf?",
-                description:
-                  "Een vergelijking tussen WordPress en Next.js op het gebied van snelheid, SEO, onderhoud, veiligheid en kosten.",
-                isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
-                about: { "@id": "https://www.webboostpartner.nl/#organization" },
-                author: { "@id": "https://www.webboostpartner.nl/over-mij#person" },
-                inLanguage: "nl-NL",
-              },
-              {
-                "@type": "FAQPage",
-                "@id": "https://www.webboostpartner.nl/nextjs-vs-wordpress#faq",
-                mainEntity: faqs.map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-              },
-            ],
-          }),
+          __html: JSON.stringify(jsonLd),
         }}
       />
 
       {/* HERO */}
       <section className="bg-background pt-32 pb-24 lg:pt-40 lg:pb-32">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
+        <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <p className="mb-6 font-sans text-xs font-bold uppercase tracking-[0.25em] text-brand">
             Next.js vs WordPress
           </p>
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            Next.js <span className="text-brand italic">vs</span> WordPress
+
+          <h1 className="mb-8 font-serif text-5xl leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            Next.js <span className="italic text-brand">vs</span> WordPress
           </h1>
-          <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Twee veelgebruikte manieren om een website te bouwen, elk met eigen
-            voordelen. Geen ingewikkeld technisch verhaal, maar een heldere
-            vergelijking. Wat betekenen de verschillen voor de{" "}
-            <strong className="text-foreground font-semibold">
-              snelheid, vindbaarheid, het onderhoud en de groei
-            </strong>{" "}
-            van uw onderneming?
+
+          <p className="mb-10 max-w-3xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
+            Welk platform past het beste bij uw onderneming? WordPress is
+            toegankelijk en vertrouwd. Next.js biedt veel vrijheid voor
+            maatwerk en technische optimalisatie. Ik vergelijk beide systemen
+            op snelheid, vindbaarheid, veiligheid, onderhoud en kosten. Zo
+            ontdekt u welke oplossing aansluit bij uw website en uw plannen.
           </p>
 
-          {/* TL;DR */}
-          <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl mb-10">
-            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
+          {/* Kort antwoord */}
+          <div className="mb-10 max-w-3xl rounded-sm border border-border-subtle bg-background-secondary p-6 sm:p-8">
+            <p className="mb-3 font-sans text-xs font-bold uppercase tracking-widest text-brand">
               Kort antwoord
             </p>
-            <p className="text-base leading-relaxed text-foreground-muted font-sans">
-              <strong className="text-foreground font-semibold">Next.js</strong>{" "}
-              biedt een sterke technische basis voor snelle, op maat gemaakte
-              websites met veel controle over SEO en prestaties.{" "}
-              <strong className="text-foreground font-semibold">WordPress</strong>{" "}
-              is toegankelijk, flexibel en vaak voordeliger om mee te starten.
-              Voor zzp&apos;ers en mkb-bedrijven in Rotterdam die waarde hechten
-              aan snelheid, maatwerk en online vindbaarheid, kan Next.js een
-              uitstekende keuze zijn. Een goed werkende WordPress-website hoeft
-              echter niet zonder reden vervangen te worden.
+
+            <p className="font-sans text-base leading-relaxed text-foreground-muted">
+              <strong className="font-semibold text-foreground">
+                WordPress
+              </strong>{" "}
+              is een goede keuze als u een vertrouwde beheeromgeving zoekt,
+              afhankelijk bent van specifieke plugins of voordelig wilt
+              beginnen.{" "}
+              <strong className="font-semibold text-foreground">
+                Next.js
+              </strong>{" "}
+              is interessant wanneer maatwerk, technische controle,
+              uitbreidbaarheid en prestaties belangrijk zijn. Beide systemen
+              kunnen goed scoren in Google. Een goed werkende WordPress-website
+              hoeft daarom niet zonder duidelijke reden vervangen te worden.
             </p>
           </div>
 
-          <div className="mt-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <Link
               href="/contact?intent=quickscan"
-              className="inline-flex items-center justify-center gap-2 bg-brand text-white font-sans font-medium px-8 py-4 rounded-sm hover:bg-brand-hover transition-all duration-300"
+              className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans font-medium text-white transition-all duration-300 hover:bg-brand-hover"
             >
-              Vraag gratis website-scan aan <ArrowRight size={18} />
+              Vraag een gratis websitecheck aan
+              <ArrowRight size={18} />
+            </Link>
+
+            <Link
+              href="/website-laten-maken-rotterdam"
+              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-foreground transition-colors hover:text-brand"
+            >
+              Website laten maken
+              <ArrowRight size={16} />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* SIDE-BY-SIDE */}
-      <section className="bg-background-secondary py-24 sm:py-32 border-y border-border-subtle">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-2 gap-8">
-          {/* WordPress Card */}
-          <div className="bg-background border border-border-subtle p-8 sm:p-10 rounded-sm shadow-soft">
-            <p className="font-sans text-xs uppercase tracking-widest text-[#B5DFC7] font-semibold mb-3">
+      {/* TWEE SYSTEMEN */}
+      <section className="border-y border-border-subtle bg-background-secondary py-24 sm:py-32">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-2 lg:px-8">
+          <div className="rounded-sm border border-border-subtle bg-background p-8 shadow-soft sm:p-10">
+            <p className="mb-3 font-sans text-xs font-semibold uppercase tracking-widest text-foreground-muted">
               WordPress
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-5">
-              De bekende standaard
+
+            <h2 className="mb-5 font-serif text-3xl text-foreground sm:text-4xl">
+              Toegankelijk en veelzijdig
             </h2>
-            <p className="text-foreground-muted leading-relaxed font-sans">
-              WordPress wordt wereldwijd voor miljoenen websites gebruikt. Het
-              systeem is toegankelijk, flexibel en vertrouwd. U kunt relatief
-              eenvoudig online gaan en teksten en afbeeldingen beheren via een
-              uitgebreide beheeromgeving.
+
+            <p className="mb-6 font-sans leading-relaxed text-foreground-muted">
+              WordPress is een bekend contentmanagementsysteem waarmee u
+              relatief eenvoudig een website kunt beheren. Dankzij thema's,
+              plugins en een uitgebreide beheeromgeving is het voor veel
+              ondernemers een praktische oplossing.
             </p>
+
+            <ul className="space-y-3 font-sans text-sm text-foreground-muted">
+              <li className="flex items-start gap-3">
+                <Check size={17} className="mt-0.5 shrink-0 text-brand" />
+                Zelf teksten en afbeeldingen beheren
+              </li>
+              <li className="flex items-start gap-3">
+                <Check size={17} className="mt-0.5 shrink-0 text-brand" />
+                Veel beschikbare thema's en plugins
+              </li>
+              <li className="flex items-start gap-3">
+                <Check size={17} className="mt-0.5 shrink-0 text-brand" />
+                Geschikt voor uiteenlopende websites
+              </li>
+            </ul>
           </div>
 
-          {/* Next.js Card */}
-          <div className="bg-foreground text-white p-8 sm:p-10 rounded-sm shadow-soft relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-brand/10 rounded-bl-full pointer-events-none" />
-            <p className="font-sans text-xs uppercase tracking-widest text-[#D1FAE5] font-semibold mb-3">
-              Moderne website (Next.js)
+          <div className="relative overflow-hidden rounded-sm bg-foreground p-8 text-white shadow-soft sm:p-10">
+            <div className="pointer-events-none absolute right-0 top-0 h-32 w-32 rounded-bl-full bg-brand/10" />
+
+            <p className="relative mb-3 font-sans text-xs font-semibold uppercase tracking-widest text-[#D1FAE5]">
+              Next.js
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-white mb-5">
-              De moderne aanpak
+
+            <h2 className="relative mb-5 font-serif text-3xl text-white sm:text-4xl">
+              Maatwerk en technische controle
             </h2>
-            <p className="leading-relaxed text-gray-300 font-sans">
-              Met Next.js bouw ik websites op maat, met veel aandacht voor
-              snelheid, technische SEO en gebruiksgemak. De techniek biedt
-              mogelijkheden om een website efficiënt op te bouwen, zonder
-              afhankelijk te zijn van een groot aantal WordPress-plugins.
+
+            <p className="relative mb-6 font-sans leading-relaxed text-gray-300">
+              Met Next.js bouw ik websites op maat. De techniek biedt veel
+              controle over de code, de opbouw van pagina's en de manier waarop
+              onderdelen worden geladen. Dat maakt het een interessante basis
+              voor websites die verder moeten kunnen groeien.
             </p>
+
+            <ul className="relative space-y-3 font-sans text-sm text-gray-300">
+              <li className="flex items-start gap-3">
+                <Check size={17} className="mt-0.5 shrink-0 text-[#D1FAE5]" />
+                Een ontwerp dat aansluit bij uw onderneming
+              </li>
+              <li className="flex items-start gap-3">
+                <Check size={17} className="mt-0.5 shrink-0 text-[#D1FAE5]" />
+                Veel controle over technische prestaties
+              </li>
+              <li className="flex items-start gap-3">
+                <Check size={17} className="mt-0.5 shrink-0 text-[#D1FAE5]" />
+                Flexibel uit te breiden met maatwerk
+              </li>
+            </ul>
           </div>
         </div>
       </section>
 
       {/* VERGELIJKINGSTABEL */}
       <section className="bg-background py-24 sm:py-32">
-        <div className="max-w-4xl mx-auto px-6 lg:px-8">
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8 text-center">
-            Next.js vs WordPress in één tabel
-          </h2>
-          <div className="overflow-x-auto border border-border-subtle rounded-sm shadow-soft">
-            <table className="w-full text-sm font-sans">
+        <div className="mx-auto max-w-5xl px-6 lg:px-8">
+          <div className="mx-auto mb-12 max-w-3xl text-center">
+            <p className="mb-4 font-sans text-xs font-bold uppercase tracking-[0.2em] text-brand">
+              De verschillen
+            </p>
+
+            <h2 className="mb-5 font-serif text-3xl text-foreground sm:text-4xl">
+              Next.js vs WordPress vergeleken
+            </h2>
+
+            <p className="font-sans leading-relaxed text-foreground-muted">
+              De belangrijkste verschillen op een rij. De uiteindelijke
+              prestaties zijn bij beide systemen afhankelijk van de kwaliteit
+              van de technische uitvoering.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-sm border border-border-subtle shadow-soft">
+            <table className="w-full min-w-[640px] border-collapse text-left font-sans text-sm">
               <thead>
-                <tr className="bg-background-secondary text-foreground border-b border-border-subtle">
-                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs">
+                <tr className="border-b border-border-subtle bg-background-secondary text-foreground">
+                  <th scope="col" className="p-4 font-semibold sm:p-5">
                     Criterium
                   </th>
-                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs">
+                  <th scope="col" className="p-4 font-semibold sm:p-5">
                     WordPress
                   </th>
-                  <th className="text-left p-4 sm:p-5 font-semibold uppercase tracking-wider text-xs text-brand">
+                  <th scope="col" className="p-4 font-semibold text-brand sm:p-5">
                     Next.js
                   </th>
                 </tr>
               </thead>
+
               <tbody className="text-foreground-muted">
-                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Snelheid
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Afhankelijk van hosting, thema en plugins
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Veel controle over prestaties en laadtijd
-                  </td>
-                </tr>
-                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    SEO
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Uit te breiden met SEO-plugins
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Veel technische SEO-mogelijkheden ingebouwd
-                  </td>
-                </tr>
-                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Onderhoud
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Regelmatige updates van kern, thema en plugins
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Geen standaard pluginonderhoud; wel technische updates
-                  </td>
-                </tr>
-                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Veiligheid
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Regelmatige updates en goede beveiliging belangrijk
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Minder afhankelijk van plugins aan de voorkant
-                  </td>
-                </tr>
-                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Kosten start
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Vaak voordeliger om mee te starten
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Hogere initiële investering voor maatwerk
-                  </td>
-                </tr>
-                <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Eigenaarschap
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Afhankelijk van hosting en gebruikte oplossingen
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Volledige toegang tot de eigen code en repository
-                  </td>
-                </tr>
-                <tr className="hover:bg-background-secondary/30 transition-colors">
-                  <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Schaalbaarheid
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Uit te breiden met thema&apos;s en plugins
-                  </td>
-                  <td className="p-4 sm:p-5">
-                    Flexibel uit te breiden met maatwerk
-                  </td>
-                </tr>
+                {comparisonRows.map((row, index) => (
+                  <tr
+                    key={row.criterion}
+                    className={
+                      index !== comparisonRows.length - 1
+                        ? "border-b border-border-subtle"
+                        : ""
+                    }
+                  >
+                    <th
+                      scope="row"
+                      className="bg-background-secondary/50 p-4 font-semibold text-foreground sm:p-5"
+                    >
+                      {row.criterion}
+                    </th>
+
+                    <td className="p-4 leading-relaxed sm:p-5">
+                      {row.wordpress}
+                    </td>
+
+                    <td className="p-4 leading-relaxed sm:p-5">
+                      {row.nextjs}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
+
+          <p className="mt-5 font-sans text-xs leading-relaxed text-foreground-muted">
+            Dit is een algemene vergelijking. De mogelijkheden en resultaten
+            verschillen per website, technische inrichting, hosting en
+            gebruikte oplossingen.
+          </p>
         </div>
       </section>
 
-      {/* CONTENT / ARTIKEL */}
-      <article className="bg-background-secondary py-24 sm:py-32 border-t border-border-subtle">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <p className="text-sm font-sans text-foreground-muted mb-10">
+      {/* ARTIKEL */}
+      <article className="border-t border-border-subtle bg-background-secondary py-24 sm:py-32">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <p className="mb-10 font-sans text-sm text-foreground-muted">
             Geschreven door{" "}
             <Link
               href="/over-mij"
-              className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+              className="font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
             >
               Ron, webbouwer bij WebBoost Partner
             </Link>
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Waar gaat het echt om?
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Wat is het verschil tussen Next.js en WordPress?
           </h2>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Het gaat niet alleen om de techniek achter een website, maar vooral
-            om wat u daarvan merkt als ondernemer. Hoe snel opent uw website op
-            een mobiele telefoon? Hoe goed is uw bedrijf vindbaar in Google? En
-            hoeveel tijd en aandacht vraagt het onderhoud?
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Het belangrijkste verschil zit in de manier waarop een website
+            wordt gebouwd en beheerd. WordPress is een contentmanagementsysteem
+            met een uitgebreide standaard beheeromgeving. Next.js is een
+            framework waarmee ontwikkelaars moderne webapplicaties en websites
+            kunnen bouwen met React.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Snelheid en aanvragen
-          </h2>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een snelle website zorgt voor een prettige gebruikerservaring. Ook
-            kan snelheid bijdragen aan betere prestaties in Google. Zowel
-            WordPress als Next.js kan snel zijn, maar de technische aanpak
-            verschilt:
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Bij WordPress werkt u vaak met een thema en aanvullende plugins.
+            Bij Next.js wordt de website doorgaans meer op maat ontwikkeld.
+            Dat geeft meer vrijheid in de technische opbouw, maar vraagt ook om
+            een andere manier van ontwikkelen en onderhouden.
           </p>
-          <ul className="space-y-4 mb-6 text-foreground-muted text-lg">
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                <strong className="text-foreground font-semibold">
-                  WordPress
-                </strong>{" "}
-                Een goede hostingomgeving, een licht thema en zorgvuldig gekozen
-                plugins kunnen zorgen voor uitstekende prestaties. Veel zware
-                plugins en onnodige scripts kunnen een website echter vertragen.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                <strong className="text-foreground font-semibold">
-                  Next.js
-                </strong>{" "}
-                De website wordt op maat opgebouwd. Daardoor kan ik de code,
-                afbeeldingen en scripts gericht optimaliseren, zonder onnodige
-                onderdelen toe te voegen.
-              </span>
-            </li>
-          </ul>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Lees hoe Google{" "}
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Het ene systeem is niet voor iedere onderneming de beste keuze.
+            Het gaat erom welke techniek aansluit bij uw wensen, budget en
+            toekomstplannen.
+          </p>
+
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Snelheid en gebruikerservaring
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Een website moet prettig werken op zowel desktop als mobiele
+            apparaten. Bezoekers willen snel vinden wat ze zoeken en zonder
+            onnodige vertraging contact kunnen opnemen. Een goede technische
+            basis helpt daarbij.
+          </p>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            WordPress kan snel zijn wanneer de hosting, het thema, de plugins
+            en de afbeeldingen goed zijn geoptimaliseerd. Een zwaar thema, veel
+            scripts of onnodige plugins kunnen de prestaties negatief
+            beïnvloeden.
+          </p>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Met Next.js kan ik de website gericht opbouwen. Ik bepaal welke
+            onderdelen nodig zijn en kan de code, afbeeldingen en scripts
+            afzonderlijk optimaliseren. Dat biedt veel controle, maar een
+            snelle website blijft afhankelijk van een goede uitvoering.
+          </p>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Google gebruikt onder andere de{" "}
             <a
               href="https://developers.google.com/search/docs/appearance/core-web-vitals"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+              className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
             >
-              Core Web Vitals meet
+              Core Web Vitals
             </a>{" "}
-            en waarom deze prestaties belangrijk zijn voor de gebruikerservaring.
+            om onderdelen van de gebruikerservaring te beoordelen. Denk aan
+            laadtijd, interactie en visuele stabiliteit.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Vindbaarheid in Google
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            SEO: is Next.js of WordPress beter voor Google?
           </h2>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een website moet niet alleen mooi zijn, maar ook goed vindbaar zijn
-            voor potentiële klanten. Daarbij spelen onder andere de technische
-            opbouw, inhoud, snelheid en mobiele gebruiksvriendelijkheid een rol.
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Een belangrijk punt bij de keuze tussen WordPress en Next.js is
+            zoekmachineoptimalisatie. Beide systemen kunnen een goede basis
+            bieden voor organische vindbaarheid. Geen van beide garandeert
+            hogere posities in Google.
           </p>
-          <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            WordPress biedt via plugins zoals Yoast SEO en Rank Math veel
+            mogelijkheden om metadata, sitemaps en andere SEO-instellingen te
+            beheren. De kwaliteit van de content en de technische inrichting
+            blijven daarbij belangrijk.
+          </p>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Bij Next.js kan ik metadata, canonical URL's, semantische HTML,
+            gestructureerde gegevens en interne links rechtstreeks in de
+            website verwerken. Dat geeft veel controle over de technische
+            SEO-basis.
+          </p>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Uiteindelijk is de inhoud van uw website minstens zo belangrijk.
+            Goede teksten, relevante informatie, een logische paginastructuur
+            en duidelijke interne links helpen zoekmachines en bezoekers uw
+            website beter te begrijpen. Lees ook meer over{" "}
+            <Link
+              href="/seo-rotterdam"
+              className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
+            >
+              SEO in Rotterdam
+            </Link>
+            .
+          </p>
+
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Veiligheid en technisch onderhoud
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Iedere website vraagt om aandacht voor veiligheid. Bij WordPress
+            moeten onder andere de WordPress-kern, thema's en plugins actueel
+            worden gehouden. Ook de kwaliteit van de hosting en het beheer van
+            gebruikersaccounts spelen een rol.
+          </p>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Een Next.js-website kan met minder externe plugins worden gebouwd.
+            Dat kan bepaalde risico's beperken. Het betekent echter niet dat
+            onderhoud overbodig wordt. Ook gebruikte packages, afhankelijkheden,
+            formulieren, API's en hosting moeten goed worden bijgehouden.
+          </p>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Het verschil zit dus niet in de vraag of onderhoud nodig is, maar
+            in de onderdelen die u moet onderhouden en de manier waarop dit
+            wordt geregeld.
+          </p>
+
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Wat kost een website met Next.js of WordPress?
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            De kosten zijn afhankelijk van het ontwerp, het aantal pagina's,
+            de gewenste functionaliteiten en de hoeveelheid maatwerk. Een
+            eenvoudige WordPress-website kan voordelig worden opgezet met een
+            bestaand thema. Bij een uitgebreider maatwerkproject kunnen de
+            kosten voor beide systemen oplopen.
+          </p>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Een Next.js-website vraagt doorgaans om meer maatwerk aan de
+            voorkant. Daar staat tegenover dat de technische opbouw volledig
+            kan worden afgestemd op uw onderneming. Het is daarom verstandig
+            niet alleen naar de initiële investering te kijken, maar ook naar
+            beheer, uitbreidingen en de mogelijkheden op langere termijn.
+          </p>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Bij WebBoost Partner kunt u een professionele Next.js-website
+            laten maken vanaf € 1.950 exclusief btw. Bekijk de{" "}
+            <Link
+              href="/pakketten"
+              className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
+            >
+              websitepakketten en bijbehorende prijzen
+            </Link>
+            .
+          </p>
+
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Wanneer is WordPress de betere keuze?
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            WordPress is niet voor niets populair. Het systeem heeft een
+            uitgebreide beheeromgeving en een groot aanbod aan plugins. Voor
+            bepaalde websites is dat precies wat nodig is.
+          </p>
+
+          <ul className="mb-8 space-y-4 text-lg text-foreground-muted">
             <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                <strong className="text-foreground font-semibold">
-                  WordPress
-                </strong>{" "}
-                Met plugins zoals Yoast SEO of Rank Math kunt u veel SEO-instellingen
-                beheren. Een goede technische basis blijft daarbij belangrijk.
+                U wilt snel en relatief voordelig online met een vertrouwd
+                systeem.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                <strong className="text-foreground font-semibold">
-                  Next.js
-                </strong>{" "}
-                Metadata, semantische HTML, gestructureerde gegevens en technische
-                optimalisaties kunnen rechtstreeks in de website worden verwerkt.
-                Dat geeft veel controle over de SEO-basis.
+                U bent afhankelijk van specifieke WordPress-plugins of
+                functionaliteiten.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
+              <span>
+                U wilt regelmatig zelf content beheren via de bestaande
+                WordPress-omgeving.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
+              <span>
+                Uw huidige website functioneert goed en sluit aan bij uw
+                bedrijfsdoelen.
               </span>
             </li>
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Veiligheid
-          </h2>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een veilige website vraagt om een goede technische inrichting.
-            Beide systemen kunnen veilig worden gebruikt, maar de aandachtspunten
-            verschillen.
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Als uw huidige website goed werkt, hoeft u niet over te stappen
+            alleen omdat er een andere techniek bestaat. Een migratie moet
+            aantoonbare voordelen opleveren.
           </p>
-          <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
+
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Wanneer is Next.js een interessante keuze?
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Next.js kan interessant zijn wanneer u meer controle wilt over het
+            ontwerp en de technische opbouw van uw website. Vooral wanneer uw
+            huidige website niet meer aansluit bij uw ambities, kan een
+            maatwerkoplossing een goede volgende stap zijn.
+          </p>
+
+          <ul className="mb-8 space-y-4 text-lg text-foreground-muted">
             <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                <strong className="text-foreground font-semibold">
-                  WordPress
-                </strong>{" "}
-                WordPress vraagt om regelmatige updates van de kern, thema&apos;s
-                en plugins. Ook goede hosting en beveiligingsmaatregelen zijn
+                U wilt een onderscheidend ontwerp dat aansluit bij uw bedrijf
+                en doelgroep.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
+              <span>
+                Technische prestaties en mobiele gebruiksvriendelijkheid zijn
                 belangrijk.
               </span>
             </li>
             <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                <strong className="text-foreground font-semibold">
-                  Next.js
-                </strong>{" "}
-                Een maatwerkwebsite kan met minder externe plugins en onderdelen
-                worden opgebouwd. Dat kan het aanvalsoppervlak verkleinen, mits
-                de applicatie en gebruikte afhankelijkheden goed worden onderhouden.
+                U wilt een flexibele website die op basis van uw plannen kan
+                worden uitgebreid.
+              </span>
+            </li>
+            <li className="flex items-start gap-3">
+              <Check size={19} className="mt-1 shrink-0 text-brand" />
+              <span>
+                U zoekt meer controle over de code en de technische inrichting.
               </span>
             </li>
           </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Onderhoud en tijd
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Kan ik overstappen van WordPress naar Next.js?
           </h2>
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ook na de oplevering heeft een website aandacht nodig. Het verschil
-            zit vooral in de manier waarop het technische onderhoud is geregeld.
-          </p>
-          <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                <strong className="text-foreground font-semibold">
-                  WordPress
-                </strong>{" "}
-                Updates van plugins, thema en WordPress zelf zijn belangrijk
-                voor de veiligheid en werking van de website.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                <strong className="text-foreground font-semibold">
-                  Next.js
-                </strong>{" "}
-                Er is geen standaard pluginonderhoud nodig. Wel moeten gebruikte
-                packages, hosting en technische onderdelen periodiek worden
-                gecontroleerd en bijgewerkt.
-              </span>
-            </li>
-          </ul>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Wanneer past WordPress beter?
-          </h2>
-          <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                U wilt snel en voordelig online met een vertrouwd systeem.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                U bent afhankelijk van specifieke WordPress-plugins.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                U wilt zelf uw website beheren via een vertrouwde
-                beheeromgeving.
-              </span>
-            </li>
-          </ul>
-
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Wanneer past een moderne website beter?
-          </h2>
-          <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                Snelheid, mobiele gebruiksvriendelijkheid en online vindbaarheid
-                zijn belangrijk voor uw onderneming.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                U wilt een uniek ontwerp dat aansluit bij uw bedrijf en doelgroep.
-              </span>
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
-              <span>
-                U zoekt een flexibel fundament dat u kunt uitbreiden zonder
-                afhankelijk te zijn van een groot aantal plugins.
-              </span>
-            </li>
-          </ul>
-
-          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Voor veel zzp&apos;ers en mkb-bedrijven in Rotterdam kan een moderne
-            Next.js-website een interessante stap zijn. Zeker wanneer de huidige
-            WordPress-website traag is, lastig te onderhouden is of niet meer
-            aansluit bij de ambities van uw onderneming. Het belangrijkste is
-            dat de techniek past bij uw doelen.
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Ja. Een bestaande WordPress-website kan worden overgezet naar
+            Next.js. Daarbij is het belangrijk om niet alleen het ontwerp en
+            de teksten mee te nemen, maar ook de bestaande URL-structuur,
+            metadata, interne links en relevante functionaliteiten.
           </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-            Wat is de volgende stap?
-          </h2>
-          <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
-            Twijfelt u tussen WordPress behouden of overstappen naar Next.js?
-            Bekijk dan mijn pagina over{" "}
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Wanneer bestaande URL's veranderen, zijn passende 301-redirects
+            nodig. Ook moeten de nieuwe pagina's technisch worden gecontroleerd.
+            Zo wordt voorkomen dat waardevolle onderdelen van de bestaande
+            website onnodig verloren gaan.
+          </p>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Bij WebBoost Partner begint een WordPress naar Next.js migratie
+            vanaf € 1.495 exclusief btw. Op de pagina{" "}
             <Link
               href="/wordpress-naar-nextjs"
-              className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
+              className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
             >
               WordPress naar Next.js migratie
             </Link>{" "}
-            of vraag een gratis website-scan aan. Ik bekijk uw huidige website
-            persoonlijk en geef u een eerlijk advies, ook als WordPress voor u
-            de betere keuze is.
+            leest u hoe zo'n overstap wordt aangepakt.
           </p>
 
-          <div className="pt-12 border-t border-border-subtle">
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">
-              Veelgestelde vragen
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Welke keuze past bij uw onderneming?
+          </h2>
+
+          <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
+            Voor zzp'ers en mkb-bedrijven is de beste keuze afhankelijk van
+            het doel van de website. Heeft u vooral een eenvoudige website
+            nodig die u zelf beheert? Dan kan WordPress prima voldoen. Wilt u
+            een website op maat met veel controle over de technische opbouw?
+            Dan kan Next.js beter aansluiten.
+          </p>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Ik bouw bij WebBoost Partner websites met Next.js omdat ik veel
+            waarde hecht aan maatwerk, technische controle en een solide basis
+            voor verdere ontwikkeling. Dat betekent niet dat WordPress voor
+            iedere ondernemer de verkeerde keuze is. Het belangrijkste is
+            dat uw website doet wat uw onderneming nodig heeft.
+          </p>
+
+          <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
+            Twijfelt u tussen WordPress en Next.js?
+          </h2>
+
+          <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
+            Weet u nog niet of u uw huidige WordPress-website moet behouden of
+            beter kunt overstappen? Vraag dan een gratis websitecheck aan. Ik
+            bekijk uw website persoonlijk en geef u een helder advies. Ook
+            wanneer WordPress behouden de verstandigste keuze is.
+          </p>
+
+          <div className="border-t border-border-subtle pt-12">
+            <h2 className="mb-8 font-serif text-3xl text-foreground sm:text-4xl">
+              Veelgestelde vragen over Next.js en WordPress
             </h2>
+
             <FAQ items={faqs} schemaId="nextjs-vs-wordpress" />
           </div>
         </div>
       </article>
 
       <CTASection
-        title="Ontdek welk websiteplatform bij uw doelen past"
-        subtitle="Vraag een gratis website-scan aan. Ik bekijk uw huidige website persoonlijk en stuur u binnen 48 uur een eerlijk advies, zonder verplichtingen."
-        button="Vraag gratis website-scan aan"
+        title="Welk websiteplatform past bij uw onderneming?"
+        subtitle="Twijfelt u tussen WordPress behouden of overstappen naar Next.js? Vraag een gratis websitecheck aan. Ik bekijk uw website persoonlijk en geef u een eerlijk advies."
+        button="Vraag gratis websitecheck aan"
         href="/contact?intent=quickscan"
       />
     </>

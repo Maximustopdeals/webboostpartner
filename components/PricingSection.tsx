@@ -88,7 +88,7 @@ const packages: PricingPackage[] = [
       "Volledig maatwerkplatform",
       "Uitgebreide conversie-optimalisatie",
       "Vloeiende animaties",
-      "CRM- en boekingssysteemintegraties",
+      "CRM- en boekingssysteemintegraties op basis van de projectscope",
       "Uitgebreide SEO-strategie",
     ],
   },
@@ -96,7 +96,7 @@ const packages: PricingPackage[] = [
     id: "enterprise",
     name: "Enterprise",
     price: "€7.995+",
-    priceIncl: "Op aanvraag",
+    priceIncl: "€9.673,95+",
     icon: <Layers size={28} strokeWidth={1.5} />,
     forWho:
       "Voor organisaties met complexe digitale wensen en uitgebreide functionaliteit.",
@@ -201,9 +201,7 @@ export default function PricingSection({
                       : "text-foreground-muted"
                   }`}
                 >
-                  {pkg.priceIncl === "Op aanvraag"
-                    ? "Prijs inclusief btw op aanvraag"
-                    : `${pkg.priceIncl} incl. 21% btw`}
+                  {pkg.priceIncl} incl. 21% btw
                 </p>
               </div>
 
@@ -241,10 +239,7 @@ export default function PricingSection({
 
               <ul className="space-y-4 mb-8 flex-1">
                 {pkg.features.map((feature) => (
-                  <li
-                    key={feature}
-                    className="flex items-start gap-3"
-                  >
+                  <li key={feature} className="flex items-start gap-3">
                     <Check
                       size={17}
                       className={`mt-0.5 shrink-0 ${
@@ -283,9 +278,11 @@ export default function PricingSection({
         </div>
 
         <p className="text-sm text-foreground-muted leading-relaxed mt-8 max-w-3xl">
-          Alle prijzen zijn exclusief btw. U levert zelf de teksten en foto's
-          aan. Aanvullende werkzaamheden, zoals tekstschrijven of uitgebreid
-          tekstredigeren, bespreek ik vooraf met u.
+          Alle prijzen zijn exclusief btw, tenzij anders vermeld. U levert zelf
+          de teksten en foto's aan. Aanvullende werkzaamheden, zoals
+          tekstschrijven of uitgebreid tekstredigeren, bespreek ik vooraf met u.
+          De Enterprise-prijs is een vanafprijs; de uiteindelijke investering
+          hangt af van de gewenste functionaliteit en projectomvang.
         </p>
       </div>
     </section>
