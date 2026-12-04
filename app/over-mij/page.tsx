@@ -9,18 +9,30 @@ import FAQ from "@/components/FAQ";
 function NextjsLogoCard() {
   return (
     <div className="bg-foreground rounded-t-sm p-8 flex items-center justify-center relative z-10 min-h-[300px]">
-      <svg viewBox="0 0 180 180" className="w-48 h-48" xmlns="http://www.w3.org/2000/svg">
+      <svg
+        viewBox="0 0 180 180"
+        className="w-48 h-48"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Next.js-logo"
+        role="img"
+      >
         <mask id="m" maskUnits="userSpaceOnUse">
           <circle cx="90" cy="90" r="90" fill="white" />
         </mask>
         <g mask="url(#m)">
           <circle cx="90" cy="90" r="90" fill="black" />
-          <path d="M149.5 157.5L69.5 60H60v60h8.5V72.5l72.5 93.5c3-1.8 5.8-3.9 8.5-6.3z" fill="white" />
+          <path
+            d="M149.5 157.5L69.5 60H60v60h8.5V72.5l72.5 93.5c3-1.8 5.8-3.9 8.5-6.3z"
+            fill="white"
+          />
           <path d="M146 60h-8v60h8V60z" fill="white" />
         </g>
       </svg>
+
       <div className="absolute bottom-6 left-0 right-0 text-center">
-        <p className="font-sans text-xs uppercase tracking-widest text-white/50 mb-1">Aangedreven door</p>
+        <p className="font-sans text-xs text-white/60 mb-1">
+          Gebouwd met
+        </p>
         <p className="font-serif text-xl text-white">Next.js</p>
       </div>
     </div>
@@ -30,7 +42,7 @@ function NextjsLogoCard() {
 export const metadata: Metadata = {
   title: "Over mij | Ron, webbouwer in Rotterdam | WebBoost Partner",
   description:
-    "Maak kennis met Ron van WebBoost Partner. Ik bouw snelle Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving. Persoonlijk contact en een vaste prijs.",
+    "Maak kennis met Ron van WebBoost Partner. Ik bouw maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving. Persoonlijk contact en duidelijke afspraken.",
   alternates: { canonical: "/over-mij" },
   keywords: [
     "webbouwer Rotterdam",
@@ -64,7 +76,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Wie is de oprichter van WebBoost Partner?",
-    a: "Ik ben Ron, oprichter en webbouwer bij WebBoost Partner. Vanuit Rotterdam bouw ik maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven. U heeft rechtstreeks contact met mij, van het eerste gesprek tot de oplevering.",
+    a: "Ik ben Ron, oprichter en webbouwer van WebBoost Partner. Vanuit Rotterdam bouw ik maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven. U heeft rechtstreeks contact met mij, van het eerste gesprek tot de oplevering.",
   },
   {
     q: "Werkt WebBoost Partner landelijk of alleen in Rotterdam?",
@@ -72,18 +84,26 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat maakt WebBoost Partner anders dan andere webbureaus?",
-    a: "U werkt rechtstreeks met mij als webbouwer. Er zijn geen accountmanagers of onnodige tussenpersonen. Ik werk met duidelijke afspraken, een vaste prijs vooraf en lever de website op met eigenaarschap van de code. Zo houdt u de vrijheid over uw eigen website.",
+    a: "U werkt rechtstreeks met mij als webbouwer. Ik bespreek uw wensen persoonlijk, maak vooraf duidelijke prijsafspraken en bouw uw website op maat. U behoudt het eigenaarschap van de broncode en bent daardoor niet afhankelijk van een gesloten websiteplatform.",
   },
   {
     q: "Welke technieken gebruikt WebBoost Partner?",
-    a: "Ik bouw websites met Next.js, React en TypeScript. Afhankelijk van uw wensen kan ik een headless CMS zoals Sanity of headless WordPress inzetten. Voor hosting gebruik ik onder andere Vercel. Snelheid, technische SEO, veiligheid en gebruiksgemak vormen de basis van mijn werkwijze.",
+    a: "Ik bouw websites met Next.js, React en TypeScript. Als u uw website zelf wilt kunnen aanpassen, kan ik waar passend een CMS zoals Sanity of headless WordPress koppelen. Voor hosting gebruik ik onder andere Vercel. De techniek kies ik op basis van wat uw website nodig heeft.",
   },
+];
+
+const workAreas = [
+  "Rotterdam",
+  "Capelle aan den IJssel",
+  "Krimpen aan den IJssel",
+  "Ridderkerk",
+  "Barendrecht",
+  "Schiedam",
 ];
 
 export default function OverMijPage() {
   return (
     <>
-      {/* Person Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -95,7 +115,9 @@ export default function OverMijPage() {
                 "@id": "https://www.webboostpartner.nl/over-mij#person",
                 name: "Ron",
                 jobTitle: "Oprichter en webbouwer",
-                worksFor: { "@id": "https://www.webboostpartner.nl/#organization" },
+                worksFor: {
+                  "@id": "https://www.webboostpartner.nl/#organization",
+                },
                 url: "https://www.webboostpartner.nl/over-mij",
                 image: "https://www.webboostpartner.nl/og.jpg",
                 description:
@@ -123,7 +145,10 @@ export default function OverMijPage() {
                 mainEntity: faqs.map((f) => ({
                   "@type": "Question",
                   name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
+                  acceptedAnswer: {
+                    "@type": "Answer",
+                    text: f.a,
+                  },
                 })),
               },
             ],
@@ -131,62 +156,59 @@ export default function OverMijPage() {
         }}
       />
 
-      {/* HERO */}
+      {/* Hero */}
       <section className="bg-background pt-32 pb-24 lg:pt-40 lg:pb-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-16 items-center">
           <div className="lg:col-span-7">
-            <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
+            <p className="font-sans text-sm text-brand font-medium mb-5">
               Over mij
             </p>
+
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-              Ik ben Ron | <span className="text-brand italic">webbouwer in Rotterdam</span>
+              Ik ben Ron,{" "}
+              <span className="text-brand italic">
+                uw webbouwer in Rotterdam
+              </span>
             </h1>
 
-            {/* Kort profiel */}
-            <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle mb-10">
-              <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
-                Kort profiel
+            <div className="space-y-6 text-lg max-w-2xl leading-relaxed text-foreground-muted font-sans">
+              <p>
+                Ik ben de oprichter van{" "}
+                <strong className="text-foreground font-semibold">
+                  WebBoost Partner
+                </strong>
+                . Ik help zzp&apos;ers en mkb-bedrijven aan een professionele
+                website die past bij hun onderneming en hun klanten.
               </p>
-              <p className="text-base leading-relaxed text-foreground-muted font-sans">
-                Ik ben Ron, oprichter van{" "}
-                <strong className="text-foreground font-semibold">WebBoost Partner</strong>.
-                Ik bouw maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven.
-                Daarbij werk ik bewust kleinschalig: u heeft rechtstreeks contact
-                met mij, krijgt vooraf duidelijkheid over de kosten en behoudt
-                het eigenaarschap van uw website.
-              </p>
-            </div>
 
-            <div className="space-y-6 text-lg sm:text-xl max-w-2xl leading-relaxed text-foreground-muted font-sans">
               <p>
-                Ik bouw websites die snel laden, technisch goed zijn opgebouwd
-                en bijdragen aan uw online vindbaarheid. Daarbij kijk ik niet
-                alleen naar het ontwerp, maar ook naar gebruiksgemak,
-                technische SEO en het doel van uw website.
+                Bij het bouwen van een website kijk ik verder dan alleen het
+                ontwerp. De website moet prettig werken voor bezoekers, goed
+                functioneren op mobiel en technisch zorgvuldig zijn opgebouwd.
+                Ook de basis voor zoekmachinevindbaarheid neem ik vanaf het
+                begin mee.
               </p>
+
               <p>
-                Wat begon als een hobby naast mijn baan, groeide uit tot een
-                specialisme. Inmiddels heb ik websites gebouwd voor
-                uiteenlopende ondernemers, van schoonmaakbedrijven en
-                rijscholen tot zorgprofessionals.
-              </p>
-              <p>
-                Ik werk bewust kleinschalig. U heeft rechtstreeks contact met
-                mij als webbouwer. Dat betekent korte lijnen, persoonlijk
-                advies en duidelijke afspraken, zonder onnodige tussenpersonen.
+                Ik werk bewust kleinschalig. U bespreekt uw wensen rechtstreeks
+                met mij en weet daardoor wie uw website ontwerpt en bouwt. Dat
+                zorgt voor korte lijnen en duidelijke afspraken.
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-5">
             <div className="relative max-w-sm mx-auto lg:ml-auto">
-              {/* Kaart container */}
               <div className="bg-background border border-border-subtle rounded-sm shadow-soft relative z-10 overflow-hidden">
                 <NextjsLogoCard />
+
                 <div className="p-6 bg-background">
-                  <p className="font-serif text-xl text-foreground mb-1">Ron · Oprichter</p>
+                  <p className="font-serif text-xl text-foreground mb-1">
+                    Ron · Oprichter
+                  </p>
                   <p className="font-sans text-sm text-foreground-muted flex items-center gap-1.5">
-                    <MapPin size={16} className="text-brand" /> Rotterdam, NL
+                    <MapPin size={16} className="text-brand" />
+                    Rotterdam, Nederland
                   </p>
                 </div>
               </div>
@@ -195,128 +217,197 @@ export default function OverMijPage() {
         </div>
       </section>
 
-      {/* USP */}
-      <section className="bg-background-secondary py-24 sm:py-32 border-y border-border-subtle">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 grid md:grid-cols-3 gap-8">
-          {[
-            {
-              title: "Focus op snelheid",
-              desc: "Ik bouw websites met aandacht voor laadtijd, prestaties en een prettige ervaring op mobiel.",
-            },
-            {
-              title: "SEO vanaf de basis",
-              desc: "Technische SEO en lokale vindbaarheid neem ik vanaf het begin mee in de opbouw van uw website.",
-            },
-            {
-              title: "Direct contact",
-              desc: "U heeft rechtstreeks contact met mij als webbouwer, van kennismaking tot oplevering.",
-            },
-          ].map((item, i) => (
-            <div key={i} className="bg-background border border-border-subtle p-8 rounded-sm shadow-soft">
-              <Sparkles className="text-brand mb-5" size={24} />
-              <h3 className="font-serif text-2xl text-foreground mb-3">{item.title}</h3>
-              <p className="text-foreground-muted font-sans leading-relaxed">{item.desc}</p>
-            </div>
-          ))}
+      {/* Waar ik op let */}
+      <section className="bg-background-secondary py-20 sm:py-24 border-y border-border-subtle">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="max-w-2xl mb-12">
+            <p className="font-sans text-sm text-brand font-medium mb-4">
+              Mijn uitgangspunten
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-foreground leading-tight">
+              Een goede website begint bij de wensen van uw onderneming.
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: "Prettig in gebruik",
+                desc: "Uw website moet overzichtelijk zijn en bezoekers op een eenvoudige manier helpen vinden wat ze zoeken.",
+              },
+              {
+                title: "Technisch goed opgebouwd",
+                desc: "Ik besteed aandacht aan laadtijd, mobiele weergave en een technische basis die geschikt is voor zoekmachines.",
+              },
+              {
+                title: "Persoonlijk contact",
+                desc: "U bespreekt uw wensen rechtstreeks met mij. Ik denk mee en leg keuzes en afspraken duidelijk uit.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="bg-background border border-border-subtle p-8 rounded-sm"
+              >
+                <Sparkles className="text-brand mb-5" size={24} />
+                <h3 className="font-serif text-2xl text-foreground mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-foreground-muted font-sans leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* STORY / ARTIKEL */}
+      {/* Mijn verhaal en werkwijze */}
       <article className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
+          <p className="font-sans text-sm text-brand font-medium mb-4">
+            Mijn verhaal
+          </p>
 
-          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-4 mb-6">
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-6">
             Waarom ik WebBoost Partner ben gestart
           </h2>
+
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Jarenlang bouwde ik websites met WordPress. Dat platform biedt veel
-            mogelijkheden, maar ik merkte ook dat websites door een combinatie
-            van thema's en plugins soms onnodig complex worden. Denk aan
-            afhankelijkheden, extra onderhoud en prestaties die aandacht vragen.
-            Ik wilde een aanpak waarbij snelheid, overzicht en technische
-            kwaliteit vanaf het begin centraal staan.
+            Ik bouwde jarenlang websites met WordPress. Dat platform biedt
+            veel mogelijkheden en is voor veel websites een goede keuze. In
+            mijn eigen werk merkte ik dat de combinatie van thema&apos;s en
+            plugins soms ook extra complexiteit met zich meebrengt. Ik wilde
+            meer controle over de opbouw, de code en de prestaties van de
+            websites die ik maak.
           </p>
-          <p className="text-foreground-muted leading-relaxed mb-10 text-lg">
-            Daarom richt ik mij op Next.js. Met deze moderne techniek kan ik
-            websites op maat bouwen, met veel controle over de code en de
-            prestaties. Voor u betekent dat een professionele website die
-            prettig werkt voor bezoekers en technisch klaar is om verder te
-            groeien.
+
+          <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
+            Daarom ben ik mij gaan richten op Next.js. Daarmee kan ik websites
+            op maat bouwen en de techniek afstemmen op het doel van de
+            onderneming. Het resultaat moet niet alleen goed ogen, maar vooral
+            prettig werken voor de mensen die de website bezoeken.
           </p>
 
           <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
             Zo werk ik met u samen
           </h2>
-          <ul className="space-y-6 mb-12 text-foreground-muted text-lg font-sans">
+
+          <p className="text-foreground-muted leading-relaxed mb-8 text-lg">
+            Een goede samenwerking begint met duidelijke afspraken. U weet
+            vooraf wat ik voor u ga maken, welke werkzaamheden daarbij horen
+            en wat de kosten zijn.
+          </p>
+
+          <ol className="space-y-8 mb-12 text-foreground-muted text-lg font-sans">
             <li className="flex items-start gap-4">
-              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">1</span>
-              <span>
-                <strong className="text-foreground font-semibold">Kennismaking</strong>{" "}
-                Ik bespreek met u uw bedrijf, doelgroep en plannen. Op basis
-                daarvan ontvangt u een helder voorstel met een vaste prijs.
+              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-semibold text-sm">
+                1
               </span>
+              <div>
+                <strong className="text-foreground font-semibold">
+                  Kennismaking en voorstel
+                </strong>
+                <p className="mt-1 leading-relaxed">
+                  Ik bespreek met u uw onderneming, doelgroep en wensen. Daarna
+                  ontvangt u een voorstel met de werkzaamheden, planning en
+                  een duidelijke prijs.
+                </p>
+              </div>
             </li>
+
             <li className="flex items-start gap-4">
-              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">2</span>
-              <span>
-                <strong className="text-foreground font-semibold">Ontwerp</strong>{" "}
-                Ik maak een ontwerp dat aansluit bij uw onderneming, uw
-                uitstraling en de verwachtingen van uw bezoekers.
+              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-semibold text-sm">
+                2
               </span>
+              <div>
+                <strong className="text-foreground font-semibold">
+                  Ontwerp en inhoud
+                </strong>
+                <p className="mt-1 leading-relaxed">
+                  Ik werk de structuur en het ontwerp uit. U levert de teksten
+                  en foto&apos;s aan. Ik verzorg de plaatsing en de presentatie
+                  op de website. Schrijfwerk of uitgebreid tekstredigeren kan
+                  ik desgewenst als aanvullende dienst aanbieden.
+                </p>
+              </div>
             </li>
+
             <li className="flex items-start gap-4">
-              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">3</span>
-              <span>
-                <strong className="text-foreground font-semibold">Bouw</strong>{" "}
-                Ik bouw uw website op met aandacht voor snelheid, technische
-                SEO, veiligheid en gebruiksgemak.
+              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-semibold text-sm">
+                3
               </span>
+              <div>
+                <strong className="text-foreground font-semibold">
+                  Bouw en controle
+                </strong>
+                <p className="mt-1 leading-relaxed">
+                  Ik bouw uw website en controleer onder andere de werking op
+                  mobiel en desktop, de belangrijkste functies en de
+                  technische basis.
+                </p>
+              </div>
             </li>
+
             <li className="flex items-start gap-4">
-              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-bold text-sm">4</span>
-              <span>
-                <strong className="text-foreground font-semibold">Livegang en nazorg</strong>{" "}
-                Na een zorgvuldige controle zet ik uw website live. Ook na de
-                oplevering kunt u bij mij terecht voor vragen en ondersteuning.
+              <span className="flex items-center justify-center shrink-0 w-8 h-8 rounded-full bg-brand/10 text-brand font-semibold text-sm">
+                4
               </span>
+              <div>
+                <strong className="text-foreground font-semibold">
+                  Oplevering
+                </strong>
+                <p className="mt-1 leading-relaxed">
+                  Na de laatste controle zet ik uw website live. Ook bespreken
+                  we wat er na de oplevering nodig is, bijvoorbeeld voor
+                  hosting, onderhoud of verdere ondersteuning.
+                </p>
+              </div>
             </li>
-          </ul>
+          </ol>
 
           <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
             Mijn werkgebied
           </h2>
+
           <p className="text-foreground-muted leading-relaxed mb-8 text-lg">
             Ik werk voor ondernemers door heel Nederland. Mijn focus ligt op
-            Rotterdam en omliggende plaatsen. Door mijn regionale betrokkenheid
-            kan ik goed inspelen op de wensen van ondernemers in deze omgeving.
-            Een kennismaking kan bij u op locatie of eenvoudig online.
+            Rotterdam en omliggende plaatsen. Een kennismaking kan bij u op
+            locatie of eenvoudig online plaatsvinden.
           </p>
 
           <div className="flex flex-wrap gap-3">
-            {["Rotterdam", "Capelle aan den IJssel", "Krimpen aan den IJssel", "Ridderkerk", "Barendrecht", "Schiedam"].map((c, index) => (
-              <div key={index} className="bg-background-secondary border border-border-subtle px-5 py-2.5 rounded-sm text-sm font-medium text-foreground hover:border-brand transition-colors cursor-default">
-                {c}
-              </div>
+            {workAreas.map((city) => (
+              <span
+                key={city}
+                className="bg-background-secondary border border-border-subtle px-5 py-2.5 rounded-sm text-sm font-medium text-foreground"
+              >
+                {city}
+              </span>
             ))}
           </div>
         </div>
       </article>
 
-      {/* PORTFOLIO */}
+      {/* Portfolio */}
       <section className="bg-background-secondary border-y border-border-subtle py-24 sm:py-32">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
-              <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-4">
+              <p className="font-sans text-sm text-brand font-medium mb-4">
                 Recent werk
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight">
-                Projecten die <span className="text-brand italic">presteren</span>
+                Bekijk enkele projecten
               </h2>
+              <p className="text-foreground-muted leading-relaxed mt-5 max-w-xl">
+                Benieuwd hoe ik websites voor andere ondernemers heb
+                opgebouwd? Bekijk een aantal projecten uit mijn portfolio.
+              </p>
             </div>
+
             <Link
               href="/portfolio"
-              className="inline-flex items-center justify-center bg-background text-foreground font-sans font-medium text-sm border border-border-subtle px-6 py-3 rounded-sm hover:bg-border-subtle transition-all duration-300 whitespace-nowrap shadow-sm"
+              className="inline-flex items-center justify-center bg-background text-foreground font-sans font-medium text-sm border border-border-subtle px-6 py-3 rounded-sm hover:bg-border-subtle transition-colors duration-200 whitespace-nowrap"
             >
               Bekijk alle projecten
             </Link>
@@ -324,32 +415,41 @@ export default function OverMijPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.slice(0, 3).map((project, index) => (
-              <ProjectCard key={project.slug} project={project} priority={index === 0} />
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                priority={index === 0}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* FAQ */}
+      {/* Veelgestelde vragen */}
       <section className="bg-background py-24 sm:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl sm:text-5xl text-foreground mb-4">
+          <div className="mb-12">
+            <p className="font-sans text-sm text-brand font-medium mb-4">
               Veelgestelde vragen
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl text-foreground mb-4">
+              Meer over mij en mijn werk
             </h2>
             <p className="text-foreground-muted font-sans">
-              Wat wilt u weten over mij, mijn werkwijze of WebBoost Partner?
+              Heeft u vragen over WebBoost Partner, de gebruikte technieken of
+              mijn manier van werken? Hieronder vindt u meer informatie.
             </p>
           </div>
+
           <FAQ items={faqs} schemaId="over-mij" />
         </div>
       </section>
 
-      {/* CTA Sectie */}
+      {/* CTA */}
       <CTASection
-        title="Kennismaken met mij?"
-        subtitle="Vrijblijvend kennismaken op locatie of online? Vertel mij over uw plannen. Ik luister, denk met u mee en geef eerlijk advies."
-        button="Plan een adviesgesprek"
+        title="Zullen we kennismaken?"
+        subtitle="Heeft u plannen voor een nieuwe website? Vertel mij wat u voor ogen heeft. Ik denk met u mee en geef u graag eerlijk advies."
+        button="Bespreek uw website"
         href="/contact?intent=advies"
       />
     </>
