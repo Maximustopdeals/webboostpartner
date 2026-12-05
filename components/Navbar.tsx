@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +16,7 @@ interface NavLink {
   href: string;
   label: string;
   children?: NavLink[];
+  external?: boolean;
 }
 
 const mainLinks: NavLink[] = [
@@ -41,6 +43,11 @@ const mainLinks: NavLink[] = [
   { href: "/pakketten", label: "PAKKETTEN" },
   { href: "/over-mij", label: "OVER MIJ" },
   { href: "/portfolio", label: "PORTFOLIO" },
+  {
+    href: "https://webhostingkompas.nl",
+    label: "WEBHOSTING",
+    external: true,
+  },
   { href: "/contact", label: "CONTACT" },
 ];
 
@@ -79,7 +86,7 @@ export default function Navbar() {
     };
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
     function handleClickOutside(event: PointerEvent) {
       if (
         dropdownRef.current &&
@@ -243,6 +250,16 @@ export default function Navbar() {
                       </div>
                     )}
                   </div>
+                ) : item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`whitespace-nowrap text-sm font-medium text-foreground-muted transition-colors duration-200 hover:text-brand ${focusStyles}`}
+                  >
+                    {item.label}
+                  </a>
                 ) : (
                   <Link
                     key={item.href}
@@ -352,6 +369,16 @@ export default function Navbar() {
                       </ul>
                     )}
                   </div>
+                ) : item.external ? (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`block rounded-sm py-3 text-sm font-semibold text-foreground transition-colors hover:text-brand ${focusStyles}`}
+                  >
+                    {item.label}
+                  </a>
                 ) : (
                   <Link
                     key={item.href}
