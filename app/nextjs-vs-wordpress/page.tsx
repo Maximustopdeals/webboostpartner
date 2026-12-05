@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
 import type { Metadata } from "next";
@@ -47,11 +47,11 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Is Next.js beter voor SEO dan WordPress?",
-    a: "Niet automatisch. Met beide systemen kunt u goed vindbaar worden in Google. Next.js geeft veel controle over technische SEO, metadata, gestructureerde gegevens en de opbouw van pagina's. WordPress kan eveneens uitstekend presteren. Uiteindelijk bepalen onder andere de kwaliteit van de content, techniek, gebruikerservaring en optimalisatie hoe goed een website presteert in zoekmachines.",
+    a: "Niet automatisch. Met beide systemen kunt u goed vindbaar worden in Google. Next.js geeft veel controle over de technische opbouw, paginatitels, beschrijvingen en andere SEO-instellingen. WordPress biedt hiervoor eveneens goede mogelijkheden, bijvoorbeeld via SEO-plugins. Uiteindelijk zijn onder andere de kwaliteit van de teksten, de inhoud van uw pagina's, de techniek en de gebruikerservaring bepalend.",
   },
   {
     q: "Is Next.js sneller dan WordPress?",
-    a: "Next.js biedt veel mogelijkheden om websites efficiënt en snel op te bouwen. Dat betekent niet dat iedere Next.js-website automatisch sneller is dan een WordPress-website. Een goed geoptimaliseerde WordPress-website kan eveneens uitstekende prestaties leveren. De hosting, code, afbeeldingen, scripts en technische inrichting maken het verschil.",
+    a: "Next.js biedt veel mogelijkheden om websites efficiënt op te bouwen. Dat betekent niet dat iedere Next.js-website automatisch sneller is dan een WordPress-website. Een goed gebouwde en geoptimaliseerde WordPress-website kan eveneens uitstekend presteren. De hosting, techniek, afbeeldingen en gebruikte scripts maken uiteindelijk het verschil.",
   },
   {
     q: "Kan ik zelf teksten en afbeeldingen aanpassen op een Next.js-website?",
@@ -59,11 +59,11 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat kost een overstap van WordPress naar Next.js?",
-    a: "Een WordPress naar Next.js migratie start bij WebBoost Partner vanaf € 1.495 exclusief btw. De uiteindelijke investering hangt af van het aantal pagina's, de bestaande functionaliteiten, de gewenste vormgeving en de complexiteit van de website. Vooraf ontvangt u een duidelijke offerte met een vaste prijs.",
+    a: "Een WordPress-naar-Next.js-migratie start bij WebBoost Partner vanaf € 1.495 exclusief btw. De uiteindelijke investering hangt af van het aantal pagina's, de bestaande functionaliteiten, de gewenste vormgeving en de complexiteit van de website. Vooraf ontvangt u een duidelijke offerte met een vaste prijs.",
   },
   {
     q: "Verlies ik mijn Google-posities bij een overstap naar Next.js?",
-    a: "Een overstap hoeft niet tot verlies van bestaande Google-posities te leiden, maar vraagt om een zorgvuldige aanpak. Ik breng bestaande URL's, metadata en interne links in kaart. Wanneer URL's veranderen, stel ik passende 301-redirects in. Ook controleer ik de technische SEO na de migratie. Volledig behoud van posities kan echter nooit worden gegarandeerd.",
+    a: "Een overstap hoeft niet tot verlies van bestaande Google-posities te leiden, maar vraagt om een zorgvuldige aanpak. Ik breng bestaande URL's, paginatitels, beschrijvingen en interne links in kaart. Wanneer URL's veranderen, stel ik passende 301-redirects in. Ook controleer ik de technische SEO na de migratie. Volledig behoud van posities kan echter nooit worden gegarandeerd.",
   },
   {
     q: "Wanneer kan ik beter bij WordPress blijven?",
@@ -79,22 +79,22 @@ const comparisonRows = [
   {
     criterion: "Snelheid",
     wordpress: "Afhankelijk van hosting, thema, plugins en optimalisatie.",
-    nextjs: "Veel controle over code, rendering en prestaties.",
+    nextjs: "Veel mogelijkheden om de website gericht en efficiënt op te bouwen.",
   },
   {
-    criterion: "Technische SEO",
+    criterion: "Vindbaarheid in Google",
     wordpress: "Veel mogelijkheden via instellingen en SEO-plugins.",
-    nextjs: "Metadata, structured data en technische SEO rechtstreeks in de code.",
+    nextjs: "Veel controle over de technische SEO en de opbouw van pagina's.",
   },
   {
     criterion: "Onderhoud",
     wordpress: "Regelmatige updates van WordPress, thema's en plugins.",
-    nextjs: "Updates van gebruikte packages en technische onderdelen.",
+    nextjs: "Updates van gebruikte software, packages en technische onderdelen.",
   },
   {
     criterion: "Veiligheid",
     wordpress: "Aandacht voor updates, plugins, accounts en hosting.",
-    nextjs: "Minder afhankelijk van plugins, maar applicatieonderhoud blijft nodig.",
+    nextjs: "Minder afhankelijk van externe plugins, maar onderhoud blijft nodig.",
   },
   {
     criterion: "Startinvestering",
@@ -102,22 +102,22 @@ const comparisonRows = [
     nextjs: "Maatwerk vraagt doorgaans een hogere initiële investering.",
   },
   {
-    criterion: "Content beheren",
+    criterion: "Zelf content beheren",
     wordpress: "Uitgebreide standaard beheeromgeving.",
     nextjs: "Mogelijk via een gekoppeld CMS of maatwerkoplossing.",
   },
   {
     criterion: "Ontwerp",
     wordpress: "Veel bestaande thema's en mogelijkheden voor maatwerk.",
-    nextjs: "Volledig op maat op te bouwen.",
+    nextjs: "Een ontwerp dat volledig op maat kan worden opgebouwd.",
   },
   {
-    criterion: "Eigenaarschap",
-    wordpress: "Afhankelijk van hosting, licenties en afspraken.",
-    nextjs: "Toegang tot de eigen broncode en repository volgens de gemaakte afspraken.",
+    criterion: "Broncode en overdracht",
+    wordpress: "Toegang en overdracht zijn afhankelijk van hosting en afspraken.",
+    nextjs: "Broncode en repository kunnen volgens afspraken worden overgedragen.",
   },
   {
-    criterion: "Uitbreidbaarheid",
+    criterion: "Uitbreiden",
     wordpress: "Uit te breiden met plugins en maatwerk.",
     nextjs: "Flexibel uit te breiden met eigen functionaliteiten en koppelingen.",
   },
@@ -216,11 +216,13 @@ export default function NextjsVsWordpressPage() {
           </h1>
 
           <p className="mb-10 max-w-3xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
-            Welk platform past het beste bij uw onderneming? WordPress is
-            toegankelijk en vertrouwd. Next.js biedt veel vrijheid voor
-            maatwerk en technische optimalisatie. Ik vergelijk beide systemen
-            op snelheid, vindbaarheid, veiligheid, onderhoud en kosten. Zo
-            ontdekt u welke oplossing aansluit bij uw website en uw plannen.
+            Een nieuwe website laten maken of uw bestaande website verbeteren?
+            Dan is het verstandig om eerst te kijken welk platform bij uw
+            onderneming past. WordPress is toegankelijk en vertrouwd. Next.js
+            biedt veel vrijheid voor maatwerk en technische ontwikkeling. Ik
+            vergelijk beide systemen op snelheid, vindbaarheid, veiligheid,
+            onderhoud en kosten. Zo kunt u een keuze maken die aansluit bij uw
+            wensen en plannen.
           </p>
 
           {/* Kort antwoord */}
@@ -233,16 +235,17 @@ export default function NextjsVsWordpressPage() {
               <strong className="font-semibold text-foreground">
                 WordPress
               </strong>{" "}
-              is een goede keuze als u een vertrouwde beheeromgeving zoekt,
-              afhankelijk bent van specifieke plugins of voordelig wilt
+              past goed wanneer u een vertrouwde beheeromgeving zoekt,
+              regelmatig zelf content wilt aanpassen of voordelig wilt
               beginnen.{" "}
               <strong className="font-semibold text-foreground">
                 Next.js
               </strong>{" "}
-              is interessant wanneer maatwerk, technische controle,
-              uitbreidbaarheid en prestaties belangrijk zijn. Beide systemen
-              kunnen goed scoren in Google. Een goed werkende WordPress-website
-              hoeft daarom niet zonder duidelijke reden vervangen te worden.
+              is interessant wanneer een ontwerp op maat, technische controle
+              en ruimte voor verdere ontwikkeling belangrijk zijn. Beide
+              systemen kunnen goede resultaten opleveren. Een goed werkende
+              WordPress-website hoeft daarom niet zonder duidelijke reden
+              vervangen te worden.
             </p>
           </div>
 
@@ -279,10 +282,11 @@ export default function NextjsVsWordpressPage() {
             </h2>
 
             <p className="mb-6 font-sans leading-relaxed text-foreground-muted">
-              WordPress is een bekend contentmanagementsysteem waarmee u
-              relatief eenvoudig een website kunt beheren. Dankzij thema's,
-              plugins en een uitgebreide beheeromgeving is het voor veel
-              ondernemers een praktische oplossing.
+              WordPress is een bekend systeem waarmee u zelf de inhoud van uw
+              website kunt beheren. Dankzij de uitgebreide beheeromgeving,
+              thema's en plugins is het voor veel ondernemers een praktische
+              oplossing. U kunt bijvoorbeeld zelf pagina's aanpassen en
+              artikelen publiceren.
             </p>
 
             <ul className="space-y-3 font-sans text-sm text-foreground-muted">
@@ -313,10 +317,11 @@ export default function NextjsVsWordpressPage() {
             </h2>
 
             <p className="relative mb-6 font-sans leading-relaxed text-gray-300">
-              Met Next.js bouw ik websites op maat. De techniek biedt veel
-              controle over de code, de opbouw van pagina's en de manier waarop
-              onderdelen worden geladen. Dat maakt het een interessante basis
-              voor websites die verder moeten kunnen groeien.
+              Met Next.js bouw ik websites die volledig op uw onderneming
+              kunnen worden afgestemd. Ik bepaal hoe de pagina's worden
+              opgebouwd en welke onderdelen nodig zijn. Dat biedt veel
+              vrijheid bij het ontwerp en geeft ruimte om de website later
+              verder uit te breiden.
             </p>
 
             <ul className="relative space-y-3 font-sans text-sm text-gray-300">
@@ -326,11 +331,11 @@ export default function NextjsVsWordpressPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-[#D1FAE5]" />
-                Veel controle over technische prestaties
+                Veel controle over de technische prestaties
               </li>
               <li className="flex items-start gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-[#D1FAE5]" />
-                Flexibel uit te breiden met maatwerk
+                Ruimte om de website verder uit te breiden
               </li>
             </ul>
           </div>
@@ -350,9 +355,10 @@ export default function NextjsVsWordpressPage() {
             </h2>
 
             <p className="font-sans leading-relaxed text-foreground-muted">
-              De belangrijkste verschillen op een rij. De uiteindelijke
-              prestaties zijn bij beide systemen afhankelijk van de kwaliteit
-              van de technische uitvoering.
+              Wat betekenen de verschillen in de praktijk? Hieronder ziet u
+              hoe beide systemen zich tot elkaar verhouden. De uiteindelijke
+              kwaliteit en prestaties zijn bij beide afhankelijk van de
+              technische uitvoering.
             </p>
           </div>
 
@@ -361,7 +367,7 @@ export default function NextjsVsWordpressPage() {
               <thead>
                 <tr className="border-b border-border-subtle bg-background-secondary text-foreground">
                   <th scope="col" className="p-4 font-semibold sm:p-5">
-                    Criterium
+                    Onderdeel
                   </th>
                   <th scope="col" className="p-4 font-semibold sm:p-5">
                     WordPress
@@ -429,27 +435,29 @@ export default function NextjsVsWordpressPage() {
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Het belangrijkste verschil zit in de manier waarop een website
-            wordt gebouwd en beheerd. WordPress is een contentmanagementsysteem
-            met een uitgebreide standaard beheeromgeving. Next.js is een
-            framework waarmee ontwikkelaars moderne webapplicaties en websites
-            kunnen bouwen met React.
+            wordt gebouwd en beheerd. WordPress heeft een uitgebreide
+            standaard beheeromgeving waarmee u zelf de inhoud van uw website
+            kunt aanpassen. Next.js is een techniek waarmee ik websites op
+            maat bouw. De manier waarop u de inhoud beheert, hangt daarbij af
+            van de gekozen inrichting.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Bij WordPress werkt u vaak met een thema en aanvullende plugins.
             Bij Next.js wordt de website doorgaans meer op maat ontwikkeld.
-            Dat geeft meer vrijheid in de technische opbouw, maar vraagt ook om
-            een andere manier van ontwikkelen en onderhouden.
+            Dat geeft meer vrijheid in het ontwerp en de technische opbouw,
+            maar vraagt ook om een andere manier van ontwikkelen en
+            onderhouden.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Het ene systeem is niet voor iedere onderneming de beste keuze.
-            Het gaat erom welke techniek aansluit bij uw wensen, budget en
+            Het gaat erom welke oplossing aansluit bij uw wensen, budget en
             toekomstplannen.
           </p>
 
           <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
-            Snelheid en gebruikerservaring
+            Snelheid en gebruiksgemak
           </h2>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
@@ -461,9 +469,9 @@ export default function NextjsVsWordpressPage() {
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             WordPress kan snel zijn wanneer de hosting, het thema, de plugins
-            en de afbeeldingen goed zijn geoptimaliseerd. Een zwaar thema, veel
-            scripts of onnodige plugins kunnen de prestaties negatief
-            beïnvloeden.
+            en de afbeeldingen goed zijn geoptimaliseerd. Een zwaar thema,
+            veel scripts of onnodige plugins kunnen de website juist
+            vertragen.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
@@ -474,7 +482,10 @@ export default function NextjsVsWordpressPage() {
           </p>
 
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
-            Google gebruikt onder andere de{" "}
+            Google kijkt onder andere naar hoe snel de belangrijkste inhoud
+            zichtbaar wordt, hoe vlot een website reageert op handelingen en
+            of onderdelen tijdens het laden onverwacht verspringen. Deze
+            metingen vallen onder de{" "}
             <a
               href="https://developers.google.com/search/docs/appearance/core-web-vitals"
               target="_blank"
@@ -482,9 +493,8 @@ export default function NextjsVsWordpressPage() {
               className="text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
             >
               Core Web Vitals
-            </a>{" "}
-            om onderdelen van de gebruikerservaring te beoordelen. Denk aan
-            laadtijd, interactie en visuele stabiliteit.
+            </a>
+            . Ze geven inzicht in de gebruikservaring van een website.
           </p>
 
           <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
@@ -492,24 +502,24 @@ export default function NextjsVsWordpressPage() {
           </h2>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Een belangrijk punt bij de keuze tussen WordPress en Next.js is
-            zoekmachineoptimalisatie. Beide systemen kunnen een goede basis
-            bieden voor organische vindbaarheid. Geen van beide garandeert
-            hogere posities in Google.
+            Beide systemen kunnen een goede basis bieden voor vindbaarheid in
+            Google. Geen van beide garandeert hogere posities. De kwaliteit
+            van de inhoud, de structuur van de pagina's en de technische
+            inrichting spelen allemaal een rol.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             WordPress biedt via plugins zoals Yoast SEO en Rank Math veel
-            mogelijkheden om metadata, sitemaps en andere SEO-instellingen te
-            beheren. De kwaliteit van de content en de technische inrichting
-            blijven daarbij belangrijk.
+            mogelijkheden om paginatitels, beschrijvingen, sitemaps en andere
+            SEO-instellingen te beheren. De kwaliteit van de teksten en de
+            technische inrichting blijven daarbij belangrijk.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Bij Next.js kan ik metadata, canonical URL's, semantische HTML,
-            gestructureerde gegevens en interne links rechtstreeks in de
-            website verwerken. Dat geeft veel controle over de technische
-            SEO-basis.
+            Bij Next.js kan ik onder andere paginatitels, beschrijvingen,
+            canonical URL's, gestructureerde gegevens en interne links
+            rechtstreeks in de website verwerken. Dat geeft veel controle
+            over de technische basis voor zoekmachineoptimalisatie.
           </p>
 
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
@@ -532,7 +542,7 @@ export default function NextjsVsWordpressPage() {
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Iedere website vraagt om aandacht voor veiligheid. Bij WordPress
-            moeten onder andere de WordPress-kern, thema's en plugins actueel
+            moeten onder andere WordPress zelf, het thema en de plugins actueel
             worden gehouden. Ook de kwaliteit van de hosting en het beheer van
             gebruikersaccounts spelen een rol.
           </p>
@@ -540,14 +550,14 @@ export default function NextjsVsWordpressPage() {
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Een Next.js-website kan met minder externe plugins worden gebouwd.
             Dat kan bepaalde risico's beperken. Het betekent echter niet dat
-            onderhoud overbodig wordt. Ook gebruikte packages, afhankelijkheden,
-            formulieren, API's en hosting moeten goed worden bijgehouden.
+            onderhoud overbodig wordt. Ook gebruikte software, afhankelijkheden,
+            formulieren, koppelingen en hosting moeten goed worden bijgehouden.
           </p>
 
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
-            Het verschil zit dus niet in de vraag of onderhoud nodig is, maar
-            in de onderdelen die u moet onderhouden en de manier waarop dit
-            wordt geregeld.
+            Beide systemen vragen dus om goed beheer. Het verschil zit vooral
+            in de onderdelen die onderhoud nodig hebben en de manier waarop
+            dit wordt geregeld.
           </p>
 
           <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
@@ -556,18 +566,18 @@ export default function NextjsVsWordpressPage() {
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             De kosten zijn afhankelijk van het ontwerp, het aantal pagina's,
-            de gewenste functionaliteiten en de hoeveelheid maatwerk. Een
+            de gewenste mogelijkheden en de hoeveelheid maatwerk. Een
             eenvoudige WordPress-website kan voordelig worden opgezet met een
             bestaand thema. Bij een uitgebreider maatwerkproject kunnen de
             kosten voor beide systemen oplopen.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Een Next.js-website vraagt doorgaans om meer maatwerk aan de
-            voorkant. Daar staat tegenover dat de technische opbouw volledig
-            kan worden afgestemd op uw onderneming. Het is daarom verstandig
-            niet alleen naar de initiële investering te kijken, maar ook naar
-            beheer, uitbreidingen en de mogelijkheden op langere termijn.
+            Een Next.js-website vraagt doorgaans om meer maatwerk bij de
+            ontwikkeling. Daar staat tegenover dat de technische opbouw
+            volledig kan worden afgestemd op uw onderneming. Kijk daarom niet
+            alleen naar de eerste investering, maar ook naar het beheer, de
+            gewenste uitbreidingen en de mogelijkheden op langere termijn.
           </p>
 
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
@@ -604,14 +614,14 @@ export default function NextjsVsWordpressPage() {
               <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
                 U bent afhankelijk van specifieke WordPress-plugins of
-                functionaliteiten.
+                mogelijkheden.
               </span>
             </li>
             <li className="flex items-start gap-3">
               <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                U wilt regelmatig zelf content beheren via de bestaande
-                WordPress-omgeving.
+                U wilt regelmatig zelf teksten en afbeeldingen aanpassen via
+                de bestaande WordPress-omgeving.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -626,7 +636,7 @@ export default function NextjsVsWordpressPage() {
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
             Als uw huidige website goed werkt, hoeft u niet over te stappen
             alleen omdat er een andere techniek bestaat. Een migratie moet
-            aantoonbare voordelen opleveren.
+            een duidelijk voordeel opleveren.
           </p>
 
           <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
@@ -634,7 +644,7 @@ export default function NextjsVsWordpressPage() {
           </h2>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Next.js kan interessant zijn wanneer u meer controle wilt over het
+            Next.js kan interessant zijn wanneer u meer vrijheid wilt in het
             ontwerp en de technische opbouw van uw website. Vooral wanneer uw
             huidige website niet meer aansluit bij uw ambities, kan een
             maatwerkoplossing een goede volgende stap zijn.
@@ -651,8 +661,8 @@ export default function NextjsVsWordpressPage() {
             <li className="flex items-start gap-3">
               <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                Technische prestaties en mobiele gebruiksvriendelijkheid zijn
-                belangrijk.
+                Goede technische prestaties en gebruiksgemak op mobiele
+                apparaten zijn belangrijk.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -665,7 +675,7 @@ export default function NextjsVsWordpressPage() {
             <li className="flex items-start gap-3">
               <Check size={19} className="mt-1 shrink-0 text-brand" />
               <span>
-                U zoekt meer controle over de code en de technische inrichting.
+                U wilt meer controle over de technische opbouw van uw website.
               </span>
             </li>
           </ul>
@@ -677,19 +687,22 @@ export default function NextjsVsWordpressPage() {
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Ja. Een bestaande WordPress-website kan worden overgezet naar
             Next.js. Daarbij is het belangrijk om niet alleen het ontwerp en
-            de teksten mee te nemen, maar ook de bestaande URL-structuur,
-            metadata, interne links en relevante functionaliteiten.
+            de teksten mee te nemen, maar ook de bestaande pagina-adressen,
+            paginatitels, beschrijvingen, interne links en relevante
+            functionaliteiten.
           </p>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Wanneer bestaande URL's veranderen, zijn passende 301-redirects
-            nodig. Ook moeten de nieuwe pagina's technisch worden gecontroleerd.
-            Zo wordt voorkomen dat waardevolle onderdelen van de bestaande
-            website onnodig verloren gaan.
+            Wanneer bestaande pagina-adressen veranderen, zijn passende
+            301-redirects nodig. Daarmee worden bezoekers en zoekmachines
+            doorgestuurd naar de juiste nieuwe pagina. Ook moeten de nieuwe
+            pagina's technisch worden gecontroleerd. Zo wordt voorkomen dat
+            waardevolle onderdelen van de bestaande website onnodig verloren
+            gaan.
           </p>
 
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
-            Bij WebBoost Partner begint een WordPress naar Next.js migratie
+            Bij WebBoost Partner begint een WordPress-naar-Next.js-migratie
             vanaf € 1.495 exclusief btw. Op de pagina{" "}
             <Link
               href="/wordpress-naar-nextjs"
@@ -705,19 +718,20 @@ export default function NextjsVsWordpressPage() {
           </h2>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Voor zzp'ers en mkb-bedrijven is de beste keuze afhankelijk van
-            het doel van de website. Heeft u vooral een eenvoudige website
-            nodig die u zelf beheert? Dan kan WordPress prima voldoen. Wilt u
-            een website op maat met veel controle over de technische opbouw?
-            Dan kan Next.js beter aansluiten.
+            Voor zzp'ers en mkb-bedrijven hangt de beste keuze af van het doel
+            van de website en de manier waarop u ermee wilt werken. Heeft u
+            vooral een overzichtelijke website nodig die u zelf beheert? Dan
+            kan WordPress prima voldoen. Wilt u een website op maat met veel
+            vrijheid in het ontwerp en de technische opbouw? Dan kan Next.js
+            beter aansluiten.
           </p>
 
           <p className="mb-8 text-lg leading-relaxed text-foreground-muted">
-            Ik bouw bij WebBoost Partner websites met Next.js omdat ik veel
-            waarde hecht aan maatwerk, technische controle en een solide basis
-            voor verdere ontwikkeling. Dat betekent niet dat WordPress voor
-            iedere ondernemer de verkeerde keuze is. Het belangrijkste is
-            dat uw website doet wat uw onderneming nodig heeft.
+            Bij WebBoost Partner bouw ik websites met Next.js omdat ik veel
+            waarde hecht aan maatwerk, technische controle en ruimte voor
+            verdere ontwikkeling. Dat betekent niet dat WordPress voor iedere
+            ondernemer de verkeerde keuze is. Het belangrijkste is dat uw
+            website aansluit bij uw onderneming en doet wat u ervan verwacht.
           </p>
 
           <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
