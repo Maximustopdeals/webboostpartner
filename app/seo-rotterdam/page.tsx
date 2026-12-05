@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "SEO Rotterdam | Technische SEO en lokale vindbaarheid",
   description:
-    "Als zelfstandig websitebouwer help ik ondernemers in Rotterdam met technische SEO, lokale vindbaarheid en websiteoptimalisatie. Persoonlijk contact en duidelijke afspraken.",
+    "Wilt u beter gevonden worden in Rotterdam? Ik help ondernemers met technische SEO, lokale vindbaarheid en websiteoptimalisatie. Persoonlijk contact en duidelijke afspraken.",
   alternates: {
     canonical: "/seo-rotterdam",
   },
@@ -65,7 +65,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Is Next.js goed voor SEO?",
-    a: "Next.js biedt goede technische mogelijkheden om een website zoekmachinevriendelijk op te bouwen. Denk aan server-side rendering, statische generatie, afzonderlijke metadata en geoptimaliseerde afbeeldingen. Het gebruik van Next.js levert op zichzelf geen hogere posities op. De inhoud, relevantie, techniek en concurrentie blijven bepalend.",
+    a: "Next.js biedt goede technische mogelijkheden om een website zoekmachinevriendelijk op te bouwen. Denk aan pagina's die goed door zoekmachines verwerkt kunnen worden, afzonderlijke metadata en geoptimaliseerde afbeeldingen. Het gebruik van Next.js levert op zichzelf geen hogere posities op. De inhoud, relevantie, techniek en concurrentie blijven bepalend.",
   },
 ];
 
@@ -73,32 +73,32 @@ const technicalItems: ContentItem[] = [
   {
     title: "Indexeerbaarheid",
     description:
-      "Ik controleer of zoekmachines belangrijke pagina's kunnen crawlen en indexeren.",
+      "Ik controleer of zoekmachines uw belangrijke pagina's kunnen vinden en opnemen in de zoekresultaten.",
   },
   {
-    title: "Metadata en canonical URLs",
+    title: "Paginatitels en beschrijvingen",
     description:
-      "Passende paginatitels, beschrijvingen en canonicals helpen zoekmachines de inhoud en voorkeursversie van uw pagina's te begrijpen.",
+      "Passende titels en beschrijvingen helpen zoekmachines en bezoekers begrijpen waar een pagina over gaat.",
   },
   {
     title: "Gestructureerde gegevens",
     description:
-      "Schema.org markup geeft zoekmachines aanvullende context over uw website, onderneming en pagina-inhoud.",
+      "Aanvullende informatie over uw website en onderneming helpt zoekmachines de inhoud beter te begrijpen.",
   },
   {
-    title: "Interne linkstructuur",
+    title: "Interne links",
     description:
       "Een logische verbinding tussen uw pagina's helpt bezoekers en zoekmachines belangrijke informatie te vinden.",
   },
   {
     title: "Sitemap en robots.txt",
     description:
-      "Ik zorg voor een duidelijke sitemap en passende crawlrichtlijnen voor zoekmachines.",
+      "Ik zorg voor een duidelijke sitemap en passende richtlijnen voor zoekmachines.",
   },
   {
-    title: "Semantische HTML",
+    title: "Duidelijke paginaopbouw",
     description:
-      "Een logische heading-structuur en goed opgebouwde HTML maken uw pagina's duidelijker en toegankelijker.",
+      "Een logische indeling met duidelijke koppen maakt uw pagina's overzichtelijker en toegankelijker.",
   },
 ];
 
@@ -114,7 +114,7 @@ const localItems: ContentItem[] = [
       "Uw bedrijfsnaam, adresgegevens en contactinformatie moeten op relevante plekken overeenkomen.",
   },
   {
-    title: "Lokale content",
+    title: "Lokale informatie",
     description:
       "Informatie die aansluit op uw diensten, doelgroep en het gebied waarin u daadwerkelijk werkzaam bent.",
   },
@@ -127,42 +127,42 @@ const localItems: ContentItem[] = [
 
 const performanceItems: ContentItem[] = [
   {
-    title: "LCP",
+    title: "Laadtijd van de belangrijkste inhoud",
     description:
-      "Meet hoe snel het grootste zichtbare contentelement wordt geladen.",
+      "Hoe snel het belangrijkste zichtbare onderdeel van uw pagina verschijnt.",
   },
   {
-    title: "INP",
+    title: "Reactie op bezoekers",
     description:
-      "Meet hoe snel uw website reageert op interacties van bezoekers.",
+      "Hoe snel uw website reageert wanneer iemand bijvoorbeeld op een knop klikt of een menu opent.",
   },
   {
-    title: "CLS",
+    title: "Stabiliteit van de pagina",
     description:
-      "Meet hoeveel onverwachte verschuivingen er in de pagina-indeling optreden.",
+      "Of onderdelen van uw website tijdens het laden onverwacht verspringen.",
   },
 ];
 
 const nextjsItems: ContentItem[] = [
   {
-    title: "Server-side rendering en statische generatie",
+    title: "Goed verwerkbare pagina's",
     description:
-      "Pagina's kunnen vooraf of aan de serverzijde worden opgebouwd, zodat zoekmachines de inhoud goed kunnen verwerken.",
+      "Pagina's kunnen vooraf of op de server worden opgebouwd, zodat zoekmachines de inhoud goed kunnen verwerken.",
   },
   {
-    title: "Metadata API",
+    title: "Eigen instellingen per pagina",
     description:
-      "Afzonderlijke paginatitels, beschrijvingen, canonicals en Open Graph-instellingen per pagina.",
+      "Iedere pagina kan een passende titel, beschrijving en andere zoekmachine-instellingen krijgen.",
   },
   {
-    title: "next/image",
+    title: "Geoptimaliseerde afbeeldingen",
     description:
-      "Geoptimaliseerde afbeeldingen met ondersteuning voor moderne afbeeldingsformaten.",
+      "Afbeeldingen worden afgestemd op het scherm en de manier waarop bezoekers uw website bekijken.",
   },
   {
-    title: "next/font",
+    title: "Efficiënt laden",
     description:
-      "Lettertypen lokaal laden en onnodige externe fontverzoeken beperken.",
+      "Ook lettertypen en andere onderdelen worden zorgvuldig ingericht om onnodige vertraging te beperken.",
   },
 ];
 
@@ -232,6 +232,14 @@ export default function SeoRotterdamPage() {
           },
           {
             "@type": "City",
+            name: "Krimpen aan den IJssel",
+          },
+          {
+            "@type": "City",
+            name: "Ridderkerk",
+          },
+          {
+            "@type": "City",
             name: "Schiedam",
           },
           {
@@ -286,13 +294,13 @@ export default function SeoRotterdamPage() {
           </h1>
 
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Een goede website is pas waardevol als potentiële klanten u
-            ook kunnen vinden. Als zelfstandig websitebouwer help ik
-            zzp&apos;ers en mkb-ondernemers in Rotterdam met technische
-            SEO, lokale vindbaarheid en het verbeteren van bestaande
-            websites. U heeft rechtstreeks contact met mij, van de
-            eerste analyse tot de uitvoering van de afgesproken
-            verbeteringen.
+            Wanneer potentiële klanten in Google zoeken naar uw
+            diensten, wilt u dat uw onderneming zichtbaar is. Ik help
+            zzp&apos;ers en mkb-ondernemers in Rotterdam met een goede
+            technische basis, lokale vindbaarheid en het verbeteren
+            van bestaande websites. U heeft rechtstreeks contact met
+            mij. Ik kijk samen met u waar verbeteringen mogelijk zijn
+            en bespreek vooraf wat daarvoor nodig is.
           </p>
 
           <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl mb-10">
@@ -305,9 +313,9 @@ export default function SeoRotterdamPage() {
               paginastructuur en de mogelijkheden om uw lokale
               vindbaarheid te verbeteren. Bij een nieuwe website neem
               ik technische SEO vanaf het begin mee. Heeft u al een
-              website? Dan kan ik eerst de belangrijkste verbeterpunten
-              in kaart brengen. U ontvangt vooraf duidelijkheid over
-              de werkzaamheden en de kosten.
+              website? Dan breng ik eerst de belangrijkste
+              verbeterpunten in kaart. U ontvangt vooraf duidelijkheid
+              over de werkzaamheden en de kosten.
             </p>
           </div>
 
@@ -322,7 +330,7 @@ export default function SeoRotterdamPage() {
             </li>
             <li className="flex items-center gap-2">
               <Check size={18} className="text-brand" />
-              Next.js websites
+              Goede websiteprestaties
             </li>
             <li className="flex items-center gap-2">
               <Check size={18} className="text-brand" />
@@ -355,8 +363,8 @@ export default function SeoRotterdamPage() {
 
             <p className="text-lg leading-relaxed text-foreground-muted">
               Goede vindbaarheid begint met een website die technisch
-              klopt, relevante informatie biedt en aansluit op de
-              zoekopdrachten van uw potentiële klanten.
+              goed werkt, relevante informatie biedt en aansluit op
+              wat uw potentiële klanten zoeken.
             </p>
           </div>
 
@@ -429,9 +437,9 @@ export default function SeoRotterdamPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Een goede SEO-basis bestaat uit verschillende onderdelen.
             De techniek moet in orde zijn, de inhoud moet aansluiten
-            op de zoekintentie en uw website moet duidelijk maken
-            welke diensten u aanbiedt en in welke regio u werkzaam
-            bent. Die onderdelen moeten elkaar versterken.
+            op wat bezoekers zoeken en uw website moet duidelijk
+            maken welke diensten u aanbiedt en in welke regio u
+            werkzaam bent. Die onderdelen moeten elkaar versterken.
           </p>
 
           {/* TECHNISCHE SEO */}
@@ -441,9 +449,9 @@ export default function SeoRotterdamPage() {
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Technische SEO zorgt ervoor dat zoekmachines uw website
-            goed kunnen crawlen, begrijpen en indexeren. Ook draagt
-            een goede technische basis bij aan een prettige ervaring
-            voor bezoekers.
+            goed kunnen vinden, begrijpen en opnemen in de
+            zoekresultaten. Ook draagt een goede technische basis bij
+            aan een prettige ervaring voor bezoekers.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
@@ -481,11 +489,12 @@ export default function SeoRotterdamPage() {
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Ik richt mij op ondernemers in Rotterdam en omliggende
-            plaatsen, waaronder Capelle aan den IJssel, Schiedam en
-            Barendrecht. De inhoud van uw website moet aansluiten op
-            uw werkelijke dienstverlening en het gebied waarin u
-            klanten helpt. Alleen plaatsnamen toevoegen is geen
-            effectieve lokale SEO-strategie.
+            plaatsen, waaronder Capelle aan den IJssel, Krimpen aan
+            den IJssel, Ridderkerk, Schiedam en Barendrecht. De inhoud
+            van uw website moet aansluiten op uw werkelijke
+            dienstverlening en het gebied waarin u klanten helpt.
+            Alleen plaatsnamen toevoegen is geen effectieve lokale
+            SEO-strategie.
           </p>
 
           {/* CORE WEB VITALS */}
@@ -497,7 +506,7 @@ export default function SeoRotterdamPage() {
             Een website moet niet alleen goed gevonden worden, maar
             ook prettig werken. Google gebruikt Core Web Vitals om
             belangrijke onderdelen van de gebruikerservaring te
-            meten. De drie belangrijkste meetwaarden zijn:
+            meten. Daarbij wordt onder andere gekeken naar:
           </p>
 
           <ContentList items={performanceItems} />
@@ -517,14 +526,16 @@ export default function SeoRotterdamPage() {
           </h2>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Next.js biedt veel mogelijkheden om technische SEO
-            zorgvuldig in te richten. Het framework geeft mij
-            controle over de manier waarop pagina&apos;s worden
-            opgebouwd, weergegeven en aangeboden aan zoekmachines.
+            Next.js biedt goede mogelijkheden om een website
+            technisch zoekmachinevriendelijk op te bouwen. Het helpt
+            mij om de pagina&apos;s, afbeeldingen en instellingen
+            zorgvuldig in te richten. Daardoor kan ik vanaf de
+            technische basis rekening houden met vindbaarheid en
+            gebruiksgemak.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik maak onder andere gebruik van:
+            Ik besteed daarbij onder andere aandacht aan:
           </p>
 
           <ContentList items={nextjsItems} />
@@ -545,7 +556,7 @@ export default function SeoRotterdamPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Bij een nieuwe website neem ik technische SEO vanaf het
             begin mee. Ik besteed aandacht aan de paginastructuur,
-            metadata, interne links, indexeerbaarheid en
+            paginatitels, interne links, indexeerbaarheid en
             websiteprestaties. Zo ontstaat een goede technische basis
             waarop u verder kunt bouwen.
           </p>
@@ -554,15 +565,20 @@ export default function SeoRotterdamPage() {
             Heeft u al een website? Dan kan ik eerst bekijken waar
             verbeteringen mogelijk zijn. Denk aan technische
             knelpunten, een onduidelijke paginastructuur of
-            mogelijkheden om bestaande inhoud beter te laten
+            mogelijkheden om bestaande informatie beter te laten
             aansluiten op relevante zoekopdrachten.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
             Ik bespreek vooraf welke werkzaamheden zinvol zijn en
-            wat de kosten daarvan zijn. U heeft rechtstreeks contact
-            met mij en weet daardoor precies wie uw website beoordeelt
-            en aan de verbeteringen werkt.
+            wat de kosten daarvan zijn. Advies over de inhoud en
+            structuur van uw pagina&apos;s hoort daarbij. Het
+            schrijven of uitgebreid herschrijven van webteksten is
+            aanvullend werk. Als dat nodig is, bespreek ik dit
+            vooraf met u en ontvangt u daarvoor een afzonderlijk
+            voorstel. U heeft rechtstreeks contact met mij en weet
+            precies wie uw website beoordeelt en aan de verbeteringen
+            werkt.
           </p>
 
           {/* MIJN AANPAK */}
@@ -608,7 +624,8 @@ export default function SeoRotterdamPage() {
                   3. Uitvoering
                 </strong>{" "}
                 · Na uw akkoord voer ik de afgesproken technische
-                en inhoudelijke verbeteringen uit.
+                verbeteringen uit. Eventuele aanvullende
+                werkzaamheden bespreek ik vooraf met u.
               </span>
             </li>
 
