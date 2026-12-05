@@ -7,14 +7,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "WordPress naar Next.js migreren | WebBoost Partner",
   description:
-    "Uw WordPress-website laten migreren naar Next.js? Ik verzorg een zorgvuldige overstap met aandacht voor SEO, content, 301-redirects en prestaties.",
+    "Overweegt u uw WordPress-website te laten migreren naar Next.js? Ik begeleid de overstap met aandacht voor uw content, vindbaarheid en websiteprestaties.",
   alternates: {
     canonical: "/wordpress-naar-nextjs",
   },
   openGraph: {
     title: "WordPress naar Next.js migreren | WebBoost Partner",
     description:
-      "Stap zorgvuldig over van WordPress naar Next.js. Persoonlijke begeleiding, behoud van belangrijke content en aandacht voor uw vindbaarheid in Google.",
+      "Een zorgvuldige overstap van WordPress naar Next.js, met persoonlijke begeleiding en aandacht voor uw content, vindbaarheid en websiteprestaties.",
     url: "https://www.webboostpartner.nl/wordpress-naar-nextjs",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "WordPress naar Next.js migreren | WebBoost Partner",
     description:
-      "Een zorgvuldige overstap van WordPress naar Next.js, met aandacht voor SEO, content, redirects en prestaties.",
+      "Een zorgvuldige overstap van WordPress naar Next.js, met aandacht voor uw content, vindbaarheid en websiteprestaties.",
   },
 };
 
@@ -36,19 +36,19 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Verlies ik mijn posities in Google tijdens de migratie?",
-    a: "Een website-migratie brengt altijd een zeker SEO-risico met zich mee. Ik beperk dat risico door bestaande URL's, metadata, belangrijke content en interne links vooraf in kaart te brengen. Wanneer pagina-adressen veranderen, stel ik passende 301-redirects in. Na de livegang controleer ik onder andere de indexering en eventuele fouten in Google Search Console. Een gelijkblijvende positie of stijging kan ik niet garanderen, maar een zorgvuldige migratie helpt onnodig verlies van vindbaarheid te voorkomen.",
+    a: "Een website-migratie brengt altijd een zeker risico voor uw vindbaarheid met zich mee. Ik beperk dat risico door bestaande pagina-adressen, belangrijke teksten, paginatitels en interne links vooraf in kaart te brengen. Wanneer pagina-adressen veranderen, stel ik passende 301-redirects in. Na de livegang controleer ik onder andere de indexering en beschikbare meldingen in Google Search Console. Een gelijkblijvende positie of stijging kan ik niet garanderen. Een zorgvuldige migratie helpt wel om onnodig verlies van vindbaarheid te voorkomen.",
   },
   {
     q: "Wat gebeurt er met mijn bestaande teksten, blogs en afbeeldingen?",
-    a: "Bestaande content kan binnen de afgesproken migratieomvang worden overgezet naar de nieuwe website. Daarbij kijk ik welke pagina's, teksten, blogs en afbeeldingen behouden moeten blijven. Het herschrijven van teksten of het uitgebreid redigeren van bestaande content is niet standaard inbegrepen en kan afzonderlijk worden afgesproken.",
+    a: "Bestaande teksten, blogs en afbeeldingen kunnen binnen de afgesproken migratieomvang worden overgezet naar de nieuwe website. Vooraf bespreken we welke content behouden moet blijven. Het schrijven van nieuwe teksten of het uitgebreid herschrijven en redigeren van bestaande content is niet standaard inbegrepen. Dat kan afzonderlijk worden afgesproken en vooraf worden geoffreerd.",
   },
   {
     q: "Kan WordPress na de migratie behouden blijven voor contentbeheer?",
-    a: "Ja. WordPress kan eventueel als headless CMS blijven functioneren. U gebruikt dan de vertrouwde WordPress-omgeving om content te beheren, terwijl Next.js de website aan de voorkant verzorgt. Een ander CMS is eveneens mogelijk. Een CMS-koppeling is afhankelijk van uw wensen en wordt vooraf meegenomen in de offerte.",
+    a: "Ja. WordPress kan eventueel achter de nieuwe website blijven functioneren als contentbeheersysteem. U gebruikt dan de vertrouwde WordPress-omgeving om teksten, afbeeldingen en blogs te beheren, terwijl Next.js de website aan bezoekers toont. Een ander contentbeheersysteem is eveneens mogelijk. De mogelijkheden en eventuele extra kosten bespreek ik vooraf met u.",
   },
   {
     q: "Hoe lang duurt een migratie van WordPress naar Next.js?",
-    a: "Een gemiddeld migratietraject duurt ongeveer 2 tot 4 weken. De werkelijke planning hangt af van het aantal pagina's, de hoeveelheid content, bestaande functionaliteiten en eventuele koppelingen. Na de eerste beoordeling ontvangt u een duidelijke planning.",
+    a: "Een gemiddeld migratietraject duurt ongeveer 2 tot 4 weken. De werkelijke planning hangt af van het aantal pagina's, de hoeveelheid content, bestaande functionaliteiten en eventuele koppelingen. Ook is de planning afhankelijk van het tijdig aanleveren van benodigde informatie en materialen. Na de eerste beoordeling ontvangt u een duidelijke planning.",
   },
   {
     q: "Wat kost een WordPress naar Next.js migratie?",
@@ -56,7 +56,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Kan ik na de migratie zelf mijn website aanpassen?",
-    a: "Dat is mogelijk. Afhankelijk van uw wensen kan ik een gebruiksvriendelijk CMS koppelen waarmee u zelf teksten, afbeeldingen en blogs beheert. WordPress kan hiervoor ook als headless CMS behouden blijven. De keuze en eventuele kosten van het CMS bespreek ik vooraf met u.",
+    a: "Dat is mogelijk. Afhankelijk van uw wensen kan ik een gebruiksvriendelijk contentbeheersysteem koppelen waarmee u zelf teksten, afbeeldingen en blogs beheert. WordPress kan hiervoor ook behouden blijven. De mogelijkheden en eventuele kosten van het gekozen systeem bespreek ik vooraf met u.",
   },
   {
     q: "Heb ik technische kennis van Next.js nodig?",
@@ -80,7 +80,7 @@ export default function WordPressNaarNextjsPage() {
                 url: "https://www.webboostpartner.nl/wordpress-naar-nextjs",
                 name: "WordPress naar Next.js migreren | WebBoost Partner",
                 description:
-                  "Persoonlijke begeleiding bij de overstap van WordPress naar Next.js, met aandacht voor SEO, content, URL-structuur, redirects en prestaties.",
+                  "Persoonlijke begeleiding bij de overstap van WordPress naar Next.js, met aandacht voor bestaande content, vindbaarheid, URL-structuur en websiteprestaties.",
                 isPartOf: {
                   "@id": "https://www.webboostpartner.nl/#website",
                 },
@@ -101,7 +101,7 @@ export default function WordPressNaarNextjsPage() {
                 name: "WordPress naar Next.js migratie",
                 serviceType: "Website-migratie van WordPress naar Next.js",
                 description:
-                  "Zorgvuldige migratie van een WordPress-website naar Next.js, met aandacht voor bestaande content, URL-structuur, technische SEO, redirects en prestaties.",
+                  "Zorgvuldige migratie van een WordPress-website naar Next.js, met aandacht voor bestaande content, URL-structuur, vindbaarheid in Google en websiteprestaties.",
                 provider: {
                   "@id": "https://www.webboostpartner.nl/#organization",
                 },
@@ -145,15 +145,13 @@ export default function WordPressNaarNextjsPage() {
           </h1>
 
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Is uw WordPress-website traag, lastig te onderhouden of niet meer
-            geschikt voor de volgende stap van uw onderneming? Dan kan een
-            overstap naar Next.js interessant zijn. Ik bouw uw website opnieuw
-            op met aandacht voor{" "}
-            <strong className="text-foreground font-semibold">
-              prestaties, technische SEO en gebruiksgemak
-            </strong>
-            . Uw bestaande content, URL-structuur en vindbaarheid in Google
-            vormen daarbij een belangrijk onderdeel van het migratietraject.
+            Past uw huidige WordPress-website niet meer bij de plannen voor uw
+            onderneming? Misschien is de website lastig te onderhouden, werkt
+            deze niet prettig op mobiele apparaten of wilt u meer ruimte voor
+            verdere ontwikkeling. Een overstap naar Next.js kan dan het
+            overwegen waard zijn. Ik begeleid de overstap en bouw uw website
+            opnieuw op, met aandacht voor uw bestaande content, de vindbaarheid
+            in Google en een prettige ervaring voor uw bezoekers.
           </p>
 
           {/* KERNINFORMATIE */}
@@ -170,9 +168,10 @@ export default function WordPressNaarNextjsPage() {
               <strong className="text-foreground font-semibold">
                 2 tot 4 weken
               </strong>
-              . Ik verzorg de technische herbouw en besteed aandacht aan uw
-              bestaande pagina's, SEO-instellingen en 301-redirects. U krijgt
-              bovendien het eigendom van de opgeleverde broncode.
+              . Ik verzorg de herbouw van uw website en besteed aandacht aan
+              bestaande pagina's, content, vindbaarheid en eventuele
+              doorverwijzingen. Afspraken over toegang tot en overdracht van de
+              broncode worden vooraf duidelijk vastgelegd.
             </p>
           </div>
 
@@ -233,8 +232,8 @@ export default function WordPressNaarNextjsPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             WordPress is een veelzijdig en veelgebruikt websiteplatform. Voor
             veel ondernemingen is het een prima oplossing. Toch kan een website
-            na verloop van tijd steeds meer onderhoud vragen of tegen technische
-            beperkingen aanlopen. Dat kan bijvoorbeeld gebeuren wanneer:
+            na verloop van tijd steeds meer onderhoud vragen of niet meer goed
+            aansluiten op uw wensen. Dat kan bijvoorbeeld gebeuren wanneer:
           </p>
 
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
@@ -244,8 +243,8 @@ export default function WordPressNaarNextjsPage() {
                 <strong className="text-foreground font-semibold">
                   Uw website traag aanvoelt
                 </strong>{" "}
-                Een zwaar thema, veel plugins, externe scripts of matige hosting
-                kunnen de laadtijd en mobiele gebruikerservaring beïnvloeden.
+                Een zwaar thema, veel uitbreidingen of matige hosting kunnen de
+                laadtijd en mobiele gebruikerservaring beïnvloeden.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -254,8 +253,8 @@ export default function WordPressNaarNextjsPage() {
                 <strong className="text-foreground font-semibold">
                   Updates steeds meer aandacht vragen
                 </strong>{" "}
-                WordPress, thema's en plugins moeten worden bijgewerkt. Soms
-                ontstaan daarbij conflicten of onverwachte problemen.
+                WordPress, thema's en uitbreidingen moeten worden bijgewerkt.
+                Soms ontstaan daarbij conflicten of onverwachte problemen.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -264,8 +263,8 @@ export default function WordPressNaarNextjsPage() {
                 <strong className="text-foreground font-semibold">
                   De techniek onnodig ingewikkeld is geworden
                 </strong>{" "}
-                Verschillende plugins en maatwerkoplossingen kunnen het beheer
-                en de verdere ontwikkeling lastiger maken.
+                Verschillende uitbreidingen en maatwerkoplossingen kunnen het
+                beheer en de verdere ontwikkeling lastiger maken.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -274,7 +273,7 @@ export default function WordPressNaarNextjsPage() {
                 <strong className="text-foreground font-semibold">
                   Uw website niet meer aansluit op uw plannen
                 </strong>{" "}
-                Misschien wilt u een ander ontwerp, nieuwe functionaliteiten of
+                Misschien wilt u een ander ontwerp, nieuwe mogelijkheden of
                 meer controle over de technische opbouw.
               </span>
             </li>
@@ -292,9 +291,9 @@ export default function WordPressNaarNextjsPage() {
           </h2>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Next.js is een modern framework op basis van React. Het biedt veel
-            vrijheid bij het bouwen van websites en geeft directe controle over
-            de technische opbouw. Dat kan verschillende voordelen opleveren:
+            Next.js biedt veel vrijheid bij het bouwen van websites. De
+            technische opbouw kan worden afgestemd op de functies die uw
+            onderneming nodig heeft. Dat kan verschillende voordelen opleveren:
           </p>
 
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
@@ -313,22 +312,22 @@ export default function WordPressNaarNextjsPage() {
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
               <span>
                 <strong className="text-foreground font-semibold">
-                  Een sterke technische SEO-basis
+                  Een goede technische basis voor Google
                 </strong>{" "}
-                Metadata, canonicals, interne links, structured data en
-                indexeerbaarheid kunnen rechtstreeks in de website worden
-                ingericht.
+                Paginatitels, beschrijvingen, interne links en gestructureerde
+                gegevens voor zoekmachines kunnen rechtstreeks in de website
+                worden ingericht.
               </span>
             </li>
             <li className="flex items-start gap-3">
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
               <span>
                 <strong className="text-foreground font-semibold">
-                  Minder afhankelijkheid van plugins
+                  Minder afhankelijkheid van uitbreidingen
                 </strong>{" "}
                 Functionaliteiten kunnen gericht worden ontwikkeld, waardoor
-                voor veel onderdelen geen afzonderlijke WordPress-plugin nodig
-                is.
+                voor veel onderdelen geen afzonderlijke WordPress-uitbreiding
+                nodig is.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -356,7 +355,7 @@ export default function WordPressNaarNextjsPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Next.js is niet automatisch sneller of onderhoudsvrij. De
             uiteindelijke prestaties zijn afhankelijk van de code, hosting,
-            content en gebruikte integraties. Ook een Next.js-website vraagt om
+            content en gebruikte koppelingen. Ook een Next.js-website vraagt om
             technisch onderhoud. Het verschil zit vooral in de controle over de
             manier waarop de website wordt opgebouwd.
           </p>
@@ -366,22 +365,21 @@ export default function WordPressNaarNextjsPage() {
           </h2>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een van de belangrijkste aandachtspunten bij een WordPress-migratie
-            is het behoud van uw organische vindbaarheid. Uw bestaande website
-            heeft mogelijk al waarde opgebouwd in Google. Pagina's, links en
-            content kunnen bijdragen aan die vindbaarheid. Daarom behandel ik
-            SEO niet als een laatste controle, maar als een vast onderdeel van
-            het migratieplan.
+            Een belangrijk aandachtspunt bij een WordPress-migratie is het
+            zorgvuldig omgaan met uw bestaande vindbaarheid. Uw website heeft
+            mogelijk al waarde opgebouwd in Google. Bestaande pagina's, links
+            en teksten kunnen daaraan bijdragen. Daarom neem ik uw vindbaarheid
+            vanaf het begin mee in het migratieplan.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
-            Bestaande URL's in kaart brengen
+            Bestaande pagina-adressen in kaart brengen
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik inventariseer de bestaande pagina-adressen en bepaal welke URL's
-            behouden blijven en welke een nieuw adres krijgen. Wanneer een URL
-            verandert, wordt de juiste bestemming vastgelegd in een
-            redirectplan.
+            Ik inventariseer de bestaande pagina-adressen en bepaal welke
+            adressen behouden blijven en welke een nieuwe bestemming krijgen.
+            Wanneer een pagina een ander adres krijgt, leg ik de juiste
+            doorverwijzing vooraf vast.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
@@ -390,35 +388,39 @@ export default function WordPressNaarNextjsPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Veranderde pagina-adressen worden waar nodig met permanente
             301-redirects doorgestuurd naar de meest relevante nieuwe pagina.
-            Daarbij let ik op onnodige redirectketens en verwijzingen naar
-            verkeerde bestemmingen.
+            Zo komen bezoekers en zoekmachines niet onnodig op een niet meer
+            bestaande pagina terecht. Daarbij let ik op onnodige
+            doorverwijzingen en verkeerde bestemmingen.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
-            Metadata en content controleren
+            Bestaande teksten en instellingen meenemen
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Relevante paginatitels, metabeschrijvingen, koppen en bestaande
-            content worden meegenomen in de nieuwe website. Ook controleer ik
-            interne links, canonicals en de opbouw van belangrijke pagina's.
+            Relevante paginatitels, beschrijvingen, koppen en bestaande content
+            worden binnen de afgesproken omvang meegenomen naar de nieuwe
+            website. Ook controleer ik interne links en de instellingen die
+            bepalen welke pagina's Google mag opnemen in de zoekresultaten.
+            Nieuwe teksten schrijven of bestaande teksten uitgebreid
+            herschrijven valt buiten de standaard migratie en kan afzonderlijk
+            worden afgesproken.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
-            Indexering na de livegang controleren
+            De website na de livegang controleren
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Na de livegang controleer ik de nieuwe sitemap, robots-instellingen
-            en belangrijke pagina's. Ook dien ik de sitemap in bij Google
-            Search Console en controleer ik beschikbare meldingen over
-            indexering en eventuele fouten.
+            Na de livegang controleer ik de nieuwe sitemap, de belangrijkste
+            pagina's en de instellingen voor zoekmachines. Ook dien ik de
+            sitemap in bij Google Search Console en bekijk ik de beschikbare
+            meldingen over indexering en eventuele fouten.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Een zorgvuldige aanpak verkleint het risico op onnodig verlies van
-            vindbaarheid. Toch kan niemand garanderen dat alle posities gelijk
-            blijven. Google moet de nieuwe website opnieuw verwerken en
-            beoordelen. Daarom blijft controle in de periode na de migratie
-            belangrijk.
+            Deze aanpak helpt om onnodig verlies van vindbaarheid te voorkomen.
+            Toch kan niemand garanderen dat alle posities gelijk blijven.
+            Google moet de nieuwe website opnieuw verwerken en beoordelen.
+            Daarom is controle na de migratie belangrijk.
           </p>
 
           {/* VERGELIJKING */}
@@ -427,9 +429,9 @@ export default function WordPressNaarNextjsPage() {
           </h2>
 
           <p className="text-foreground-muted leading-relaxed mb-8 text-lg">
-            Beide systemen kunnen een goede website opleveren. Het verschil zit
-            vooral in de manier waarop de website wordt opgebouwd, beheerd en
-            uitgebreid.
+            Beide systemen kunnen een goede website opleveren. Het verschil
+            zit vooral in de manier waarop de website wordt opgebouwd, beheerd
+            en uitgebreid.
           </p>
 
           <div className="overflow-x-auto border border-border-subtle rounded-sm shadow-soft mb-8">
@@ -453,7 +455,7 @@ export default function WordPressNaarNextjsPage() {
                     Prestaties
                   </td>
                   <td className="p-4 sm:p-5">
-                    Afhankelijk van thema, plugins en hosting
+                    Afhankelijk van thema, uitbreidingen en hosting
                   </td>
                   <td className="p-4 sm:p-5 text-brand font-semibold">
                     Veel controle over technische optimalisatie
@@ -461,24 +463,24 @@ export default function WordPressNaarNextjsPage() {
                 </tr>
                 <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
                   <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Technische SEO
+                    Vindbaarheid in Google
                   </td>
                   <td className="p-4 sm:p-5">
-                    Via instellingen, plugins en maatwerk
+                    Via instellingen, uitbreidingen en maatwerk
                   </td>
                   <td className="p-4 sm:p-5 text-brand font-semibold">
-                    Rechtstreeks in de code in te richten
+                    Rechtstreeks in de website in te richten
                   </td>
                 </tr>
                 <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
                   <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Contentbeheer
+                    Content beheren
                   </td>
                   <td className="p-4 sm:p-5">
                     Standaard ingebouwd
                   </td>
                   <td className="p-4 sm:p-5">
-                    Via een optioneel CMS of maatwerk
+                    Via een optioneel contentbeheersysteem of maatwerk
                   </td>
                 </tr>
                 <tr className="border-b border-border-subtle hover:bg-background-secondary/30 transition-colors">
@@ -486,18 +488,18 @@ export default function WordPressNaarNextjsPage() {
                     Onderhoud
                   </td>
                   <td className="p-4 sm:p-5">
-                    Updates van WordPress, thema's en plugins
+                    Updates van WordPress, thema's en uitbreidingen
                   </td>
                   <td className="p-4 sm:p-5">
-                    Onderhoud van code, dependencies en hosting
+                    Onderhoud van code, gebruikte software en hosting
                   </td>
                 </tr>
                 <tr className="hover:bg-background-secondary/30 transition-colors">
                   <td className="p-4 sm:p-5 font-medium text-foreground bg-background-secondary/50">
-                    Uitbreidbaarheid
+                    Uitbreiden
                   </td>
                   <td className="p-4 sm:p-5">
-                    Via thema's, plugins en maatwerk
+                    Via thema's, uitbreidingen en maatwerk
                   </td>
                   <td className="p-4 sm:p-5 text-brand font-semibold">
                     Flexibel maatwerk in de code
@@ -566,7 +568,7 @@ export default function WordPressNaarNextjsPage() {
               <span className="w-1.5 h-1.5 rounded-full bg-brand mt-2.5 shrink-0" />
               <span>
                 <strong className="text-foreground font-semibold">
-                  Uw website is sterk afhankelijk van WordPress-functionaliteit
+                  Uw website sterk afhankelijk is van WordPress-functionaliteit
                 </strong>{" "}
                 Bestaande koppelingen of specifieke functies zijn niet eenvoudig
                 te vervangen.
@@ -588,27 +590,31 @@ export default function WordPressNaarNextjsPage() {
           <p className="text-foreground-muted leading-relaxed mb-8 text-lg">
             Een goede migratie begint met inzicht in uw huidige website. Daarna
             werk ik in overzichtelijke stappen toe naar de nieuwe omgeving.
+            Vooraf bespreek ik met u wat binnen de opdracht valt, welke
+            werkzaamheden nodig zijn en wanneer de website naar verwachting
+            klaar is.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
             1. Analyse van uw huidige website
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik bekijk de bestaande website, belangrijke pagina's, URL-structuur,
+            Ik bekijk uw bestaande website, belangrijke pagina's, URL-structuur,
             content, functionaliteiten en technische aandachtspunten. Op basis
             daarvan bepaal ik wat behouden moet blijven en welke onderdelen
             verbetering nodig hebben. U ontvangt vervolgens een duidelijk
-            voorstel met een vaste prijs.
+            voorstel met de werkzaamheden, planning en een vaste prijs.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
             2. Structuur en content bepalen
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Samen bespreken we welke pagina's, teksten, afbeeldingen en
+            We bespreken welke pagina's, teksten, afbeeldingen en
             functionaliteiten meegaan naar de nieuwe website. Ook bekijken we
-            hoe u uw content wilt beheren. Dat kan bijvoorbeeld zonder CMS, met
-            een afzonderlijk CMS of met WordPress als headless CMS.
+            hoe u uw content wilt beheren. Dat kan bijvoorbeeld zonder
+            contentbeheersysteem, met een afzonderlijk systeem of met WordPress
+            als beheeromgeving achter de nieuwe website.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
@@ -616,27 +622,30 @@ export default function WordPressNaarNextjsPage() {
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Ik bouw de nieuwe website met Next.js en stem het ontwerp af op uw
-            onderneming en doelgroep. Daarbij besteed ik aandacht aan mobiele
-            weergave, prestaties, toegankelijkheid en technische SEO.
+            onderneming en doelgroep. Daarbij besteed ik aandacht aan de
+            mobiele weergave, gebruiksvriendelijkheid, prestaties en de
+            technische basis voor Google.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
-            4. Testen, redirects en livegang
+            4. Testen, doorverwijzingen en livegang
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Voor de livegang controleer ik de belangrijkste pagina's,
-            functionaliteiten, metadata en URL-verwijzingen. Waar nodig stel ik
+            functionaliteiten, paginatitels en verwijzingen. Waar nodig stel ik
             301-redirects in. Na de laatste controles verzorg ik de livegang en
-            wordt de nieuwe sitemap ingediend bij Google Search Console.
+            dien ik de nieuwe sitemap in bij Google Search Console.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-8 mb-4">
-            5. Controle en nazorg
+            5. Controle na de livegang
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Na de livegang controleer ik de belangrijkste pagina's, indexering
-            en eventuele technische fouten. Zo kunnen aandachtspunten tijdig
-            worden gesignaleerd en waar nodig worden aangepakt.
+            Na de livegang controleer ik de belangrijkste pagina's, de
+            indexering en eventuele technische fouten. Zo kunnen problemen die
+            bij de overstap naar voren komen tijdig worden gesignaleerd. De
+            precieze omvang van deze nazorg wordt vooraf in de offerte
+            vastgelegd.
           </p>
 
           {/* KOSTEN */}
@@ -655,9 +664,11 @@ export default function WordPressNaarNextjsPage() {
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ook eventuele CMS-koppelingen, bijzondere functies en aanvullende
-            werkzaamheden worden vooraf besproken. U ontvangt een duidelijke
-            offerte met een vaste prijs, zodat u weet waar u aan toe bent.
+            Ook eventuele koppelingen met een contentbeheersysteem, bijzondere
+            functies en aanvullende werkzaamheden worden vooraf besproken.
+            Schrijfwerk of het uitgebreid herschrijven van bestaande teksten
+            valt niet standaard binnen de migratie. U ontvangt een duidelijke
+            offerte met een vaste prijs, zodat u vooraf weet waar u aan toe bent.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
@@ -700,7 +711,7 @@ export default function WordPressNaarNextjsPage() {
       {/* CTA */}
       <CTASection
         title="Ontdek wat een migratie voor uw website kan betekenen"
-        subtitle="Stuur mij de URL van uw huidige WordPress-website. Ik bekijk persoonlijk de belangrijkste technische aandachtspunten en bespreek vrijblijvend of een overstap naar Next.js voor uw onderneming interessant is."
+        subtitle="Stuur mij de URL van uw huidige WordPress-website. Ik bekijk persoonlijk de belangrijkste aandachtspunten en bespreek vrijblijvend of een overstap naar Next.js voor uw onderneming interessant is."
         button="Vraag gratis migratie-analyse aan"
         href="/contact?intent=migratie_analyse"
       />
