@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Website laten maken Rotterdam | Vanaf € 1.950",
   description:
-    "Een website laten maken in Rotterdam? Ik bouw professionele Next.js-websites voor zzp en mkb. Maatwerk, technische SEO en een vaste prijs.",
+    "Een website laten maken in Rotterdam? Ik ontwerp en bouw professionele websites voor zzp en mkb. Maatwerk, technische SEO en een duidelijke vaste prijs.",
   keywords: [
     "website laten maken Rotterdam",
     "webdesign Rotterdam",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Website laten maken Rotterdam | Vanaf € 1.950",
     description:
-      "Ik bouw professionele Next.js-websites voor zzp en mkb in Rotterdam. Maatwerk, technische SEO, persoonlijk contact en een vaste prijs.",
+      "Een professionele website voor uw onderneming in Rotterdam. Maatwerk, technische SEO, persoonlijk contact en duidelijke prijsafspraken.",
     url: "https://www.webboostpartner.nl/website-laten-maken-rotterdam",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Website laten maken Rotterdam | Vanaf € 1.950",
     description:
-      "Professionele Next.js-websites voor zzp en mkb. Maatwerk, technische SEO en persoonlijk contact.",
+      "Een professionele website voor uw onderneming. Maatwerk, technische SEO en persoonlijk contact.",
     images: ["/og.jpg"],
   },
 };
@@ -97,7 +97,7 @@ export default function WebsiteRotterdamPage() {
                 url: "https://www.webboostpartner.nl/website-laten-maken-rotterdam",
                 name: "Website laten maken Rotterdam | WebBoost Partner",
                 description:
-                  "Een professionele website laten maken in Rotterdam? WebBoost Partner bouwt maatwerk Next.js-websites voor zzp en mkb, met aandacht voor prestaties, technische SEO en gebruiksvriendelijkheid.",
+                  "Een professionele website laten maken in Rotterdam? WebBoost Partner ontwerpt en bouwt maatwerk websites voor zzp en mkb, met aandacht voor prestaties, technische SEO en gebruiksvriendelijkheid.",
                 isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
                 about: { "@id": "https://www.webboostpartner.nl/#organization" },
                 inLanguage: "nl-NL",
@@ -148,11 +148,11 @@ export default function WebsiteRotterdamPage() {
           </h1>
 
           <p className="text-lg sm:text-xl max-w-3xl leading-relaxed text-foreground-muted font-sans mb-10">
-            Een professionele website die uw bedrijf goed presenteert,
-            prettig werkt op ieder apparaat en technisch klaar is voor
-            online groei. Ik bouw maatwerk Next.js-websites voor zzp&apos;ers
-            en mkb-bedrijven, met persoonlijke begeleiding, technische SEO
-            en een duidelijke vaste prijs.
+            Een website die laat zien waar uw onderneming voor staat,
+            vertrouwen wekt bij bezoekers en het eenvoudig maakt om contact
+            met u op te nemen. Ik ontwerp en bouw een professionele website
+            die past bij uw bedrijf, met persoonlijke begeleiding en
+            duidelijke prijsafspraken.
           </p>
 
           {/* Kort antwoord */}
@@ -165,11 +165,9 @@ export default function WebsiteRotterdamPage() {
               <strong className="text-foreground font-semibold">
                 € 1.950 excl. btw
               </strong>
-              . U krijgt een maatwerk Next.js-website met aandacht voor{" "}
-              <strong className="text-foreground font-semibold">
-                snelheid, technische SEO en gebruiksvriendelijkheid
-              </strong>
-              . U heeft rechtstreeks contact met mij en ontvangt vooraf
+              . U krijgt een website op maat die uw onderneming professioneel
+              presenteert en bezoekers helpt de informatie te vinden die ze
+              zoeken. U heeft rechtstreeks contact met mij en ontvangt vooraf
               een duidelijke offerte met een vaste prijs.
             </p>
           </div>
@@ -216,7 +214,7 @@ export default function WebsiteRotterdamPage() {
             <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight">
               Websites die
               <br />
-              presteren.
+              bij uw bedrijf passen.
             </h2>
           </div>
           <div className="lg:col-span-7">
@@ -227,9 +225,9 @@ export default function WebsiteRotterdamPage() {
               <strong className="text-foreground font-semibold">
                 Marley&apos;s Kraamzorg
               </strong>{" "}
-              behaalde de website bijvoorbeeld een PageSpeed-score van
-              100/100 in een meting. Dat laat zien wat een zorgvuldig
-              opgebouwde en geoptimaliseerde website kan bereiken.
+              heb ik bijvoorbeeld veel aandacht besteed aan een heldere
+              presentatie, gebruiksvriendelijkheid en goede technische
+              prestaties.
             </p>
             <Link
               href="/portfolio"
@@ -326,11 +324,10 @@ export default function WebsiteRotterdamPage() {
           </h2>
 
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik bouw iedere website met aandacht voor strategie, ontwerp,
-            techniek en vindbaarheid. Het resultaat is een maatwerk website
-            die aansluit bij uw onderneming en een stevige basis biedt om
-            online verder te groeien. U heeft gedurende het project
-            rechtstreeks contact met mij als webbouwer.
+            Ik kijk samen met u naar wat uw onderneming nodig heeft. Op
+            basis daarvan bepaal ik de structuur en het ontwerp van de
+            website en zorg ik voor een goede technische uitvoering.
+            U heeft gedurende het project rechtstreeks contact met mij.
           </p>
 
           <ul className="space-y-4 mb-10 text-foreground-muted text-lg">
@@ -436,11 +433,10 @@ export default function WebsiteRotterdamPage() {
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-10 text-lg">
-            Ik bouw websites die niet alleen aansluiten bij uw huidige
-            aanbod, maar ook ruimte bieden voor toekomstige uitbreidingen.
-            Denk aan nieuwe diensten, aanvullende pagina&apos;s of extra
-            werkgebieden. Zo kan uw online aanwezigheid meegroeien met
-            uw bedrijf.
+            Ik bouw websites die aansluiten bij uw huidige aanbod en
+            ruimte bieden voor toekomstige uitbreidingen. Denk aan nieuwe
+            diensten, aanvullende pagina&apos;s of extra werkgebieden.
+            Zo kan uw website meegroeien met uw bedrijf.
           </p>
 
           <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">
@@ -450,8 +446,8 @@ export default function WebsiteRotterdamPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Een nieuw websiteproject begint met een gesprek over uw
             onderneming, doelgroep en wensen. Ik bespreek welke pagina&apos;s
-            nodig zijn, welke functionaliteiten belangrijk zijn en wat
-            de website moet opleveren. Op basis daarvan ontvangt u een
+            nodig zijn, welke functies belangrijk zijn en wat u met de
+            website wilt bereiken. Op basis daarvan ontvangt u een
             duidelijke offerte met een vaste prijs.
           </p>
 
@@ -477,10 +473,9 @@ export default function WebsiteRotterdamPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             WordPress is een bekend en veelzijdig contentmanagementsysteem.
             Voor veel websites is het een prima oplossing. Bij websites
-            met veel plugins, thema-aanpassingen en uitbreidingen kan het
-            beheer echter complexer worden. Met Next.js kan ik de techniek
-            gericht opbouwen en heb ik veel controle over de prestaties
-            en structuur.
+            met veel plugins en uitbreidingen kan het beheer soms
+            ingewikkelder worden. Met Next.js kan ik de website gericht
+            opbouwen en heb ik veel controle over de techniek en prestaties.
           </p>
 
           <ul className="space-y-4 mb-8 text-foreground-muted text-lg">
@@ -488,7 +483,7 @@ export default function WebsiteRotterdamPage() {
               <Check className="text-brand shrink-0 mt-1" size={20} />
               <span>
                 <strong className="text-foreground font-semibold">
-                  Controle over prestaties
+                  Goede prestaties
                 </strong>{" "}
                 Ik kan de code en paginaopbouw gericht optimaliseren
                 voor snelle laadtijden.
@@ -500,28 +495,28 @@ export default function WebsiteRotterdamPage() {
                 <strong className="text-foreground font-semibold">
                   Minder afhankelijkheid van plugins
                 </strong>{" "}
-                Functionaliteiten worden gericht gebouwd in plaats van
-                voor iedere uitbreiding een extra plugin te gebruiken.
+                Functionaliteiten worden gericht gebouwd, zonder voor
+                iedere uitbreiding een extra plugin nodig te hebben.
               </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
               <span>
                 <strong className="text-foreground font-semibold">
-                  Technische controle over SEO
+                  Een goede technische SEO-basis
                 </strong>{" "}
-                De paginastructuur, metadata en technische onderdelen
-                zijn nauwkeurig in te richten.
+                De structuur van pagina&apos;s en belangrijke technische
+                onderdelen kan ik zorgvuldig inrichten.
               </span>
             </li>
             <li className="flex items-start gap-3">
               <Check className="text-brand shrink-0 mt-1" size={20} />
               <span>
                 <strong className="text-foreground font-semibold">
-                  Flexibel uitbreidbaar
+                  Ruimte voor uitbreiding
                 </strong>{" "}
                 De website kan worden uitgebreid met nieuwe pagina&apos;s
-                en maatwerkfunctionaliteiten.
+                en functies wanneer uw bedrijf daarom vraagt.
               </span>
             </li>
           </ul>
