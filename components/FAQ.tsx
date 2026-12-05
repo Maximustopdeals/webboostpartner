@@ -19,15 +19,15 @@ export default function FAQ({ items }: FAQProps) {
 
   return (
     <div className="border-t border-border-subtle">
-      {items.map((item: FAQItem, index: number) => {
+      {items.map((item, index) => {
         const isOpen = open === index;
         const answerId = `${instanceId}-faq-answer-${index}`;
         const buttonId = `${instanceId}-faq-button-${index}`;
 
         return (
           <div
-            key={index}
-            className="border-b border-border-subtle transition-all duration-200"
+            key={`${item.q}-${index}`}
+            className="border-b border-border-subtle"
             data-testid={`faq-item-${index}`}
           >
             <button
@@ -49,9 +49,9 @@ export default function FAQ({ items }: FAQProps) {
               </span>
 
               <span
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-all duration-300 ${
+                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
                   isOpen
-                    ? "rotate-180 bg-brand-accessible text-white"
+                    ? "bg-brand-accessible text-white"
                     : "bg-background-secondary text-foreground group-hover:bg-brand-accessible group-hover:text-white"
                 }`}
                 aria-hidden="true"

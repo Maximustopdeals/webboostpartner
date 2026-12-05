@@ -12,11 +12,12 @@ import {
 import { projects } from "@/data/projects";
 import FAQ from "@/components/FAQ";
 
-// Behoud dynamische afhandeling voor onbekende project-slugs.
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return projects.map((project) => ({ slug: project.slug }));
+  return projects.map((project) => ({
+    slug: project.slug,
+  }));
 }
 
 export async function generateMetadata({
@@ -24,8 +25,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const resolvedParams = await params;
-  const project = projects.find((p) => p.slug === resolvedParams.slug);
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     return {
@@ -37,7 +38,7 @@ export async function generateMetadata({
     };
   }
 
-  const description = `${project.tagline} Bekijk het project en ontdek het resultaat van de websiteontwikkeling door WebBoost Partner.`;
+  const description = `${project.name}: ${project.tagline} Bekijk het project en lees de ervaring van de klant.`;
 
   return {
     title: `${project.name} | Portfolio | WebBoost Partner`,
@@ -73,8 +74,8 @@ export default async function CasePage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const resolvedParams = await params;
-  const project = projects.find((p) => p.slug === resolvedParams.slug);
+  const { slug } = await params;
+  const project = projects.find((item) => item.slug === slug);
 
   if (!project) {
     notFound();
@@ -82,20 +83,20 @@ export default async function CasePage({
 
   const faqs = [
     {
-      q: `Wat was het resultaat van het project voor ${project.name}?`,
-      a: `${project.resultMetric}. ${project.tagline} De website is ontwikkeld met aandacht voor gebruiksvriendelijkheid, techniek en een professionele online uitstraling.`,
+      q: `Wat laat het project ${project.name} zien?`,
+      a: `${project.tagline} De projectpagina geeft een indruk van de gemaakte website en de aandachtspunten bij de ontwikkeling.`,
     },
     {
       q: `Welke techniek is gebruikt voor ${project.name}?`,
-      a: `Voor de website van ${project.name} is gebruikgemaakt van Next.js en React. Deze technische basis biedt mogelijkheden voor snelle laadtijden, een goede gebruikerservaring en een overzichtelijke codebase.`,
+      a: `De websites in dit portfolio zijn ontwikkeld met Next.js en React. Deze technische basis biedt ruimte voor maatwerk, een overzichtelijke structuur en aandacht voor prestaties en gebruiksvriendelijkheid.`,
     },
     {
       q: project.isDemo
         ? "Is de Luxe Webshop een daadwerkelijk klantproject?"
-        : "Kan ik een vergelijkbaar project laten bouwen?",
+        : "Kan ik een vergelijkbare website laten ontwikkelen?",
       a: project.isDemo
-        ? "De Luxe Webshop is een demonstratieproject van WebBoost Partner. Het project laat zien hoe een maatwerk webshop met een hoogwaardige uitstraling en een overzichtelijk bestelproces eruit kan zien."
-        : `Ik ontwikkel ook websites voor andere zzp'ers en mkb-bedrijven. Wilt u weten wat er mogelijk is voor uw onderneming? Bekijk de websitepakketten of vraag een vrijblijvend adviesgesprek aan.`,
+        ? "Nee. De Luxe Webshop is een conceptproject van WebBoost Partner. Het laat zien hoe een webshop met een hoogwaardige uitstraling en een overzichtelijk bestelproces vorm kan krijgen."
+        : "Dat is mogelijk. Iedere onderneming heeft eigen wensen en doelen. Ik bespreek graag uw plannen en kijk samen met u welke aanpak bij uw situatie past.",
     },
   ];
 
@@ -107,12 +108,15 @@ export default async function CasePage({
         "@id": `https://www.webboostpartner.nl/portfolio/${project.slug}#case`,
         name: `Project: ${project.name}`,
         description: project.tagline,
+        url: `https://www.webboostpartner.nl/portfolio/${project.slug}`,
+        image: `https://www.webboostpartner.nl${project.image}`,
         creator: {
           "@id": "https://www.webboostpartner.nl/#organization",
         },
         author: {
           "@id": "https://www.webboostpartner.nl/over-mij#person",
         },
+        inLanguage: "nl-NL",
       },
       {
         "@type": "BreadcrumbList",
@@ -141,17 +145,39 @@ export default async function CasePage({
       {
         "@type": "FAQPage",
         "@id": `https://www.webboostpartner.nl/portfolio/${project.slug}#faq`,
-        mainEntity: faqs.map((f) => ({
+        mainEntity: faqs.map((faq) => ({
           "@type": "Question",
-          name: f.q,
+          name: faq.q,
           acceptedAnswer: {
             "@type": "Answer",
-            text: f.a,
+            text: faq.a,
           },
         })),
       },
     ],
   };
+
+  const scoreCategories = [
+    {
+      key: "performance",
+      label: "Prestaties",
+    },
+    {
+      key: "accessibility",
+      label: "Toegankelijkheid",
+    },
+    {
+      key: "bestPractices",
+      label: "Praktische tips",
+    },
+    {
+      key: "seo",
+      label: "SEO",
+    },
+  ] as const;
+
+  const hasOlderGoudenWiegjeScores =
+    project.slug === "kraamzorg-t-gouden-wiegje";
 
   return (
     <>
@@ -162,233 +188,354 @@ export default async function CasePage({
         }}
       />
 
-      <main className="bg-background min-h-screen">
-        {/* Breadcrumb & Terugknop */}
-        <div className="pt-32 pb-8">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
+      <main className="min-h-screen bg-background">
+        {/* Terug naar portfolio */}
+        <div className="pb-8 pt-32">
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
             <Link
               href="/portfolio"
-              className="inline-flex items-center gap-2 font-sans text-sm text-foreground-muted hover:text-brand transition-colors font-medium"
+              className="inline-flex items-center gap-2 font-sans text-sm font-medium text-foreground-muted transition-colors hover:text-brand"
             >
-              <ArrowLeft size={16} /> Terug naar overzicht
+              <ArrowLeft size={16} aria-hidden="true" />
+              Terug naar portfolio
             </Link>
           </div>
         </div>
 
-        {/* Hero Sectie */}
+        {/* Introductie */}
         <section className="pb-16 sm:pb-24">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
-              {project.isDemo ? "Conceptproject" : "Project"}
+          <div className="mx-auto max-w-5xl px-6 lg:px-8">
+            <p className="mb-6 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              {project.isDemo ? "Conceptproject" : "Websiteproject"}
             </p>
 
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
+            <h1 className="mb-8 font-serif text-5xl leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               {project.name}
             </h1>
 
-            <p className="text-xl text-foreground-muted leading-relaxed max-w-3xl font-sans mb-10">
+            <p className="mb-10 max-w-3xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
               {project.tagline}
             </p>
 
-            {/* TL;DR */}
-            <div className="mb-10 bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl">
-              <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
-                {project.isDemo ? "Over dit conceptproject" : "Project in het kort"}
+            <div className="max-w-3xl border-l-2 border-brand pl-5 sm:pl-6">
+              <p className="mb-2 font-sans text-xs font-semibold uppercase tracking-[0.15em] text-brand">
+                {project.isDemo ? "Over dit concept" : "Over dit project"}
               </p>
 
-              <p className="text-base leading-relaxed text-foreground-muted font-sans">
-                {project.isDemo ? (
-                  <>
-                    Voor <strong className="text-foreground font-semibold">{project.name}</strong> ontwikkelde ik een webshopconcept op maat. De nadruk ligt op een hoogwaardige uitstraling en een overzichtelijk bestelproces.
-                  </>
-                ) : (
-                  <>
-                    Voor <strong className="text-foreground font-semibold">{project.name}</strong> ontwikkelde ik een website met als resultaat{" "}
-                    <strong className="text-foreground font-semibold">
-                      {project.resultMetric}
-                    </strong>
-                    . {project.tagline}
-                  </>
-                )}
+              <p className="font-sans text-base leading-relaxed text-foreground">
+                {project.resultMetric}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-2 bg-background-secondary border border-border-subtle px-5 py-3 rounded-sm font-sans text-sm font-medium text-foreground">
-                <CheckCircle2 size={18} className="text-brand" />
-                {project.resultMetric}
-              </span>
-
+            <div className="mt-10 flex flex-wrap items-center gap-4">
               <a
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-foreground text-white px-5 py-3 rounded-sm font-sans text-sm font-medium hover:bg-brand transition-colors"
+                aria-label={`Bezoek ${project.name} (opent in nieuw tabblad)`}
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand px-6 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
               >
-                {project.isDemo ? "Bekijk het concept" : "Bezoek live website"}
-                <ExternalLink size={16} />
+                {project.isDemo ? "Bekijk het concept" : "Bezoek website"}
+                <ExternalLink size={16} aria-hidden="true" />
               </a>
+
+              <Link
+                href="/contact?intent=advies"
+                className="inline-flex items-center justify-center gap-2 rounded-sm border border-border-subtle px-6 py-3 font-sans text-sm font-medium text-foreground transition-colors hover:bg-background-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
+              >
+                Bespreek uw website
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* Grote Afbeelding */}
-        <section className="bg-background-secondary py-12 sm:py-20 border-y border-border-subtle">
-          <div className="max-w-5xl mx-auto px-6 lg:px-8">
-            <div className="relative w-full aspect-[16/9] border border-border-subtle bg-background rounded-sm shadow-soft overflow-hidden">
+        {/* Projectafbeelding */}
+        <section className="border-y border-border-subtle bg-background-secondary py-12 sm:py-20">
+          <div className="mx-auto max-w-6xl px-6 lg:px-8">
+            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-border-subtle bg-background">
               <Image
                 src={project.image}
                 alt={`Websiteontwerp voor ${project.name}`}
                 fill
-                className="object-cover object-top"
+                className="object-contain object-center"
+                sizes="(max-width: 768px) 100vw, 1152px"
                 priority
               />
             </div>
           </div>
         </section>
 
-        {/* Content & Resultaten Sectie */}
-        <section className="py-24 sm:py-32">
-          <div className="max-w-3xl mx-auto px-6 lg:px-8">
-            <p className="text-sm font-sans text-foreground-muted mb-10">
-              {project.isDemo ? "Ontwikkeld door" : "Gerealiseerd door"}{" "}
-              <Link
-                href="/over-mij"
-                className="text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
-              >
-                Ron | WebBoost Partner
-              </Link>
+        {/* Projectinformatie */}
+        <section className="bg-background py-20 sm:py-28">
+          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+            <p className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              De ontwikkeling
             </p>
 
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-              De <span className="text-brand italic">Uitdaging</span>
+            <h2 className="mb-6 font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+              Een website die past bij de onderneming.
             </h2>
 
-            <p className="text-lg text-foreground-muted leading-relaxed mb-12">
-              Een goede website moet aansluiten bij de onderneming en de mensen die deze bezoeken. Bij {project.name} stond daarom een passende online presentatie centraal. De website moest de juiste uitstraling hebben, duidelijk informatie bieden en bezoekers op een prettige manier door de inhoud leiden.
+            <p className="mb-8 font-sans text-base leading-relaxed text-foreground-muted sm:text-lg">
+              Een website moet aansluiten bij de onderneming en de mensen die
+              deze bezoeken. De uitstraling, structuur en informatie moeten
+              samen een duidelijk beeld geven van wat een organisatie te bieden
+              heeft.
             </p>
 
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-              Mijn <span className="text-brand italic">Aanpak</span>
-            </h2>
-
-            <p className="text-lg text-foreground-muted leading-relaxed mb-8">
-              Ik heb bij de ontwikkeling aandacht besteed aan de uitstraling, structuur en technische basis. Daarbij stonden de volgende onderdelen centraal:
+            <p className="mb-12 font-sans text-base leading-relaxed text-foreground-muted sm:text-lg">
+              Bij dit project stond de volgende invulling centraal:
             </p>
 
-            <ul className="space-y-4 mb-12">
-              <li className="flex items-start gap-4 text-lg text-foreground-muted">
-                <CheckCircle2 className="text-brand shrink-0 mt-1" size={22} />
-                <span>
-                  <strong className="text-foreground font-semibold">
-                    Maatwerk design:
-                  </strong>{" "}
-                  Een herkenbare uitstraling die aansluit bij de identiteit en doelgroep van de onderneming.
-                </span>
-              </li>
-
-              <li className="flex items-start gap-4 text-lg text-foreground-muted">
-                <CheckCircle2 className="text-brand shrink-0 mt-1" size={22} />
-                <span>
-                  <strong className="text-foreground font-semibold">
-                    Gebruiksvriendelijkheid:
-                  </strong>{" "}
-                  Een overzichtelijke structuur en prettige navigatie, met aandacht voor bezoekers op mobiel en desktop.
-                </span>
-              </li>
-
-              <li className="flex items-start gap-4 text-lg text-foreground-muted">
-                <CheckCircle2 className="text-brand shrink-0 mt-1" size={22} />
-                <span>
-                  <strong className="text-foreground font-semibold">
-                    Technische basis:
-                  </strong>{" "}
-                  Een moderne ontwikkeling met Next.js, gericht op prestaties, toegankelijkheid en een goede technische vindbaarheid.
-                </span>
-              </li>
-            </ul>
-
-            <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
-              Het <span className="text-brand italic">Resultaat</span>
-            </h2>
-
-            <div className="bg-background-secondary border-l-4 border-brand p-6 sm:p-8 rounded-r-sm mb-12">
-              <p className="font-serif text-xl text-foreground mb-3">
-                {project.resultMetric}
-              </p>
-
-              <p className="text-foreground-muted font-sans leading-relaxed">
-                {project.tagline} Het resultaat is een website die aansluit bij de onderneming en haar bezoekers een professionele online ervaring biedt.
-              </p>
-            </div>
-
-            {/* Testimonial Highlight */}
-            {project.testimonial && (
-              <div className="relative bg-foreground text-white p-8 sm:p-12 rounded-sm mb-16 shadow-soft overflow-hidden">
-                <Quote
-                  className="absolute top-6 left-6 text-brand opacity-20"
-                  size={64}
+            <div className="mb-14 border-y border-border-subtle py-7">
+              <div className="flex items-start gap-4">
+                <CheckCircle2
+                  size={21}
+                  className="mt-1 shrink-0 text-brand"
+                  aria-hidden="true"
                 />
 
-                <blockquote className="relative z-10">
-                  <p className="font-serif text-xl sm:text-2xl leading-relaxed mb-6">
+                <div>
+                  <h3 className="mb-2 font-sans text-base font-semibold text-foreground">
+                    De uitstraling en presentatie
+                  </h3>
+
+                  <p className="font-sans text-sm leading-relaxed text-foreground-muted">
+                    {project.tagline}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 flex items-start gap-4">
+                <CheckCircle2
+                  size={21}
+                  className="mt-1 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
+
+                <div>
+                  <h3 className="mb-2 font-sans text-base font-semibold text-foreground">
+                    Structuur en gebruiksgemak
+                  </h3>
+
+                  <p className="font-sans text-sm leading-relaxed text-foreground-muted">
+                    Een overzichtelijke opbouw helpt bezoekers om de informatie
+                    te vinden die voor hen van belang is.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 flex items-start gap-4">
+                <CheckCircle2
+                  size={21}
+                  className="mt-1 shrink-0 text-brand"
+                  aria-hidden="true"
+                />
+
+                <div>
+                  <h3 className="mb-2 font-sans text-base font-semibold text-foreground">
+                    Technische uitvoering
+                  </h3>
+
+                  <p className="font-sans text-sm leading-relaxed text-foreground-muted">
+                    De website is ontwikkeld met aandacht voor een solide
+                    technische basis, prestaties en een prettige ervaring op
+                    verschillende schermformaten.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <p className="font-sans text-sm leading-relaxed text-foreground-muted">
+              Het project is gerealiseerd door{" "}
+              <Link
+                href="/over-mij"
+                className="font-medium text-brand-accessible underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand"
+              >
+                Ron van WebBoost Partner
+              </Link>
+              . U heeft tijdens een project rechtstreeks contact met mij.
+            </p>
+          </div>
+        </section>
+
+        {/* PageSpeed Insights */}
+        {project.pageSpeed && (
+          <section className="border-y border-border-subtle bg-background-secondary py-16 sm:py-20">
+            <div className="mx-auto max-w-4xl px-6 lg:px-8">
+              <div className="mb-8 max-w-2xl">
+                <p className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                  Technische kwaliteit
+                </p>
+
+                <h2 className="mb-4 font-serif text-3xl text-foreground sm:text-4xl">
+                  PageSpeed Insights
+                </h2>
+
+                <p className="font-sans leading-relaxed text-foreground-muted">
+                  Voor dit project is een meting uitgevoerd met Google
+                  PageSpeed Insights. Hieronder ziet u de scores die tijdens
+                  deze meting zijn behaald.
+                </p>
+
+                <p className="mt-3 font-sans text-sm text-foreground-muted">
+                  Meetdatum: {project.pageSpeed.measuredAt}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {(
+                  [
+                    {
+                      label: "Mobiel",
+                      scores: project.pageSpeed.mobile,
+                    },
+                    {
+                      label: "Desktop",
+                      scores: project.pageSpeed.desktop,
+                    },
+                  ] as const
+                ).map((device) => (
+                  <div
+                    key={device.label}
+                    className="border border-border-subtle bg-background p-6 sm:p-7"
+                  >
+                    <h3 className="mb-6 font-serif text-2xl text-foreground">
+                      {device.label}
+                    </h3>
+
+                    <div className="space-y-4">
+                      {scoreCategories.map((category) => (
+                        <div
+                          key={category.key}
+                          className="flex items-center justify-between gap-4 border-b border-border-subtle pb-3 last:border-0 last:pb-0"
+                        >
+                          <span className="font-sans text-sm text-foreground-muted">
+                            {category.label}
+                          </span>
+
+                          <span className="font-sans text-sm font-semibold tabular-nums text-foreground">
+                            {device.scores[category.key]}/100
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-6 max-w-3xl font-sans text-xs leading-relaxed text-foreground-muted">
+                Dit zijn momentopnamen uit Google PageSpeed Insights. De scores
+                kunnen bij een nieuwe meting veranderen. Ze zijn geen garantie
+                voor toekomstige resultaten of een weergave van de ervaringen
+                van alle echte websitebezoekers.
+              </p>
+            </div>
+          </section>
+        )}
+
+        {/* Ervaring van de klant */}
+        {project.testimonial && (
+          <section className="bg-background py-20 sm:py-28">
+            <div className="mx-auto max-w-4xl px-6 lg:px-8">
+              <p className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+                Ervaring van de klant
+              </p>
+
+              <div className="relative border-y border-border-subtle py-9 sm:py-12">
+                <Quote
+                  size={36}
+                  className="mb-6 text-brand"
+                  aria-hidden="true"
+                />
+
+                <blockquote>
+                  <p className="font-serif text-2xl leading-relaxed text-foreground sm:text-3xl">
                     &ldquo;{project.testimonial.quote}&rdquo;
                   </p>
 
-                  <footer className="font-sans text-sm text-brand font-medium tracking-wide">
-                    {project.testimonial.author}, {project.testimonial.role}
+                  <footer className="mt-8 font-sans text-sm font-medium text-foreground">
+                    {project.testimonial.author}
+                    <span className="mt-1 block font-normal text-foreground-muted">
+                      {project.testimonial.role}
+                    </span>
                   </footer>
                 </blockquote>
-              </div>
-            )}
 
-            {/* FAQ-sectie */}
-            <div className="pt-12 border-t border-border-subtle mb-16">
-              <h2 className="font-serif text-3xl sm:text-4xl text-foreground mb-8">
+                {hasOlderGoudenWiegjeScores && (
+                  <p className="mt-8 border-t border-border-subtle pt-5 font-sans text-xs leading-relaxed text-foreground-muted">
+                    De PageSpeed-cijfers die in deze oorspronkelijke
+                    klantreactie worden genoemd, hebben betrekking op een
+                    eerdere meting. De actuele meting van 5 december 2026 staat
+                    afzonderlijk vermeld bij de technische resultaten hierboven.
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Veelgestelde vragen */}
+        <section className="border-t border-border-subtle bg-background-secondary py-20 sm:py-28">
+          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+            <div className="mb-10">
+              <h2 className="font-serif text-3xl text-foreground sm:text-4xl">
                 Veelgestelde vragen
               </h2>
 
-              <FAQ items={faqs} schemaId={`case-${project.slug}`} />
+              <p className="mt-4 font-sans leading-relaxed text-foreground-muted">
+                Meer informatie over dit project en de mogelijkheden voor uw
+                eigen website.
+              </p>
             </div>
 
-            {/* Interne Link / CTA */}
-            <div className="text-center pt-8">
-              <h3 className="font-serif text-3xl sm:text-4xl text-foreground mb-6">
-                Ook een website die{" "}
-                <span className="text-brand italic">
-                  bij uw onderneming past?
-                </span>
-              </h3>
+            <FAQ items={faqs} schemaId={`case-${project.slug}`} />
+          </div>
+        </section>
 
-              <p className="text-lg text-foreground-muted mb-10 font-sans">
-                Of u nu een nieuwe website wilt laten maken of uw bestaande website wilt verbeteren: ik denk graag met u mee. Met professioneel webdesign en een sterke technische basis help ik uw onderneming online verder.
-              </p>
+        {/* Contact */}
+        <section className="bg-background py-20 text-center sm:py-28">
+          <div className="mx-auto max-w-3xl px-6 lg:px-8">
+            <p className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              Uw eigen project
+            </p>
 
+            <h2 className="mb-6 font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+              Ook een website die bij uw onderneming past?
+            </h2>
+
+            <p className="mb-10 font-sans text-base leading-relaxed text-foreground-muted sm:text-lg">
+              Heeft u plannen voor een nieuwe website of wilt u uw bestaande
+              website vernieuwen? Ik bespreek graag uw wensen en denk met u mee
+              over een passende oplossing.
+            </p>
+
+            <Link
+              href="/contact?intent=advies"
+              className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-sm font-medium text-white transition-colors duration-300 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
+            >
+              Bespreek uw website
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+
+            <p className="mt-8 font-sans text-sm text-foreground-muted">
+              Bekijk ook mijn{" "}
               <Link
-                href="/contact?intent=advies"
-                className="inline-flex items-center justify-center bg-brand text-white font-sans font-medium px-8 py-4 rounded-sm hover:bg-brand-hover transition-all duration-300"
+                href="/pakketten"
+                className="font-medium text-brand-accessible underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand"
               >
-                Vraag een vrijblijvend adviesgesprek aan
-                <ArrowRight size={18} className="ml-2" />
+                websitepakketten
+              </Link>{" "}
+              of lees meer over{" "}
+              <Link
+                href="/over-mij"
+                className="font-medium text-brand-accessible underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand"
+              >
+                mijn werkwijze
               </Link>
-
-              <p className="mt-8 text-sm text-foreground-muted font-sans">
-                Bekijk ook{" "}
-                <Link
-                  href="/pakketten"
-                  className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
-                >
-                  websitepakketten
-                </Link>
-                {" · "}
-                <Link
-                  href="/website-laten-maken-rotterdam"
-                  className="text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand transition-colors"
-                >
-                  website laten maken Rotterdam
-                </Link>
-              </p>
-            </div>
+              .
+            </p>
           </div>
         </section>
       </main>

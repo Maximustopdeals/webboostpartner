@@ -1,20 +1,21 @@
-
-import { Metadata } from "next";
-import { projects } from "@/data/projects";
-import ProjectCard from "@/components/ProjectCard";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { projects } from "@/data/projects";
+import ProjectCard from "@/components/ProjectCard";
 import FAQ from "@/components/FAQ";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Webdesign Rotterdam & Website Laten Maken",
+  title: "Portfolio | Websiteprojecten WebBoost Partner",
   description:
-    "Ontdek mijn portfolio. Bewezen resultaten op het gebied van webdesign Rotterdam en website laten maken. Razendsnelle Next.js websites die écht nieuwe klanten opleveren.",
-  alternates: { canonical: "/portfolio" },
+    "Bekijk websites die ik voor ondernemers en organisaties heb ontwikkeld. Ontdek de projecten, mijn werkwijze en ervaringen van klanten van WebBoost Partner.",
+  alternates: {
+    canonical: "/portfolio",
+  },
   openGraph: {
-    title: "Portfolio | Webdesign Rotterdam & Website Laten Maken",
+    title: "Portfolio | Websiteprojecten WebBoost Partner",
     description:
-      "Bewezen resultaten: razendsnelle Next.js-websites voor ZZP en MKB in Rotterdam. Bekijk projecten en meetbare resultaten.",
+      "Een overzicht van websiteprojecten voor verschillende ondernemingen, met aandacht voor uitstraling, gebruiksgemak en technische kwaliteit.",
     url: "https://www.webboostpartner.nl/portfolio",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio | Webdesign Rotterdam",
+    title: "Portfolio | WebBoost Partner",
     description:
-      "Bewezen resultaten: razendsnelle Next.js-websites voor ZZP en MKB in Rotterdam.",
+      "Bekijk websiteprojecten en lees hoe klanten de samenwerking met WebBoost Partner hebben ervaren.",
   },
 };
 
@@ -35,136 +36,148 @@ interface FAQItem {
 
 const faqs: FAQItem[] = [
   {
-    q: "Voor wie bouw ik websites?",
-    a: "Ik bouw Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving. Van lokale dienstverleners (kraamzorg, schoonmaak, rijscholen en zorg) tot high-end projecten. Ik richt mij op ondernemers die snelheid, vindbaarheid en conversie belangrijk vinden.",
+    q: "Voor welke bedrijven zijn de websites ontwikkeld?",
+    a: "In het portfolio staan projecten voor verschillende ondernemingen en dienstverleners. U vindt er onder andere websites voor kraamzorg, schoonmaak en een autorijschool. Ook is er een webshopconcept opgenomen.",
   },
   {
-    q: "Wat voor projecten heb ik gerealiseerd?",
-    a: "Recente projecten zijn onder andere Marley's Kraamzorg (100/100 PageSpeed) en meerdere lokale dienstverleners. Ik bouw ieder project met Next.js, technische SEO en aandacht voor snelheid en conversie. U behoudt bovendien 100% eigenaarschap van de code.",
+    q: "Kan ik zien hoe klanten de samenwerking hebben ervaren?",
+    a: "Bij verschillende projecten vindt u een reactie van de ondernemer. Deze klantreacties geven een indruk van de ervaring met het project en het uiteindelijke resultaat. De citaten zijn weergegeven zoals ze zijn aangeleverd.",
   },
   {
-    q: "Kan ik resultaten van eerdere klanten bekijken?",
-    a: "Ja. Bij ieder project vindt u een case study met het probleem, mijn aanpak en het behaalde resultaat. U kunt de projecten bekijken via de projectkaarten op deze pagina. Klantcitaten zijn opgenomen wanneer de klant daarvoor toestemming heeft gegeven.",
+    q: "Kan ik de websites zelf bekijken?",
+    a: "Ja. Bij de projecten vindt u een link naar de betreffende website. U kunt daarnaast de projectpagina openen voor meer informatie over het ontwerp en de uitgangspunten van het project.",
   },
   {
-    q: "Kan ik een case study als voorbeeld gebruiken voor mijn eigen project?",
-    a: "De getoonde projecten dienen als illustratie van mijn werkwijze en de resultaten. Voor een vergelijkbaar project maak ik altijd een eigen plan met een vaste prijs. Neem gerust contact op voor een vrijblijvend adviesgesprek.",
+    q: "Worden de websites ook technisch getest?",
+    a: "Bij de ontwikkeling besteed ik aandacht aan de technische kwaliteit van de website. Voor een aantal projecten zijn ook PageSpeed Insights-metingen beschikbaar. Deze metingen geven een beeld van de prestaties op het moment van testen en zijn geen garantie voor toekomstige scores.",
+  },
+  {
+    q: "Kan ik een vergelijkbare website laten ontwikkelen?",
+    a: "Dat kan. Iedere onderneming en iedere opdracht is anders. Ik bespreek graag uw wensen en kijk samen met u welke aanpak en welk websitepakket daarbij passen.",
   },
 ];
 
 export default function PortfolioPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.webboostpartner.nl/portfolio#webpage",
+        url: "https://www.webboostpartner.nl/portfolio",
+        name: "Portfolio | Websiteprojecten WebBoost Partner",
+        description:
+          "Een overzicht van websiteprojecten die door WebBoost Partner zijn ontwikkeld.",
+        isPartOf: {
+          "@id": "https://www.webboostpartner.nl/#website",
+        },
+        about: {
+          "@id": "https://www.webboostpartner.nl/#organization",
+        },
+        author: {
+          "@id": "https://www.webboostpartner.nl/over-mij#person",
+        },
+        inLanguage: "nl-NL",
+        mainEntity: {
+          "@type": "ItemList",
+          name: "Websiteprojecten van WebBoost Partner",
+          numberOfItems: projects.length,
+          itemListElement: projects.map((project, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            url: `https://www.webboostpartner.nl/portfolio/${project.slug}`,
+            name: project.name,
+          })),
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.webboostpartner.nl/portfolio#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://www.webboostpartner.nl/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Portfolio",
+            item: "https://www.webboostpartner.nl/portfolio",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.webboostpartner.nl/portfolio#faq",
+        mainEntity: faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
-    <main className="bg-background min-h-screen">
-      {/* JSON-LD Schema */}
+    <main className="min-h-screen bg-background">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@graph": [
-              {
-                "@type": "CollectionPage",
-                "@id": "https://www.webboostpartner.nl/portfolio#webpage",
-                url: "https://www.webboostpartner.nl/portfolio",
-                name: "Portfolio | Webdesign Rotterdam & Website Laten Maken",
-                description:
-                  "Portfolio van WebBoost Partner: razendsnelle Next.js-websites voor ZZP en MKB in Rotterdam, met meetbare resultaten.",
-                isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
-                about: { "@id": "https://www.webboostpartner.nl/#organization" },
-                author: { "@id": "https://www.webboostpartner.nl/over-mij#person" },
-                inLanguage: "nl-NL",
-                mainEntity: {
-                  "@type": "ItemList",
-                  name: "Projecten van WebBoost Partner",
-                  itemListElement: projects.map((p, i) => ({
-                    "@type": "ListItem",
-                    position: i + 1,
-                    url: `https://www.webboostpartner.nl/portfolio/${p.slug}`,
-                    name: p.name,
-                  })),
-                },
-              },
-              {
-                "@type": "BreadcrumbList",
-                "@id": "https://www.webboostpartner.nl/portfolio#breadcrumb",
-                itemListElement: [
-                  {
-                    "@type": "ListItem",
-                    position: 1,
-                    name: "Home",
-                    item: "https://www.webboostpartner.nl/",
-                  },
-                  {
-                    "@type": "ListItem",
-                    position: 2,
-                    name: "Portfolio",
-                    item: "https://www.webboostpartner.nl/portfolio",
-                  },
-                ],
-              },
-              {
-                "@type": "FAQPage",
-                "@id": "https://www.webboostpartner.nl/portfolio#faq",
-                mainEntity: faqs.map((f) => ({
-                  "@type": "Question",
-                  name: f.q,
-                  acceptedAnswer: { "@type": "Answer", text: f.a },
-                })),
-              },
-            ],
-          }),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
 
-      {/* Header Sectie */}
-      <section className="bg-background pt-32 pb-24 lg:pt-40 lg:pb-32">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-xs uppercase tracking-[0.25em] text-brand font-bold mb-6">
-            Bewezen Resultaten
-          </p>
-          <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl text-foreground leading-[1.05] tracking-tight mb-8">
-            Mijn <span className="text-brand italic">Portfolio</span>.
-          </h1>
-          <p className="text-lg sm:text-xl text-foreground-muted leading-relaxed max-w-2xl font-sans mb-10">
-            Geen loze beloftes, maar tastbaar bewijs. Ontdek een selectie van
-            succesvolle trajecten voor{" "}
-            <strong className="text-foreground font-semibold">
-              webdesign Rotterdam
-            </strong>{" "}
-            en omgeving. Van{" "}
-            <strong className="text-foreground font-semibold">
-              website laten maken in Rotterdam
-            </strong>{" "}
-            tot complete moderniseringen: ik bouw websites die razendsnel laden
-            en écht nieuwe klanten opleveren.
+      {/* Introductie */}
+      <section className="bg-background pb-20 pt-32 sm:pb-24 lg:pt-40">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <p className="mb-6 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+            Mijn werk
           </p>
 
-          {/* TL;DR */}
-          <div className="bg-background-secondary p-6 sm:p-8 rounded-sm border border-border-subtle max-w-3xl">
-            <p className="font-sans text-xs uppercase tracking-widest text-brand font-bold mb-3">
-              Kort antwoord
-            </p>
-            <p className="text-base leading-relaxed text-foreground-muted font-sans">
-              Ik bouw Next.js-websites voor zzp'ers en mkb-bedrijven in
-              Rotterdam en omgeving. Recente projecten:{" "}
-              <strong className="text-foreground font-semibold">
-                {projects
-                  .slice(0, 3)
-                  .map((p) => p.name)
-                  .join(", ")}
-              </strong>
-              . Elk project is gericht op meetbare resultaten op het gebied
-              van snelheid, SEO en conversie. U behoudt 100% eigenaarschap van
-              de code.
-            </p>
-          </div>
+          <h1 className="mb-8 font-serif text-5xl leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            Websites met aandacht voor{" "}
+            <span className="text-brand italic">ondernemers.</span>
+          </h1>
+
+          <p className="mb-8 max-w-3xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
+            Iedere onderneming heeft een eigen verhaal en een eigen manier van
+            werken. Dat verdient een website die daarbij past. In dit portfolio
+            vindt u een selectie van websites die ik voor ondernemers en
+            organisaties heb ontwikkeld.
+          </p>
+
+          <p className="max-w-3xl font-sans text-base leading-relaxed text-foreground-muted">
+            Van een nieuwe website tot het vernieuwen van een bestaande
+            presentatie. Bij ieder project besteed ik aandacht aan de uitstraling,
+            de inhoudelijke structuur en de technische uitvoering. De ervaringen
+            van klanten geven u daarnaast een beeld van de samenwerking.
+          </p>
         </div>
       </section>
 
-      {/* Grid Sectie */}
-      <section className="bg-background-secondary py-24 sm:py-32 border-y border-border-subtle">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Projecten */}
+      <section
+        aria-label="Overzicht van websiteprojecten"
+        className="border-y border-border-subtle bg-background-secondary py-20 sm:py-28"
+      >
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="mb-12 max-w-2xl">
+            <h2 className="mb-4 font-serif text-3xl text-foreground sm:text-4xl">
+              Een selectie van mijn projecten
+            </h2>
+
+            <p className="font-sans leading-relaxed text-foreground-muted">
+              Bekijk de websites, lees de ervaringen van klanten en ontdek
+              verschillende toepassingen van maatwerk webdesign.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
               <ProjectCard
                 key={project.slug}
@@ -176,38 +189,89 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* FAQ-sectie */}
-      <section className="bg-background py-24 sm:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="font-serif text-4xl sm:text-5xl text-foreground mb-4">
+      {/* Werkwijze */}
+      <section className="bg-background py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
+          <div>
+            <p className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+              Persoonlijke samenwerking
+            </p>
+
+            <h2 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+              Een website begint met goed luisteren.
+            </h2>
+          </div>
+
+          <div className="space-y-5 font-sans leading-relaxed text-foreground-muted">
+            <p>
+              Een website ontwikkelen is meer dan een ontwerp maken. Het begint
+              met begrijpen wat een onderneming doet, wie de bezoekers zijn en
+              welke informatie zij nodig hebben.
+            </p>
+
+            <p>
+              Daarom bespreek ik vooraf uw wensen en de doelen van de website.
+              Vervolgens vertaal ik die naar een passende structuur, een
+              verzorgde vormgeving en een technische basis die aansluit bij het
+              project.
+            </p>
+
+            <p>
+              U heeft rechtstreeks contact met mij tijdens het traject. Zo zijn
+              de lijnen kort en weet u bij wie u terechtkunt met vragen.
+            </p>
+
+            <Link
+              href="/over-mij"
+              className="inline-flex items-center gap-2 pt-2 font-sans text-sm font-medium text-brand-accessible transition-colors hover:text-brand"
+            >
+              Meer over mij en mijn werkwijze
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Veelgestelde vragen */}
+      <section className="bg-background-secondary py-20 sm:py-28">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <div className="mb-12">
+            <h2 className="mb-4 font-serif text-3xl text-foreground sm:text-4xl">
               Veelgestelde vragen
             </h2>
-            <p className="text-foreground-muted font-sans">
-              Alles wat u wilt weten over mijn werkwijze en projecten.
+
+            <p className="font-sans leading-relaxed text-foreground-muted">
+              Meer informatie over de projecten en de manier waarop ik websites
+              ontwikkel.
             </p>
           </div>
+
           <FAQ items={faqs} schemaId="portfolio" />
         </div>
       </section>
 
-      {/* CTA Sectie */}
-      <section className="bg-background-secondary border-t border-border-subtle py-24 text-center">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <h2 className="font-serif text-4xl sm:text-5xl text-foreground mb-6">
-            Ook uw project hier{" "}
-            <span className="text-brand italic">tussen zien staan?</span>
-          </h2>
-          <p className="text-lg text-foreground-muted mb-10 font-sans">
-            Ik help u graag aan een professionele website die uw vakmanschap
-            laat zien en nieuwe klanten oplevert.
+      {/* Contact */}
+      <section className="border-t border-border-subtle bg-background py-20 text-center sm:py-28">
+        <div className="mx-auto max-w-3xl px-6 lg:px-8">
+          <p className="mb-5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+            Uw plannen bespreken
           </p>
+
+          <h2 className="mb-6 font-serif text-3xl leading-tight text-foreground sm:text-4xl">
+            Heeft u plannen voor een nieuwe website?
+          </h2>
+
+          <p className="mb-10 font-sans text-base leading-relaxed text-foreground-muted sm:text-lg">
+            Ik denk graag met u mee over een website die past bij uw onderneming,
+            uw klanten en uw manier van werken.
+          </p>
+
           <Link
             href="/contact?intent=advies"
-            className="inline-flex items-center justify-center bg-brand text-white font-sans font-medium px-8 py-4 rounded-sm hover:bg-brand-hover transition-all duration-300"
+            className="inline-flex items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-sm font-medium text-white transition-colors duration-300 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
           >
-            Vraag vrijblijvend adviesgesprek aan{" "}
-            <ArrowRight size={18} className="ml-2" />
+            Bespreek uw website
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>
