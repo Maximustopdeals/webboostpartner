@@ -1,4 +1,5 @@
-﻿import type { Metadata } from "next";
+﻿
+import type { Metadata } from "next";
 import { DM_Serif_Display, Manrope } from "next/font/google";
 import "./globals.css";
 
@@ -93,7 +94,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl" data-scroll-behavior="smooth" className={`${dmSerif.variable} ${manrope.variable}`}>
+    <html
+      lang="nl"
+      data-scroll-behavior="smooth"
+      className={`${dmSerif.variable} ${manrope.variable}`}
+    >
       <body className="bg-background text-foreground font-sans antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen">
         {/* Global structured data */}
         <script
@@ -109,7 +114,7 @@ export default function RootLayout({
                   url: "https://www.webboostpartner.nl",
                   logo: "https://www.webboostpartner.nl/og.jpg",
                   description:
-                    "WebBoost Partner is een Nederlands webbureau dat razendsnelle Next.js-websites bouwt voor ZZP en MKB in Rotterdam en omgeving.",
+                    "WebBoost Partner verzorgt persoonlijk webdesign en bouwt professionele websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving.",
                   founder: {
                     "@id": "https://www.webboostpartner.nl/over-mij#person",
                   },

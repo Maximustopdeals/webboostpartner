@@ -1,4 +1,5 @@
-﻿import Link from "next/link";
+﻿
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -161,10 +162,10 @@ export default function HomePage() {
             </p>
 
             <p className="mb-10 max-w-2xl font-sans text-base leading-relaxed text-foreground-muted">
-              U heeft rechtstreeks contact met mij. Van het eerste gesprek
-              en de structuur tot het ontwerp, de technische realisatie en
-              de oplevering. Zo weet u precies wie aan uw website werkt en
-              waar u aan toe bent.
+              U heeft rechtstreeks contact met mij. Ik begeleid het traject
+              van het eerste gesprek en de structuur tot het ontwerp, de
+              technische realisatie en de oplevering. Zo weet u precies wie
+              aan uw website werkt en waar u aan toe bent.
             </p>
 
             <div className="mb-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
@@ -277,7 +278,7 @@ export default function HomePage() {
                     Project in de praktijk
                   </p>
                   <p className="mt-2 font-serif text-xl text-foreground">
-                    Prestaties op PageSpeed
+                    Gemeten websiteprestaties
                   </p>
                 </div>
 
