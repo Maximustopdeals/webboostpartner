@@ -62,6 +62,31 @@ function formatMessage(value: string): string {
     : "Niet opgegeven";
 }
 
+function isWebsiteCheckIntent(value: string): boolean {
+  return (
+    value === "analyse" ||
+    value === "quickscan" ||
+    value === "quickscan_analyse" ||
+    value === "migratie_analyse" ||
+    value === "website_analyse"
+  );
+}
+
+function isValidWebsiteUrl(value: string): boolean {
+  try {
+    const url = new URL(value);
+
+    return (
+      (url.protocol === "http:" || url.protocol === "https:") &&
+      Boolean(url.hostname) &&
+      !url.username &&
+      !url.password
+    );
+  } catch {
+    return false;
+  }
+}
+
 export async function POST(req: Request) {
   try {
     // Rate limiting via Upstash Redis
@@ -166,11 +191,23 @@ export async function POST(req: Request) {
     if (bericht.length < 10) {
       return NextResponse.json(
         {
-          error:
-            "Uw bericht is te kort. Geef iets meer toelichting.",
+          error: "Uw bericht is te kort. Geef iets meer toelichting.",
         },
         { status: 400 }
       );
+    }
+
+    // Websitecheck ook aan de serverzijde controleren.
+    if (isWebsiteCheckIntent(ctaBron)) {
+      if (!websiteUrl || !isValidWebsiteUrl(websiteUrl)) {
+        return NextResponse.json(
+          {
+            error:
+              "Vul een geldig websiteadres in dat begint met https:// of http://.",
+          },
+          { status: 400 }
+        );
+      }
     }
 
     // HTML-e-mail opbouwen

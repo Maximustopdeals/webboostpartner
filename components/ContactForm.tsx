@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import type { FormEvent } from "react";
 import {
   Send,
   CheckCircle2,
@@ -137,7 +138,7 @@ export default function ContactForm() {
   };
 
   async function handleSubmit(
-    event: React.FormEvent<HTMLFormElement>
+    event: FormEvent<HTMLFormElement>
   ): Promise<void> {
     event.preventDefault();
 
@@ -179,7 +180,13 @@ export default function ContactForm() {
 
       const result = await response.json().catch(() => null);
 
-      if (!response.ok) {
+      // Alleen een expliciete succesrespons wordt geaccepteerd.
+      // Een honeypotaanvraag is technisch afgehandeld, maar telt niet mee
+      // als echte lead of conversie.
+      const isSuccessfulResponse =
+        response.ok && result?.success === true;
+
+      if (!isSuccessfulResponse) {
         setErrorMsg(
           result?.error ||
             "Uw aanvraag kon niet worden verzonden. Probeer het later opnieuw."
@@ -189,8 +196,7 @@ export default function ContactForm() {
       }
 
       // Alleen echte, succesvol verwerkte aanvragen meten.
-      // Honeypot-inzendingen tellen niet mee.
-      if (result?.success === true && result?.spam !== true) {
+      if (result?.spam !== true) {
         trackSuccessfulLead(
           isWebsiteCheck ? "website_check" : "contact"
         );

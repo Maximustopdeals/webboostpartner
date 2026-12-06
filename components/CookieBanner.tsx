@@ -16,10 +16,9 @@ declare global {
   }
 }
 
-function initializeGoogleTagManager() {
+function initializeGoogleTagManager(consent: Consent) {
   if (typeof window === "undefined") return;
 
-  // Voorkom dubbele initialisatie en het opnieuw instellen van consent.
   if (document.getElementById("google-tag-manager")) return;
 
   window.dataLayer = window.dataLayer || [];
@@ -30,7 +29,7 @@ function initializeGoogleTagManager() {
       window.dataLayer?.push(args);
     };
 
-  // Standaardinstellingen voordat Google Tag Manager wordt geladen.
+  // Eerst de standaardtoestemming instellen.
   window.gtag("consent", "default", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -40,6 +39,16 @@ function initializeGoogleTagManager() {
     personalization_storage: "denied",
     security_storage: "granted",
   });
+
+  // Een eerder gegeven keuze verwerken voordat GTM wordt gestart.
+  if (consent === "all") {
+    window.gtag("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+  }
 
   window.dataLayer.push({
     "gtm.start": new Date().getTime(),
@@ -58,7 +67,7 @@ function updateAnalyticsConsent(consent: Consent) {
   if (typeof window === "undefined") return;
 
   if (consent === "all") {
-    initializeGoogleTagManager();
+    initializeGoogleTagManager("all");
 
     window.gtag?.("consent", "update", {
       analytics_storage: "granted",
@@ -70,6 +79,8 @@ function updateAnalyticsConsent(consent: Consent) {
     return;
   }
 
+  // Bij intrekken van toestemming wordt analytics direct geweigerd.
+  // Als GTM nog niet geladen is, blijft de standaardtoestemming denied.
   window.gtag?.("consent", "update", {
     analytics_storage: "denied",
     ad_storage: "denied",
@@ -88,6 +99,8 @@ export default function CookieBanner() {
 
       if (stored === "all") {
         updateAnalyticsConsent("all");
+      } else if (stored === "functional") {
+        updateAnalyticsConsent("functional");
       }
 
       setVisible(stored !== "all" && stored !== "functional");
@@ -120,7 +133,7 @@ export default function CookieBanner() {
     try {
       localStorage.setItem(STORAGE_KEY, consent);
     } catch {
-      // De keuze geldt in deze sessie ook zonder browseropslag.
+      // De keuze wordt ook in de huidige sessie toegepast.
     }
 
     updateAnalyticsConsent(consent);
