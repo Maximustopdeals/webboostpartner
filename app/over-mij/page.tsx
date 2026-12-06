@@ -1,3 +1,4 @@
+
 import { MapPin, Sparkles } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import ProjectCard from "@/components/ProjectCard";
@@ -42,7 +43,7 @@ function NextjsLogoCard() {
 export const metadata: Metadata = {
   title: "Over mij | Ron, webbouwer in Rotterdam | WebBoost Partner",
   description:
-    "Maak kennis met Ron van WebBoost Partner. Ik bouw maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving. Persoonlijk contact en duidelijke afspraken.",
+    "Maak kennis met Ron van WebBoost Partner. Ik bouw professionele websites op maat voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving. Persoonlijk contact en duidelijke afspraken.",
   alternates: { canonical: "/over-mij" },
   keywords: [
     "webbouwer Rotterdam",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Over mij | Ron, webbouwer bij WebBoost Partner",
     description:
-      "Maak kennis met Ron. Persoonlijk contact, maatwerk Next.js-websites en duidelijke afspraken voor ondernemers in Rotterdam en omgeving.",
+      "Maak kennis met Ron. Persoonlijk contact, professionele websites op maat en duidelijke afspraken voor ondernemers in Rotterdam en omgeving.",
     url: "https://www.webboostpartner.nl/over-mij",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Over mij | Ron, webbouwer bij WebBoost Partner",
     description:
-      "Persoonlijk contact en maatwerk Next.js-websites voor ondernemers in Rotterdam en omgeving.",
+      "Persoonlijk contact en professionele websites op maat voor ondernemers in Rotterdam en omgeving.",
   },
 };
 
@@ -76,7 +77,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Wie is de oprichter van WebBoost Partner?",
-    a: "Ik ben Ron, oprichter en webbouwer van WebBoost Partner. Vanuit Rotterdam bouw ik maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven. U heeft rechtstreeks contact met mij, van het eerste gesprek tot de oplevering.",
+    a: "Ik ben Ron, oprichter en webbouwer van WebBoost Partner. Vanuit Rotterdam help ik zzp'ers en mkb-bedrijven aan een professionele website die past bij hun onderneming. U heeft rechtstreeks contact met mij, van het eerste gesprek tot de oplevering.",
   },
   {
     q: "Werkt WebBoost Partner landelijk of alleen in Rotterdam?",
@@ -84,11 +85,11 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat maakt WebBoost Partner anders dan andere webbureaus?",
-    a: "U werkt rechtstreeks met mij als webbouwer. Ik bespreek uw wensen persoonlijk, maak vooraf duidelijke prijsafspraken en bouw uw website op maat. U behoudt het eigenaarschap van de broncode en bent daardoor niet afhankelijk van een gesloten websiteplatform.",
+    a: "U werkt rechtstreeks met mij als webbouwer. Ik bespreek uw wensen persoonlijk, denk met u mee en maak vooraf duidelijke prijsafspraken. Ik maak ook duidelijke afspraken over de toegang tot en overdracht van de broncode. Zo weet u waar u aan toe bent en bent u niet onnodig afhankelijk van een gesloten websiteplatform.",
   },
   {
     q: "Welke technieken gebruikt WebBoost Partner?",
-    a: "Ik bouw websites met Next.js, React en TypeScript. Als u uw website zelf wilt kunnen aanpassen, kan ik waar passend een CMS zoals Sanity of headless WordPress koppelen. Voor hosting gebruik ik onder andere Vercel. De techniek kies ik op basis van wat uw website nodig heeft.",
+    a: "Ik gebruik moderne technieken om professionele websites op maat te bouwen. Welke oplossingen ik inzet, hangt af van wat uw onderneming nodig heeft. Wilt u zelf teksten of andere inhoud kunnen aanpassen, dan kan ik daarvoor een geschikt beheersysteem koppelen. De techniek ondersteunt het doel van uw website en is geen doel op zich.",
   },
 ];
 
@@ -121,7 +122,7 @@ export default function OverMijPage() {
                 url: "https://www.webboostpartner.nl/over-mij",
                 image: "https://www.webboostpartner.nl/og.jpg",
                 description:
-                  "Ron is oprichter van WebBoost Partner en bouwt maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving.",
+                  "Ron is oprichter van WebBoost Partner en helpt zzp'ers en mkb-bedrijven met professionele websites op maat in Rotterdam en omgeving.",
                 knowsAbout: [
                   "Next.js",
                   "React",
@@ -178,21 +179,24 @@ export default function OverMijPage() {
                   WebBoost Partner
                 </strong>
                 . Ik help zzp&apos;ers en mkb-bedrijven aan een professionele
-                website die past bij hun onderneming en hun klanten.
+                website die past bij hun onderneming en de mensen die zij
+                willen bereiken.
               </p>
 
               <p>
-                Bij het bouwen van een website kijk ik verder dan alleen het
-                ontwerp. De website moet prettig werken voor bezoekers, goed
-                functioneren op mobiel en technisch zorgvuldig zijn opgebouwd.
-                Ook de basis voor zoekmachinevindbaarheid neem ik vanaf het
-                begin mee.
+                Voor mij begint een goede website met luisteren naar uw wensen
+                en begrijpen wat uw onderneming nodig heeft. Daarna zorg ik
+                voor een helder ontwerp, een prettige ervaring voor bezoekers
+                en een website die technisch zorgvuldig is opgebouwd. Ook de
+                basis voor vindbaarheid in Google neem ik vanaf het begin mee.
               </p>
 
               <p>
-                Ik werk bewust kleinschalig. U bespreekt uw wensen rechtstreeks
-                met mij en weet daardoor wie uw website ontwerpt en bouwt. Dat
-                zorgt voor korte lijnen en duidelijke afspraken.
+                Ik werk bewust kleinschalig. U heeft rechtstreeks contact met
+                mij, de persoon die uw website ontwerpt en bouwt. Ik denk met
+                u mee, leg keuzes begrijpelijk uit en maak vooraf duidelijke
+                afspraken. Zo weet u gedurende het hele traject waar u aan toe
+                bent.
               </p>
             </div>
           </div>
@@ -276,16 +280,16 @@ export default function OverMijPage() {
             Ik bouwde jarenlang websites met WordPress. Dat platform biedt
             veel mogelijkheden en is voor veel websites een goede keuze. In
             mijn eigen werk merkte ik dat de combinatie van thema&apos;s en
-            plugins soms ook extra complexiteit met zich meebrengt. Ik wilde
-            meer controle over de opbouw, de code en de prestaties van de
-            websites die ik maak.
+            plugins soms extra complexiteit met zich meebrengt. Ik wilde meer
+            vrijheid om de opbouw en techniek af te stemmen op wat een website
+            nodig heeft.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
-            Daarom ben ik mij gaan richten op Next.js. Daarmee kan ik websites
-            op maat bouwen en de techniek afstemmen op het doel van de
-            onderneming. Het resultaat moet niet alleen goed ogen, maar vooral
-            prettig werken voor de mensen die de website bezoeken.
+            Daarom ben ik mij gaan richten op Next.js. Daarmee kan ik
+            websites op maat bouwen en de techniek zorgvuldig afstemmen op het
+            doel van de onderneming. Niet de techniek staat voorop, maar een
+            website die prettig werkt voor bezoekers en bij uw bedrijf past.
           </p>
 
           <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-12 mb-6">
@@ -327,7 +331,8 @@ export default function OverMijPage() {
                   Ik werk de structuur en het ontwerp uit. U levert de teksten
                   en foto&apos;s aan. Ik verzorg de plaatsing en de presentatie
                   op de website. Schrijfwerk of uitgebreid tekstredigeren kan
-                  ik desgewenst als aanvullende dienst aanbieden.
+                  ik desgewenst als aanvullende dienst aanbieden. Daarover
+                  maak ik vooraf duidelijke afspraken.
                 </p>
               </div>
             </li>
