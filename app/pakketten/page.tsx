@@ -7,12 +7,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Websitepakketten en prijzen | WebBoost Partner",
   description:
-    "Bekijk de vier websitepakketten van WebBoost Partner. Een maatwerk Next.js-website vanaf € 1.950 excl. btw, met duidelijke afspraken over inhoud en kosten.",
+    "Bekijk de vier websitepakketten van WebBoost Partner. Een maatwerkwebsite vanaf € 1.950 excl. btw, met duidelijke afspraken over inhoud, hosting en kosten.",
   alternates: { canonical: "/pakketten" },
   openGraph: {
     title: "Websitepakketten en prijzen | WebBoost Partner",
     description:
-      "Vergelijk de Starter-, Professional-, Premium- en Enterprise-pakketten. Bekijk de mogelijkheden en prijzen voor een maatwerkwebsite.",
+      "Vergelijk de Starter-, Professional-, Premium- en Enterprise-pakketten. Bekijk de mogelijkheden, prijzen en inbegrepen hosting.",
     url: "https://www.webboostpartner.nl/pakketten",
     siteName: "WebBoost Partner",
     locale: "nl_NL",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Websitepakketten en prijzen | WebBoost Partner",
     description:
-      "Bekijk de websitepakketten van WebBoost Partner. Maatwerk Next.js-websites vanaf € 1.950 excl. btw.",
+      "Bekijk de websitepakketten van WebBoost Partner. Maatwerkwebsites vanaf € 1.950 excl. btw.",
   },
 };
 
@@ -38,11 +38,11 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat is het verschil tussen de websitepakketten?",
-    a: "Starter is bedoeld voor zzp'ers en startende ondernemers die een professionele website nodig hebben. Professional biedt meer ruimte voor pagina's, strategische landingspagina's, lokale SEO en een blog- of nieuwsmodule. Premium is gericht op uitgebreid maatwerk, met onder andere 10 tot 20 pagina's, conversie-optimalisatie en mogelijkheden voor systeemintegraties. Enterprise is bedoeld voor complexere projecten, zoals een webshop, klantomgeving of uitgebreide API-koppelingen.",
+    a: "Starter is bedoeld voor zzp'ers en startende ondernemers die een professionele website nodig hebben. Professional biedt meer ruimte voor pagina's, strategische landingspagina's, lokale SEO en een blog- of nieuwsmodule. Premium is gericht op uitgebreider maatwerk, met onder andere 10 tot 20 pagina's, conversie-optimalisatie en mogelijkheden voor systeemintegraties. Enterprise is bedoeld voor complexere projecten, zoals een webshop, klantomgeving of uitgebreide API-koppelingen. Bij Professional, Premium en Enterprise zijn de eerste drie maanden hosting inbegrepen.",
   },
   {
     q: "Zijn er verborgen kosten bij het laten maken van een website?",
-    a: "Ik werk met een vooraf afgesproken projectprijs. De betaling verloopt standaard in twee termijnen: 50% bij de start en 50% bij oplevering. Werkzaamheden die buiten het gekozen pakket vallen, bespreek ik vooraf met u. Denk bijvoorbeeld aan het schrijven van teksten, een nieuw logo, doorlopend onderhoud of aanvullende SEO-werkzaamheden.",
+    a: "Ik werk met een vooraf afgesproken projectprijs. De betaling verloopt standaard in twee termijnen: 50% bij de start en 50% bij oplevering. Bij Professional, Premium en Enterprise zijn de eerste drie maanden hosting inbegrepen. Hosting na deze periode wordt vooraf apart besproken. Werkzaamheden die buiten het gekozen pakket vallen, bespreek ik eveneens vooraf met u. Denk bijvoorbeeld aan het schrijven van teksten, een nieuw logo, doorlopend onderhoud of aanvullende SEO-werkzaamheden.",
   },
   {
     q: "Moet ik zelf teksten en foto's aanleveren?",
@@ -50,11 +50,15 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Kan ik mijn website later uitbreiden?",
-    a: "Ja. Een website op basis van Next.js kan later worden uitgebreid met bijvoorbeeld extra pagina's, nieuwe functionaliteit, een blog, een CMS-koppeling of een klantomgeving. De mogelijkheden en kosten hangen af van de gewenste uitbreiding. U ontvangt de broncode van de opgeleverde website en bent niet afhankelijk van een gesloten websiteplatform.",
+    a: "Ja. Een website op basis van Next.js kan later worden uitgebreid met bijvoorbeeld extra pagina's, nieuwe functionaliteit, een blog, een CMS-koppeling of een klantomgeving. De mogelijkheden en kosten hangen af van de gewenste uitbreiding. Afspraken over toegang tot en overdracht van de broncode worden vooraf duidelijk vastgelegd. Eventuele licenties en diensten van externe aanbieders vallen onder de voorwaarden van die aanbieders.",
+  },
+  {
+    q: "Is hosting inbegrepen bij de websitepakketten?",
+    a: "Bij het Starter-pakket is hosting niet inbegrepen. Bij Professional, Premium en Enterprise zijn de eerste drie maanden hosting inbegrepen. Na deze periode bespreek ik de hostingkosten en voorwaarden vooraf met u. Hosting is iets anders dan technisch onderhoud. Doorlopend technisch onderhoud en SEO na oplevering zijn niet standaard inbegrepen.",
   },
   {
     q: "Is websiteonderhoud inbegrepen in de pakketten?",
-    a: "Doorlopend technisch onderhoud en SEO na oplevering zijn niet standaard inbegrepen. Hiervoor kunnen we afzonderlijke afspraken maken of werkzaamheden op uurbasis uitvoeren. Bij het Professional-pakket is drie maanden hosting inbegrepen. Eventuele hosting na die periode wordt apart besproken.",
+    a: "Doorlopend technisch onderhoud en SEO na oplevering zijn niet standaard inbegrepen. Hiervoor kunnen we afzonderlijke afspraken maken of werkzaamheden op uurbasis uitvoeren. De drie maanden hosting bij Professional, Premium en Enterprise hebben uitsluitend betrekking op hosting en betekenen niet dat doorlopend onderhoud is inbegrepen.",
   },
   {
     q: "Wat is niet inbegrepen bij de websitepakketten?",
@@ -71,7 +75,7 @@ const structuredData = {
       url: "https://www.webboostpartner.nl/pakketten",
       name: "Websitepakketten en prijzen | WebBoost Partner",
       description:
-        "Bekijk de vier websitepakketten van WebBoost Partner en vergelijk de mogelijkheden en prijzen.",
+        "Bekijk de vier websitepakketten van WebBoost Partner en vergelijk de mogelijkheden, prijzen en inbegrepen hosting.",
       isPartOf: { "@id": "https://www.webboostpartner.nl/#website" },
       about: { "@id": "https://www.webboostpartner.nl/#organization" },
       author: { "@id": "https://www.webboostpartner.nl/over-mij#person" },
@@ -83,7 +87,7 @@ const structuredData = {
       name: "Website laten maken met Next.js",
       serviceType: "Webdesign en websiteontwikkeling",
       description:
-        "Maatwerk Next.js-websites voor zzp'ers en mkb-bedrijven, met verschillende pakketten voor uiteenlopende wensen en projectomvang.",
+        "Maatwerkwebsites voor zzp'ers en mkb-bedrijven, met verschillende pakketten voor uiteenlopende wensen en projectomvang. Bij Professional, Premium en Enterprise zijn de eerste drie maanden hosting inbegrepen.",
       provider: { "@id": "https://www.webboostpartner.nl/#organization" },
       areaServed: [
         { "@type": "City", name: "Rotterdam" },
@@ -99,7 +103,7 @@ const structuredData = {
             price: "1950",
             priceCurrency: "EUR",
             description:
-              "Website met 3 tot 5 pagina's, maatwerk Next.js-design, technische SEO-basis, contactformulier en Google Analytics 4-configuratie.",
+              "Website met 3 tot 5 pagina's, maatwerk Next.js-design, technische SEO-basis, contactformulier en Google Analytics 4-configuratie. Hosting is niet inbegrepen.",
             itemOffered: {
               "@type": "Service",
               name: "Starter websitepakket",
@@ -111,7 +115,7 @@ const structuredData = {
             price: "3495",
             priceCurrency: "EUR",
             description:
-              "Website met maximaal 10 pagina's, strategische landingspagina's, lokale SEO voor Rotterdam, blog- of nieuwsmodule en WhatsApp-integratie.",
+              "Website met maximaal 10 pagina's, strategische landingspagina's, lokale SEO voor Rotterdam, blog- of nieuwsmodule en WhatsApp-integratie. Inclusief de eerste drie maanden hosting.",
             itemOffered: {
               "@type": "Service",
               name: "Professional websitepakket",
@@ -123,7 +127,7 @@ const structuredData = {
             price: "5495",
             priceCurrency: "EUR",
             description:
-              "Maatwerkwebsite met 10 tot 20 pagina's, conversie-optimalisatie, animaties en mogelijkheden voor CRM- en boekingssysteemintegraties. De precieze mogelijkheden zijn afhankelijk van de gewenste koppeling en projectomvang.",
+              "Maatwerkwebsite met 10 tot 20 pagina's, conversie-optimalisatie, animaties en mogelijkheden voor CRM- en boekingssysteemintegraties. Inclusief de eerste drie maanden hosting. De precieze mogelijkheden zijn afhankelijk van de gewenste koppeling en projectomvang.",
             itemOffered: {
               "@type": "Service",
               name: "Premium websitepakket",
@@ -135,7 +139,7 @@ const structuredData = {
             price: "7995",
             priceCurrency: "EUR",
             description:
-              "Maatwerkoplossing vanaf € 7.995 excl. btw voor onder andere webshops, klantomgevingen, headless CMS en complexe API-koppelingen, inclusief mogelijkheden voor aanvullende nazorg en support. De uiteindelijke prijs is afhankelijk van de projectomvang.",
+              "Maatwerkoplossing vanaf € 7.995 excl. btw voor onder andere webshops, klantomgevingen, headless CMS en complexe API-koppelingen. Inclusief de eerste drie maanden hosting. Aanvullende nazorg en support kunnen op basis van afzonderlijke afspraken onderdeel zijn van het project.",
             itemOffered: {
               "@type": "Service",
               name: "Enterprise websitepakket",
@@ -220,6 +224,11 @@ export default function PakkettenPage() {
               € 7.995 excl. btw (€ 9.673,95 incl. btw). De uiteindelijke
               investering hangt af van de omvang en functionaliteit van uw
               website.
+            </p>
+
+            <p className="text-sm text-foreground-muted leading-relaxed mt-4">
+              Bij Professional, Premium en Enterprise zijn de eerste drie
+              maanden hosting inbegrepen.
             </p>
           </div>
         </div>
@@ -329,7 +338,8 @@ export default function PakkettenPage() {
             uitgebreider willen presenteren. Het pakket bevat maximaal 10
             pagina&apos;s, strategische landingspagina&apos;s, lokale SEO
             gericht op Rotterdam, een blog- of nieuwsmodule en
-            WhatsApp-integratie. Ook is drie maanden hosting inbegrepen.
+            WhatsApp-integratie. De eerste drie maanden hosting zijn
+            inbegrepen. Dit geldt ook voor Premium en Enterprise.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-10 mb-3">
@@ -340,10 +350,10 @@ export default function PakkettenPage() {
             maatwerkwebsite nodig hebben. U krijgt 10 tot 20 pagina&apos;s,
             een maatwerkplatform en extra aandacht voor de gebruikerservaring
             en conversie. Ook animaties en koppelingen met bijvoorbeeld een
-            CRM- of boekingssysteem behoren tot de mogelijkheden. De precieze
-            mogelijkheden en kosten van deze koppelingen zijn afhankelijk van
-            het gewenste systeem en de projectomvang. Dit bespreek ik vooraf
-            met u.
+            CRM- of boekingssysteem behoren tot de mogelijkheden. De eerste
+            drie maanden hosting zijn inbegrepen. De precieze mogelijkheden
+            en kosten van systeemkoppelingen zijn afhankelijk van het gewenste
+            systeem en de projectomvang. Dit bespreek ik vooraf met u.
           </p>
 
           <h3 className="font-serif text-2xl text-foreground mt-10 mb-3">
@@ -353,10 +363,11 @@ export default function PakkettenPage() {
             Enterprise is bedoeld voor organisaties met uitgebreidere
             technische wensen of complexe digitale processen. Denk aan een
             webshop, klantomgeving, headless CMS of koppelingen met externe
-            systemen via API&apos;s. Ook aanvullende nazorg en support kunnen
-            onderdeel zijn van het project. De precieze invulling, benodigde
-            functionaliteit en investering bespreek ik op basis van uw wensen
-            en de omvang van het project.
+            systemen via API&apos;s. Ook de eerste drie maanden hosting zijn
+            inbegrepen. Aanvullende nazorg en support kunnen op basis van
+            afzonderlijke afspraken onderdeel zijn van het project. De
+            precieze invulling, benodigde functionaliteit en investering
+            bespreek ik op basis van uw wensen en de omvang van het project.
           </p>
 
           <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
@@ -391,6 +402,23 @@ export default function PakkettenPage() {
             Heeft u nog geen teksten of wilt u bestaande teksten uitgebreid
             laten aanpassen? Dan kan ik dit als aanvullende opdracht verzorgen.
             U ontvangt daarvoor vooraf een aparte prijsopgave.
+          </p>
+
+          <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">
+            Hosting en onderhoud
+          </h2>
+          <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
+            Bij Professional, Premium en Enterprise zijn de eerste drie
+            maanden hosting inbegrepen. Na deze periode bespreek ik de
+            hostingkosten en voorwaarden vooraf met u. Zo weet u waar u aan
+            toe bent voordat eventuele kosten ingaan.
+          </p>
+
+          <p className="text-foreground-muted leading-relaxed mb-12 text-lg">
+            Hosting en technisch onderhoud zijn niet hetzelfde. Doorlopend
+            technisch onderhoud en SEO na oplevering zijn niet standaard
+            inbegrepen. Hiervoor kunnen we afzonderlijke afspraken maken of
+            werkzaamheden op uurbasis uitvoeren.
           </p>
 
           <h2 className="font-serif text-3xl sm:text-4xl text-foreground mt-16 mb-6">

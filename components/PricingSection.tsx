@@ -24,6 +24,7 @@ interface PricingPackage {
   features: string[];
   highlighted?: boolean;
   isCustom?: boolean;
+  hostingIncluded?: boolean;
 }
 
 interface PricingSectionProps {
@@ -62,6 +63,7 @@ const packages: PricingPackage[] = [
       "Meer ruimte voor pagina's, lokale vindbaarheid en aanvullende functionaliteit.",
     inheritFrom: "Starter",
     highlighted: true,
+    hostingIncluded: true,
     features: [
       "Tot 10 pagina's",
       "Strategische landingspagina's",
@@ -69,7 +71,6 @@ const packages: PricingPackage[] = [
       "Blog- of nieuwsmodule",
       "Conversie-optimalisatie",
       "WhatsApp-integratie",
-      "3 maanden hosting inbegrepen",
     ],
   },
   {
@@ -83,6 +84,7 @@ const packages: PricingPackage[] = [
     promise:
       "Een uitgebreider platform met ruimte voor maatwerk en systeemkoppelingen.",
     inheritFrom: "Professional",
+    hostingIncluded: true,
     features: [
       "10 tot 20 pagina's",
       "Volledig maatwerkplatform",
@@ -103,13 +105,14 @@ const packages: PricingPackage[] = [
     promise:
       "Een oplossing op maat, afgestemd op uw systemen en bedrijfsprocessen.",
     inheritFrom: "Premium",
+    hostingIncluded: true,
     isCustom: true,
     features: [
       "Maatwerk en projectstrategie",
       "Headless CMS-koppeling",
       "Webshop of klantomgeving",
       "Complexe API-koppelingen",
-      "Aanvullende nazorg en support",
+      "Aanvullende nazorg en support op basis van afspraken",
       "Mogelijkheden voor grote productcatalogi",
     ],
   },
@@ -120,6 +123,8 @@ export default function PricingSection({
 }: PricingSectionProps) {
   return (
     <section
+      id="websitepakketten"
+      aria-label="Websitepakketten en prijzen"
       className={`py-20 sm:py-24 ${
         compact ? "bg-transparent" : "bg-background-secondary"
       }`}
@@ -131,7 +136,10 @@ export default function PricingSection({
               Websitepakketten
             </p>
 
-            <h2 className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight mb-6">
+            <h2
+              id="websitepakketten-titel"
+              className="font-serif text-4xl sm:text-5xl text-foreground leading-[1.1] tracking-tight mb-6"
+            >
               Een website die past bij uw onderneming.
             </h2>
 
@@ -145,9 +153,10 @@ export default function PricingSection({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {packages.map((pkg) => (
-            <div
+            <article
               key={pkg.id}
               id={`pakket-${pkg.id}`}
+              aria-labelledby={`pakket-${pkg.id}-titel`}
               className={`relative flex flex-col p-7 sm:p-8 rounded-sm transition-all duration-300 scroll-mt-24 ${
                 pkg.highlighted
                   ? "bg-foreground text-white shadow-soft border border-foreground"
@@ -161,6 +170,7 @@ export default function PricingSection({
               )}
 
               <div
+                aria-hidden="true"
                 className={`mb-6 ${
                   pkg.highlighted ? "text-emerald-300" : "text-brand"
                 }`}
@@ -169,6 +179,7 @@ export default function PricingSection({
               </div>
 
               <h3
+                id={`pakket-${pkg.id}-titel`}
                 className={`font-serif text-2xl mb-3 ${
                   pkg.highlighted ? "text-white" : "text-foreground"
                 }`}
@@ -204,6 +215,26 @@ export default function PricingSection({
                   {pkg.priceIncl} incl. 21% btw
                 </p>
               </div>
+
+              {pkg.hostingIncluded && (
+                <div
+                  className={`flex items-center gap-2 mb-6 py-3 px-3 border rounded-sm ${
+                    pkg.highlighted
+                      ? "border-emerald-300/30 bg-white/5 text-emerald-300"
+                      : "border-brand/20 bg-brand/5 text-brand"
+                  }`}
+                >
+                  <Check
+                    size={15}
+                    strokeWidth={2}
+                    className="shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="text-xs font-medium font-sans">
+                    3 maanden hosting inbegrepen
+                  </span>
+                </div>
+              )}
 
               <p
                 className={`text-sm leading-relaxed mb-4 font-sans ${
@@ -242,6 +273,7 @@ export default function PricingSection({
                   <li key={feature} className="flex items-start gap-3">
                     <Check
                       size={17}
+                      aria-hidden="true"
                       className={`mt-0.5 shrink-0 ${
                         pkg.highlighted
                           ? "text-emerald-300"
@@ -264,6 +296,7 @@ export default function PricingSection({
 
               <Link
                 href={`/contact?intent=pakket_${pkg.id}`}
+                aria-label={`Offerte aanvragen voor het ${pkg.name}-pakket`}
                 className={`mt-auto inline-flex items-center justify-center gap-2 font-sans font-medium px-5 py-3.5 rounded-sm transition-colors duration-200 text-sm ${
                   pkg.highlighted
                     ? "bg-brand text-white hover:bg-brand-hover"
@@ -271,18 +304,21 @@ export default function PricingSection({
                 }`}
               >
                 Offerte aanvragen
-                <ArrowRight size={16} />
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
-            </div>
+            </article>
           ))}
         </div>
 
         <p className="text-sm text-foreground-muted leading-relaxed mt-8 max-w-3xl">
-          Alle prijzen zijn exclusief btw, tenzij anders vermeld. U levert zelf
-          de teksten en foto's aan. Aanvullende werkzaamheden, zoals
-          tekstschrijven of uitgebreid tekstredigeren, bespreek ik vooraf met u.
-          De Enterprise-prijs is een vanafprijs; de uiteindelijke investering
-          hangt af van de gewenste functionaliteit en projectomvang.
+          Alle prijzen zijn exclusief btw, tenzij anders vermeld. Bij
+          Professional, Premium en Enterprise zijn de eerste drie maanden
+          hosting inbegrepen. Hosting na deze periode wordt vooraf met u
+          besproken. U levert zelf de teksten en foto's aan. Aanvullende
+          werkzaamheden, zoals tekstschrijven of uitgebreid tekstredigeren,
+          bespreek ik vooraf met u. De Enterprise-prijs is een vanafprijs; de
+          uiteindelijke investering hangt af van de gewenste functionaliteit
+          en projectomvang.
         </p>
       </div>
     </section>
