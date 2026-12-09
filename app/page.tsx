@@ -154,7 +154,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mb-10 max-w-2xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
-              Ik ontwikkel websites voor zzp'ers en mkb-bedrijven in uiteenlopende branches, waaronder zorg, kraamzorg, fysiotherapie, beauty, dienstverlening, schoonmaakbedrijven en autorijscholen.
+              Ik ontwikkel websites voor zzp'ers en mkb-bedrijven in uiteenlopende branches, waaronder zorg, kraamzorg, glasbewassing en autorijscholen. 
+              Daarnaast werk ik momenteel aan een project voor een kinderfysiotherapiepraktijk
             </p>
 
             <p className="mb-10 max-w-2xl font-sans text-base leading-relaxed text-foreground-muted">
