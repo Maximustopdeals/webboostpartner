@@ -1,5 +1,4 @@
-﻿
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -155,10 +154,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mb-10 max-w-2xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
-              Ik ontwerp en bouw professionele websites voor zzp'ers en
-              mkb-bedrijven in Rotterdam en omgeving. Daarbij kijk ik niet
-              alleen naar het ontwerp, maar ook naar gebruiksgemak, snelheid,
-              vindbaarheid en de doelen van uw onderneming.
+              Ik ontwikkel websites voor zzp'ers en mkb-bedrijven in uiteenlopende branches, waaronder zorg, kraamzorg, fysiotherapie, beauty, dienstverlening, schoonmaakbedrijven en autorijscholen.
             </p>
 
             <p className="mb-10 max-w-2xl font-sans text-base leading-relaxed text-foreground-muted">
