@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Cookie, X } from "lucide-react";
 
@@ -8,12 +8,94 @@ const STORAGE_KEY = "cookie-consent";
 const GTM_ID = "GTM-PSM987PS";
 
 type Consent = "all" | "functional";
+type ConsentSnapshot = "unknown" | "unset" | "all" | "functional" | "open";
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
+}
+
+/*
+ * Kleine externe store voor de cookiestatus.
+ * Hierdoor hoeft de component geen state synchronisch vanuit een effect
+ * bij te werken.
+ */
+let sessionConsent: Consent | null = null;
+let preferencesOpen = false;
+
+const listeners = new Set<() => void>();
+
+function notifyListeners() {
+  listeners.forEach((listener) => listener());
+}
+
+function getConsentSnapshot(): ConsentSnapshot {
+  if (preferencesOpen) {
+    return "open";
+  }
+
+  if (sessionConsent) {
+    return sessionConsent;
+  }
+
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+
+    if (stored === "all" || stored === "functional") {
+      return stored;
+    }
+
+    return "unset";
+  } catch {
+    return "unset";
+  }
+}
+
+function getServerConsentSnapshot(): ConsentSnapshot {
+  return "unknown";
+}
+
+function subscribeToConsent(listener: () => void) {
+  listeners.add(listener);
+
+  const handleOpenPreferences = () => {
+    preferencesOpen = true;
+    notifyListeners();
+  };
+
+  const handleStorageChange = (event: StorageEvent) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      sessionConsent = null;
+      preferencesOpen = false;
+      notifyListeners();
+    }
+  };
+
+  window.addEventListener(
+    "open-cookie-preferences",
+    handleOpenPreferences
+  );
+
+  window.addEventListener("storage", handleStorageChange);
+
+  return () => {
+    listeners.delete(listener);
+
+    window.removeEventListener(
+      "open-cookie-preferences",
+      handleOpenPreferences
+    );
+
+    window.removeEventListener("storage", handleStorageChange);
+  };
+}
+
+function publishConsent(consent: Consent) {
+  sessionConsent = consent;
+  preferencesOpen = false;
+  notifyListeners();
 }
 
 function initializeGoogleTagManager(consent: Consent) {
@@ -90,55 +172,32 @@ function updateAnalyticsConsent(consent: Consent) {
 }
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
-  const [initialized, setInitialized] = useState(false);
+  const snapshot = useSyncExternalStore(
+    subscribeToConsent,
+    getConsentSnapshot,
+    getServerConsentSnapshot
+  );
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-
-      if (stored === "all") {
-        updateAnalyticsConsent("all");
-      } else if (stored === "functional") {
-        updateAnalyticsConsent("functional");
-      }
-
-      setVisible(stored !== "all" && stored !== "functional");
-    } catch {
-      setVisible(true);
+    if (snapshot === "all") {
+      updateAnalyticsConsent("all");
+    } else if (snapshot === "functional") {
+      updateAnalyticsConsent("functional");
     }
-
-    setInitialized(true);
-  }, []);
-
-  useEffect(() => {
-    const handleOpenPreferences = () => {
-      setVisible(true);
-    };
-
-    window.addEventListener(
-      "open-cookie-preferences",
-      handleOpenPreferences
-    );
-
-    return () => {
-      window.removeEventListener(
-        "open-cookie-preferences",
-        handleOpenPreferences
-      );
-    };
-  }, []);
+  }, [snapshot]);
 
   const handleConsent = (consent: Consent) => {
     try {
-      localStorage.setItem(STORAGE_KEY, consent);
+      window.localStorage.setItem(STORAGE_KEY, consent);
     } catch {
       // De keuze wordt ook in de huidige sessie toegepast.
     }
 
-    updateAnalyticsConsent(consent);
-    setVisible(false);
+    publishConsent(consent);
   };
+
+  const initialized = snapshot !== "unknown";
+  const visible = snapshot === "unset" || snapshot === "open";
 
   if (!initialized || !visible) return null;
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
@@ -48,7 +48,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Hoe lang duurt een migratie van WordPress naar Next.js?",
-    a: "Een gemiddeld migratietraject duurt ongeveer 2 tot 4 weken. De werkelijke planning hangt af van het aantal pagina's, de hoeveelheid content, bestaande functionaliteiten en eventuele koppelingen. Ook is de planning afhankelijk van het tijdig aanleveren van benodigde informatie en materialen. Na de eerste beoordeling ontvangt u een duidelijke planning.",
+    a: "Een gemiddeld migratietraject duurt ongeveer 2 tot 4 weken. De werkelijke planning hangt af van het aantal pagina&apos;s, de hoeveelheid content, bestaande functionaliteiten en eventuele koppelingen. Ook is de planning afhankelijk van het tijdig aanleveren van benodigde informatie en materialen. Na de eerste beoordeling ontvangt u een duidelijke planning.",
   },
   {
     q: "Wat kost een WordPress naar Next.js migratie?",
@@ -169,7 +169,7 @@ export default function WordPressNaarNextjsPage() {
                 2 tot 4 weken
               </strong>
               . Ik verzorg de herbouw van uw website en besteed aandacht aan
-              bestaande pagina's, content, vindbaarheid en eventuele
+              bestaande pagina&apos;s, content, vindbaarheid en eventuele
               doorverwijzingen. Afspraken over toegang tot en overdracht van de
               broncode worden vooraf duidelijk vastgelegd.
             </p>
@@ -253,7 +253,7 @@ export default function WordPressNaarNextjsPage() {
                 <strong className="text-foreground font-semibold">
                   Updates steeds meer aandacht vragen
                 </strong>{" "}
-                WordPress, thema's en uitbreidingen moeten worden bijgewerkt.
+                WordPress, thema&apos;s en uitbreidingen moeten worden bijgewerkt.
                 Soms ontstaan daarbij conflicten of onverwachte problemen.
               </span>
             </li>
@@ -303,7 +303,7 @@ export default function WordPressNaarNextjsPage() {
                 <strong className="text-foreground font-semibold">
                   Controle over prestaties
                 </strong>{" "}
-                Pagina's, afbeeldingen en scripts kunnen gericht worden
+                Pagina&apos;s, afbeeldingen en scripts kunnen gericht worden
                 geoptimaliseerd. Zo ontstaat ruimte voor een snelle en prettige
                 gebruikerservaring.
               </span>
@@ -367,7 +367,7 @@ export default function WordPressNaarNextjsPage() {
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Een belangrijk aandachtspunt bij een WordPress-migratie is het
             zorgvuldig omgaan met uw bestaande vindbaarheid. Uw website heeft
-            mogelijk al waarde opgebouwd in Google. Bestaande pagina's, links
+            mogelijk al waarde opgebouwd in Google. Bestaande pagina&apos;s, links
             en teksten kunnen daaraan bijdragen. Daarom neem ik uw vindbaarheid
             vanaf het begin mee in het migratieplan.
           </p>
@@ -400,7 +400,7 @@ export default function WordPressNaarNextjsPage() {
             Relevante paginatitels, beschrijvingen, koppen en bestaande content
             worden binnen de afgesproken omvang meegenomen naar de nieuwe
             website. Ook controleer ik interne links en de instellingen die
-            bepalen welke pagina's Google mag opnemen in de zoekresultaten.
+            bepalen welke pagina&apos;s Google mag opnemen in de zoekresultaten.
             Nieuwe teksten schrijven of bestaande teksten uitgebreid
             herschrijven valt buiten de standaard migratie en kan afzonderlijk
             worden afgesproken.
@@ -411,7 +411,7 @@ export default function WordPressNaarNextjsPage() {
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
             Na de livegang controleer ik de nieuwe sitemap, de belangrijkste
-            pagina's en de instellingen voor zoekmachines. Ook dien ik de
+            pagina&apos;s en de instellingen voor zoekmachines. Ook dien ik de
             sitemap in bij Google Search Console en bekijk ik de beschikbare
             meldingen over indexering en eventuele fouten.
           </p>
@@ -488,7 +488,7 @@ export default function WordPressNaarNextjsPage() {
                     Onderhoud
                   </td>
                   <td className="p-4 sm:p-5">
-                    Updates van WordPress, thema's en uitbreidingen
+                    Updates van WordPress, thema&apos;s en uitbreidingen
                   </td>
                   <td className="p-4 sm:p-5">
                     Onderhoud van code, gebruikte software en hosting
@@ -499,7 +499,7 @@ export default function WordPressNaarNextjsPage() {
                     Uitbreiden
                   </td>
                   <td className="p-4 sm:p-5">
-                    Via thema's, uitbreidingen en maatwerk
+                    Via thema&apos;s, uitbreidingen en maatwerk
                   </td>
                   <td className="p-4 sm:p-5 text-brand font-semibold">
                     Flexibel maatwerk in de code
@@ -599,7 +599,7 @@ export default function WordPressNaarNextjsPage() {
             1. Analyse van uw huidige website
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Ik bekijk uw bestaande website, belangrijke pagina's, URL-structuur,
+            Ik bekijk uw bestaande website, belangrijke pagina&apos;s, URL-structuur,
             content, functionaliteiten en technische aandachtspunten. Op basis
             daarvan bepaal ik wat behouden moet blijven en welke onderdelen
             verbetering nodig hebben. U ontvangt vervolgens een duidelijk
@@ -610,7 +610,7 @@ export default function WordPressNaarNextjsPage() {
             2. Structuur en content bepalen
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            We bespreken welke pagina's, teksten, afbeeldingen en
+            We bespreken welke pagina&apos;s, teksten, afbeeldingen en
             functionaliteiten meegaan naar de nieuwe website. Ook bekijken we
             hoe u uw content wilt beheren. Dat kan bijvoorbeeld zonder
             contentbeheersysteem, met een afzonderlijk systeem of met WordPress
@@ -631,7 +631,7 @@ export default function WordPressNaarNextjsPage() {
             4. Testen, doorverwijzingen en livegang
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Voor de livegang controleer ik de belangrijkste pagina's,
+            Voor de livegang controleer ik de belangrijkste pagina&apos;s,
             functionaliteiten, paginatitels en verwijzingen. Waar nodig stel ik
             301-redirects in. Na de laatste controles verzorg ik de livegang en
             dien ik de nieuwe sitemap in bij Google Search Console.
@@ -641,7 +641,7 @@ export default function WordPressNaarNextjsPage() {
             5. Controle na de livegang
           </h3>
           <p className="text-foreground-muted leading-relaxed mb-6 text-lg">
-            Na de livegang controleer ik de belangrijkste pagina's, de
+            Na de livegang controleer ik de belangrijkste pagina&apos;s, de
             indexering en eventuele technische fouten. Zo kunnen problemen die
             bij de overstap naar voren komen tijdig worden gesignaleerd. De
             precieze omvang van deze nazorg wordt vooraf in de offerte
@@ -658,7 +658,7 @@ export default function WordPressNaarNextjsPage() {
             <strong className="text-foreground font-semibold">
               € 1.495 excl. btw
             </strong>
-            . De uiteindelijke prijs hangt af van het aantal pagina's, de
+            . De uiteindelijke prijs hangt af van het aantal pagina&apos;s, de
             bestaande functionaliteiten, de hoeveelheid content en de
             complexiteit van uw website.
           </p>

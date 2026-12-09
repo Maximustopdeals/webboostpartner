@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -58,7 +57,7 @@ const mobileSubmenuId = "mobile-website-submenu";
 const focusStyles =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2";
 
-export default function Navbar() {
+function NavbarContent({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileSubOpen, setMobileSubOpen] = useState(false);
@@ -67,8 +66,6 @@ export default function Navbar() {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const dropdownButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
-
-  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -102,12 +99,6 @@ export default function Navbar() {
       document.removeEventListener("pointerdown", handleClickOutside);
     };
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-    setDropdownOpen(false);
-    setMobileSubOpen(false);
-  }, [pathname]);
 
   const isActive = (href: string) => {
     if (href === "/") {
@@ -413,4 +404,10 @@ export default function Navbar() {
       </div>
     </header>
   );
+}
+
+export default function Navbar() {
+  const pathname = usePathname();
+
+  return <NavbarContent key={pathname} pathname={pathname} />;
 }

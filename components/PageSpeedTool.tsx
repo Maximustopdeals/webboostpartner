@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import { ArrowRight, Check, Loader2, AlertCircle } from "lucide-react";
@@ -76,7 +76,7 @@ export default function PageSpeedTool() {
         {/* Linkerkant: Overtuigende waarde */}
         <div className="lg:col-span-7">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-orange-accessible mb-3">
-            // Gratis Website Scan
+            Gratis Website Scan
           </p>
           <h2 className="font-heading font-black uppercase text-4xl sm:text-5xl tracking-tight leading-[0.95] text-black mb-6">
             Hoe snel is jouw website op mobiel?

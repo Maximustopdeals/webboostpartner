@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import FAQ from "@/components/FAQ";
@@ -47,7 +47,7 @@ interface FAQItem {
 const faqs: FAQItem[] = [
   {
     q: "Is Next.js beter voor SEO dan WordPress?",
-    a: "Niet automatisch. Met beide systemen kunt u goed vindbaar worden in Google. Next.js geeft veel controle over de technische opbouw, paginatitels, beschrijvingen en andere SEO-instellingen. WordPress biedt hiervoor eveneens goede mogelijkheden, bijvoorbeeld via SEO-plugins. Uiteindelijk zijn onder andere de kwaliteit van de teksten, de inhoud van uw pagina's, de techniek en de gebruikerservaring bepalend.",
+    a: "Niet automatisch. Met beide systemen kunt u goed vindbaar worden in Google. Next.js geeft veel controle over de technische opbouw, paginatitels, beschrijvingen en andere SEO-instellingen. WordPress biedt hiervoor eveneens goede mogelijkheden, bijvoorbeeld via SEO-plugins. Uiteindelijk zijn onder andere de kwaliteit van de teksten, de inhoud van uw pagina&apos;s, de techniek en de gebruikerservaring bepalend.",
   },
   {
     q: "Is Next.js sneller dan WordPress?",
@@ -59,11 +59,11 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Wat kost een overstap van WordPress naar Next.js?",
-    a: "Een WordPress-naar-Next.js-migratie start bij WebBoost Partner vanaf € 1.495 exclusief btw. De uiteindelijke investering hangt af van het aantal pagina's, de bestaande functionaliteiten, de gewenste vormgeving en de complexiteit van de website. Vooraf ontvangt u een duidelijke offerte met een vaste prijs.",
+    a: "Een WordPress-naar-Next.js-migratie start bij WebBoost Partner vanaf € 1.495 exclusief btw. De uiteindelijke investering hangt af van het aantal pagina&apos;s, de bestaande functionaliteiten, de gewenste vormgeving en de complexiteit van de website. Vooraf ontvangt u een duidelijke offerte met een vaste prijs.",
   },
   {
     q: "Verlies ik mijn Google-posities bij een overstap naar Next.js?",
-    a: "Een overstap hoeft niet tot verlies van bestaande Google-posities te leiden, maar vraagt om een zorgvuldige aanpak. Ik breng bestaande URL's, paginatitels, beschrijvingen en interne links in kaart. Wanneer URL's veranderen, stel ik passende 301-redirects in. Ook controleer ik de technische SEO na de migratie. Volledig behoud van posities kan echter nooit worden gegarandeerd.",
+    a: "Een overstap hoeft niet tot verlies van bestaande Google-posities te leiden, maar vraagt om een zorgvuldige aanpak. Ik breng bestaande URL&apos;s, paginatitels, beschrijvingen en interne links in kaart. Wanneer URL&apos;s veranderen, stel ik passende 301-redirects in. Ook controleer ik de technische SEO na de migratie. Volledig behoud van posities kan echter nooit worden gegarandeerd.",
   },
   {
     q: "Wanneer kan ik beter bij WordPress blijven?",
@@ -71,7 +71,7 @@ const faqs: FAQItem[] = [
   },
   {
     q: "Heb ik bij Next.js een CMS nodig?",
-    a: "Niet altijd. Als uw website voornamelijk uit vaste pagina's bestaat en wijzigingen via uw webbouwer verlopen, kan een afzonderlijk CMS overbodig zijn. Wanneer u regelmatig zelf teksten, afbeeldingen of artikelen wilt aanpassen, kan een gekoppeld CMS juist een praktische oplossing zijn.",
+    a: "Niet altijd. Als uw website voornamelijk uit vaste pagina&apos;s bestaat en wijzigingen via uw webbouwer verlopen, kan een afzonderlijk CMS overbodig zijn. Wanneer u regelmatig zelf teksten, afbeeldingen of artikelen wilt aanpassen, kan een gekoppeld CMS juist een praktische oplossing zijn.",
   },
 ];
 
@@ -84,11 +84,11 @@ const comparisonRows = [
   {
     criterion: "Vindbaarheid in Google",
     wordpress: "Veel mogelijkheden via instellingen en SEO-plugins.",
-    nextjs: "Veel controle over de technische SEO en de opbouw van pagina's.",
+    nextjs: "Veel controle over de technische SEO en de opbouw van pagina&apos;s.",
   },
   {
     criterion: "Onderhoud",
-    wordpress: "Regelmatige updates van WordPress, thema's en plugins.",
+    wordpress: "Regelmatige updates van WordPress, thema&apos;s en plugins.",
     nextjs: "Updates van gebruikte software, packages en technische onderdelen.",
   },
   {
@@ -108,7 +108,7 @@ const comparisonRows = [
   },
   {
     criterion: "Ontwerp",
-    wordpress: "Veel bestaande thema's en mogelijkheden voor maatwerk.",
+    wordpress: "Veel bestaande thema&apos;s en mogelijkheden voor maatwerk.",
     nextjs: "Een ontwerp dat volledig op maat kan worden opgebouwd.",
   },
   {
@@ -284,8 +284,8 @@ export default function NextjsVsWordpressPage() {
             <p className="mb-6 font-sans leading-relaxed text-foreground-muted">
               WordPress is een bekend systeem waarmee u zelf de inhoud van uw
               website kunt beheren. Dankzij de uitgebreide beheeromgeving,
-              thema's en plugins is het voor veel ondernemers een praktische
-              oplossing. U kunt bijvoorbeeld zelf pagina's aanpassen en
+              thema&apos;s en plugins is het voor veel ondernemers een praktische
+              oplossing. U kunt bijvoorbeeld zelf pagina&apos;s aanpassen en
               artikelen publiceren.
             </p>
 
@@ -296,7 +296,7 @@ export default function NextjsVsWordpressPage() {
               </li>
               <li className="flex items-start gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand" />
-                Veel beschikbare thema's en plugins
+                Veel beschikbare thema&apos;s en plugins
               </li>
               <li className="flex items-start gap-3">
                 <Check size={17} className="mt-0.5 shrink-0 text-brand" />
@@ -318,7 +318,7 @@ export default function NextjsVsWordpressPage() {
 
             <p className="relative mb-6 font-sans leading-relaxed text-gray-300">
               Met Next.js bouw ik websites die volledig op uw onderneming
-              kunnen worden afgestemd. Ik bepaal hoe de pagina's worden
+              kunnen worden afgestemd. Ik bepaal hoe de pagina&apos;s worden
               opgebouwd en welke onderdelen nodig zijn. Dat biedt veel
               vrijheid bij het ontwerp en geeft ruimte om de website later
               verder uit te breiden.
@@ -504,7 +504,7 @@ export default function NextjsVsWordpressPage() {
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Beide systemen kunnen een goede basis bieden voor vindbaarheid in
             Google. Geen van beide garandeert hogere posities. De kwaliteit
-            van de inhoud, de structuur van de pagina's en de technische
+            van de inhoud, de structuur van de pagina&apos;s en de technische
             inrichting spelen allemaal een rol.
           </p>
 
@@ -517,7 +517,7 @@ export default function NextjsVsWordpressPage() {
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Bij Next.js kan ik onder andere paginatitels, beschrijvingen,
-            canonical URL's, gestructureerde gegevens en interne links
+            canonical URL&apos;s, gestructureerde gegevens en interne links
             rechtstreeks in de website verwerken. Dat geeft veel controle
             over de technische basis voor zoekmachineoptimalisatie.
           </p>
@@ -549,7 +549,7 @@ export default function NextjsVsWordpressPage() {
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
             Een Next.js-website kan met minder externe plugins worden gebouwd.
-            Dat kan bepaalde risico's beperken. Het betekent echter niet dat
+            Dat kan bepaalde risico&apos;s beperken. Het betekent echter niet dat
             onderhoud overbodig wordt. Ook gebruikte software, afhankelijkheden,
             formulieren, koppelingen en hosting moeten goed worden bijgehouden.
           </p>
@@ -565,7 +565,7 @@ export default function NextjsVsWordpressPage() {
           </h2>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            De kosten zijn afhankelijk van het ontwerp, het aantal pagina's,
+            De kosten zijn afhankelijk van het ontwerp, het aantal pagina&apos;s,
             de gewenste mogelijkheden en de hoeveelheid maatwerk. Een
             eenvoudige WordPress-website kan voordelig worden opgezet met een
             bestaand thema. Bij een uitgebreider maatwerkproject kunnen de
@@ -696,7 +696,7 @@ export default function NextjsVsWordpressPage() {
             Wanneer bestaande pagina-adressen veranderen, zijn passende
             301-redirects nodig. Daarmee worden bezoekers en zoekmachines
             doorgestuurd naar de juiste nieuwe pagina. Ook moeten de nieuwe
-            pagina's technisch worden gecontroleerd. Zo wordt voorkomen dat
+            pagina&apos;s technisch worden gecontroleerd. Zo wordt voorkomen dat
             waardevolle onderdelen van de bestaande website onnodig verloren
             gaan.
           </p>
@@ -710,7 +710,7 @@ export default function NextjsVsWordpressPage() {
             >
               WordPress naar Next.js migratie
             </Link>{" "}
-            leest u hoe zo'n overstap wordt aangepakt.
+            leest u hoe zo&apos;n overstap wordt aangepakt.
           </p>
 
           <h2 className="mb-6 mt-12 font-serif text-3xl text-foreground sm:text-4xl">
@@ -718,7 +718,7 @@ export default function NextjsVsWordpressPage() {
           </h2>
 
           <p className="mb-6 text-lg leading-relaxed text-foreground-muted">
-            Voor zzp'ers en mkb-bedrijven hangt de beste keuze af van het doel
+            Voor zzp&apos;ers en mkb-bedrijven hangt de beste keuze af van het doel
             van de website en de manier waarop u ermee wilt werken. Heeft u
             vooral een overzichtelijke website nodig die u zelf beheert? Dan
             kan WordPress prima voldoen. Wilt u een website op maat met veel

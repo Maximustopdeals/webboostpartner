@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import {
@@ -34,6 +34,10 @@ interface FieldProps {
 interface FormStatus {
   status: "idle" | "loading" | "success" | "error";
   errorMsg: string;
+}
+
+interface ContactFormFieldsProps {
+  intent: string | null;
 }
 
 function Field({
@@ -82,7 +86,9 @@ const isOfferteIntent = (value: string | null): boolean =>
 const isAdviesIntent = (value: string | null): boolean =>
   value === "advies" || value === "gesprek" || value === "adviesgesprek";
 
-function trackSuccessfulLead(leadType: "contact" | "website_check"): void {
+function trackSuccessfulLead(
+  leadType: "contact" | "website_check"
+): void {
   if (typeof window === "undefined") return;
 
   try {
@@ -102,33 +108,37 @@ function trackSuccessfulLead(leadType: "contact" | "website_check"): void {
       lead_type: leadType,
     });
   } catch (error) {
-    console.error("GA4 conversiemeting kon niet worden uitgevoerd:", error);
+    console.error(
+      "GA4 conversiemeting kon niet worden uitgevoerd:",
+      error
+    );
   }
 }
 
 export default function ContactForm() {
   const searchParams = useSearchParams();
   const intent = searchParams.get("intent");
+
+  return <ContactFormFields key={intent ?? ""} intent={intent} />;
+}
+
+function ContactFormFields({ intent }: ContactFormFieldsProps) {
   const isWebsiteCheck = isAnalyseIntent(intent);
 
   const [analyseAanvraag, setAnalyseAanvraag] = useState(() =>
     isAnalyseIntent(intent)
   );
+
   const [offerteAanvraag, setOfferteAanvraag] = useState(() =>
     isOfferteIntent(intent)
   );
+
   const [adviesAanvraag, setAdviesAanvraag] = useState(() =>
     isAdviesIntent(intent)
   );
 
   const [status, setStatus] = useState<FormStatus["status"]>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-
-  useEffect(() => {
-    setAnalyseAanvraag(isAnalyseIntent(intent));
-    setOfferteAanvraag(isOfferteIntent(intent));
-    setAdviesAanvraag(isAdviesIntent(intent));
-  }, [intent]);
 
   const getTitle = (): string => {
     if (isWebsiteCheck) return "Vraag een gratis websitecheck aan";
@@ -181,8 +191,7 @@ export default function ContactForm() {
       const result = await response.json().catch(() => null);
 
       // Alleen een expliciete succesrespons wordt geaccepteerd.
-      // Een honeypotaanvraag is technisch afgehandeld, maar telt niet mee
-      // als echte lead of conversie.
+      // Een honeypotaanvraag telt niet mee als echte lead of conversie.
       const isSuccessfulResponse =
         response.ok && result?.success === true;
 
@@ -289,7 +298,10 @@ export default function ContactForm() {
       </div>
 
       {/* Contactgegevens */}
-      <section aria-labelledby="contactgegevens-heading" className="space-y-5">
+      <section
+        aria-labelledby="contactgegevens-heading"
+        className="space-y-5"
+      >
         <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
             <UserRound size={18} />
@@ -347,7 +359,10 @@ export default function ContactForm() {
       <div className="border-t border-border-subtle" />
 
       {/* Websitegegevens */}
-      <section aria-labelledby="website-heading" className="space-y-5">
+      <section
+        aria-labelledby="website-heading"
+        className="space-y-5"
+      >
         <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
             <Globe size={18} />
@@ -388,7 +403,10 @@ export default function ContactForm() {
           <div className="border-t border-border-subtle" />
 
           {/* Optionele toelichting */}
-          <section aria-labelledby="toelichting-heading" className="space-y-5">
+          <section
+            aria-labelledby="toelichting-heading"
+            className="space-y-5"
+          >
             <div className="flex items-center gap-3">
               <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
                 <MessageSquare size={18} />
@@ -430,7 +448,10 @@ export default function ContactForm() {
           <div className="border-t border-border-subtle" />
 
           {/* Aanvraag */}
-          <section aria-labelledby="aanvraag-heading" className="space-y-5">
+          <section
+            aria-labelledby="aanvraag-heading"
+            className="space-y-5"
+          >
             <div className="flex items-center gap-3">
               <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
                 <MessageSquare size={18} />

@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowRight,
@@ -16,14 +16,14 @@ import FAQ from "@/components/FAQ";
 export const metadata: Metadata = {
   title: "Webdesign Rotterdam | Persoonlijk & professioneel | WebBoost Partner",
   description:
-    "Op zoek naar professioneel webdesign in Rotterdam? Ik bouw snelle, gebruiksvriendelijke Next.js-websites voor zzp'ers en mkb. Persoonlijk contact en duidelijke prijzen.",
+    "Op zoek naar professioneel webdesign in Rotterdam? Ik bouw snelle, gebruiksvriendelijke Next.js-websites voor zzp&apos;ers en mkb. Persoonlijk contact en duidelijke prijzen.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Webdesign Rotterdam | WebBoost Partner",
     description:
-      "Professioneel webdesign voor zzp'ers en mkb in Rotterdam en omgeving. Persoonlijke begeleiding, doordachte techniek en duidelijke afspraken.",
+      "Professioneel webdesign voor zzp&apos;ers en mkb in Rotterdam en omgeving. Persoonlijke begeleiding, doordachte techniek en duidelijke afspraken.",
     url: "https://www.webboostpartner.nl/",
     type: "website",
   },
@@ -78,7 +78,7 @@ const structuredData = {
       url: "https://www.webboostpartner.nl/",
       priceRange: "€€",
       description:
-        "Persoonlijk webdesign en Next.js-websiteontwikkeling voor zzp'ers en mkb-bedrijven in Rotterdam en omgeving.",
+        "Persoonlijk webdesign en Next.js-websiteontwikkeling voor zzp&apos;ers en mkb-bedrijven in Rotterdam en omgeving.",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Rotterdam",
@@ -154,7 +154,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mb-10 max-w-2xl font-sans text-lg leading-relaxed text-foreground-muted sm:text-xl">
-              Ik ontwikkel websites voor zzp'ers en mkb-bedrijven in uiteenlopende branches, waaronder zorg, kraamzorg, glasbewassing en autorijscholen. 
+              Ik ontwikkel websites voor zzp&apos;ers en mkb-bedrijven in uiteenlopende branches, waaronder zorg, kraamzorg, glasbewassing en autorijscholen.
               Daarnaast werk ik momenteel aan een project voor een kinderfysiotherapiepraktijk
             </p>
 

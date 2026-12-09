@@ -87,7 +87,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* CONTACT */}
+        {/* CONTACT EN BEDRIJFSGEGEVENS */}
         <div>
           <h2 className="mb-5 font-sans text-xs font-bold uppercase tracking-[0.16em] text-brand-accessible">
             Contact
@@ -101,12 +101,23 @@ export default function Footer() {
                 aria-hidden="true"
               />
 
-              <span>
-                Rotterdam, Nederland
-                <span className="mt-1 block text-xs text-foreground-muted">
-                  Werkzaam in de regio Rijnmond
+              <div>
+                <span className="block font-semibold text-foreground">
+                  WebBoost Partner
                 </span>
-              </span>
+
+                <address className="mt-1 not-italic leading-6">
+                  Neeltje Griffijnstraat 12
+                  <br />
+                  3065 KD Rotterdam
+                  <br />
+                  Nederland
+                </address>
+
+                <span className="mt-2 block text-xs text-foreground-muted">
+                  Werkzaam in Rotterdam en de regio Rijnmond
+                </span>
+              </div>
             </li>
 
             <li className="flex items-center gap-3">

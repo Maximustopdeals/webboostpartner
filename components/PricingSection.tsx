@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -314,7 +314,7 @@ export default function PricingSection({
           Alle prijzen zijn exclusief btw, tenzij anders vermeld. Bij
           Professional, Premium en Enterprise zijn de eerste drie maanden
           hosting inbegrepen. Hosting na deze periode wordt vooraf met u
-          besproken. U levert zelf de teksten en foto's aan. Aanvullende
+          besproken. U levert zelf de teksten en foto&apos;s aan. Aanvullende
           werkzaamheden, zoals tekstschrijven of uitgebreid tekstredigeren,
           bespreek ik vooraf met u. De Enterprise-prijs is een vanafprijs; de
           uiteindelijke investering hangt af van de gewenste functionaliteit

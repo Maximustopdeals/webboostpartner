@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -97,7 +97,7 @@ export default function PortfolioSection() {
         {/* HEADER */}
         <div className="mb-12 max-w-5xl">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-orange-accessible mb-3">
-            // Bewezen Resultaten
+            Bewezen Resultaten
           </p>
           <h2 className="font-heading font-black uppercase text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[0.95] mb-4 text-[#1a1a1a]">
             Websites die voor je werken.
