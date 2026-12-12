@@ -1,4 +1,3 @@
-
 import { MapPin, Sparkles } from "lucide-react";
 import CTASection from "@/components/CTASection";
 import ProjectCard from "@/components/ProjectCard";
@@ -6,39 +5,6 @@ import { projects } from "@/data/projects";
 import Link from "next/link";
 import type { Metadata } from "next";
 import FAQ from "@/components/FAQ";
-
-function NextjsLogoCard() {
-  return (
-    <div className="relative z-10 flex min-h-[300px] items-center justify-center rounded-t-sm bg-foreground p-8">
-      <svg
-        viewBox="0 0 180 180"
-        className="h-48 w-48"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-label="Next.js-logo"
-        role="img"
-      >
-        <mask id="m" maskUnits="userSpaceOnUse">
-          <circle cx="90" cy="90" r="90" fill="white" />
-        </mask>
-        <g mask="url(#m)">
-          <circle cx="90" cy="90" r="90" fill="black" />
-          <path
-            d="M149.5 157.5L69.5 60H60v60h8.5V72.5l72.5 93.5c3-1.8 5.8-3.9 8.5-6.3z"
-            fill="white"
-          />
-          <path d="M146 60h-8v60h8V60z" fill="white" />
-        </g>
-      </svg>
-
-      <div className="absolute bottom-6 left-0 right-0 text-center">
-        <p className="mb-1 font-sans text-xs text-white/60">
-          Gebouwd met
-        </p>
-        <p className="font-serif text-xl text-white">Next.js</p>
-      </div>
-    </div>
-  );
-}
 
 export const metadata: Metadata = {
   title: "Over mij | Ron, webbouwer in Rotterdam | WebBoost Partner",
@@ -60,12 +26,21 @@ export const metadata: Metadata = {
     siteName: "WebBoost Partner",
     locale: "nl_NL",
     type: "profile",
+    images: [
+      {
+        url: "/images/Ron van Webboostpartner.jpg", // Aangepast naar de nieuwe foto
+        width: 800,
+        height: 600,
+        alt: "Ron van WebBoost Partner",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Over mij | Ron, webbouwer bij WebBoost Partner",
     description:
       "Persoonlijk contact en professionele websites op maat voor ondernemers in Rotterdam en omgeving.",
+    images: ["/images/Ron van Webboostpartner.jpg"], // Aangepast naar de nieuwe foto
   },
 };
 
@@ -124,7 +99,7 @@ export default function OverMijPage() {
                   "@id": "https://www.webboostpartner.nl/#organization",
                 },
                 url: "https://www.webboostpartner.nl/over-mij",
-                image: "https://www.webboostpartner.nl/og.jpg",
+                image: "https://www.webboostpartner.nl/images/Ron%20van%20Webboostpartner.jpg", // Aangepast
                 description:
                   "Ron is oprichter van WebBoost Partner en helpt zzp'ers en mkb-bedrijven met professionele websites op maat in Rotterdam en omgeving.",
                 knowsAbout: [
@@ -140,9 +115,7 @@ export default function OverMijPage() {
                   addressLocality: "Rotterdam",
                   addressCountry: "NL",
                 },
-                sameAs: [
-                  "https://www.linkedin.com/in/ron-webboostpartner",
-                ],
+                // sameAs is verwijderd omdat er geen social media is
               },
               {
                 "@type": "FAQPage",
@@ -208,7 +181,15 @@ export default function OverMijPage() {
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-sm lg:ml-auto">
               <div className="relative z-10 overflow-hidden rounded-sm border border-border-subtle bg-background shadow-soft">
-                <NextjsLogoCard />
+                
+                {/* VERVANGEN: NextjsLogoCard door de profielfoto */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-gray-100">
+                  <img
+                    src="/images/Ron van Webboostpartner.jpg"
+                    alt="Ron, oprichter van WebBoost Partner"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
 
                 <div className="bg-background p-6">
                   <p className="mb-1 font-serif text-xl text-foreground">
