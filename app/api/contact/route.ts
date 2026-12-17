@@ -87,6 +87,76 @@ function isValidWebsiteUrl(value: string): boolean {
   }
 }
 
+function getConfirmationHtml(
+  naam: string,
+  isWebsiteCheck: boolean
+): string {
+  const safeName = escapeHtml(naam);
+
+  const message = isWebsiteCheck
+    ? "Ik bekijk uw website persoonlijk en stuur u binnen 1 tot 2 werkdagen mijn bevindingen."
+    : "Ik lees uw bericht persoonlijk en neem binnen 1 tot 2 werkdagen contact met u op.";
+
+  return `
+    <!DOCTYPE html>
+    <html lang="nl">
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bevestiging van uw bericht</title>
+      </head>
+
+      <body style="margin:0;padding:32px 16px;background-color:#f7f5f0;font-family:Arial,Helvetica,sans-serif;color:#242b28;">
+        <div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5ded3;">
+
+          <div style="padding:28px 32px;background:#173f35;color:#ffffff;">
+            <p style="margin:0 0 8px;color:#d8e8e3;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">
+              WebBoost Partner
+            </p>
+
+            <h1 style="margin:0;font-size:24px;font-weight:600;">
+              Bedankt voor uw bericht
+            </h1>
+          </div>
+
+          <div style="padding:32px;">
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.7;">
+              Beste ${safeName},
+            </p>
+
+            <p style="margin:0 0 18px;font-size:15px;line-height:1.7;">
+              Bedankt dat u contact heeft opgenomen met WebBoost Partner.
+              Uw bericht is goed ontvangen.
+            </p>
+
+            <p style="margin:0 0 24px;font-size:15px;line-height:1.7;">
+              ${message}
+            </p>
+
+            <div style="height:1px;background:#e5ded3;margin:24px 0;"></div>
+
+            <p style="margin:0;font-size:14px;line-height:1.7;color:#626d68;">
+              Heeft u in de tussentijd nog iets toe te voegen? U kunt
+              eenvoudig reageren op deze e-mail.
+            </p>
+          </div>
+
+          <div style="padding:20px 32px;background:#f7f5f0;border-top:1px solid #e5ded3;">
+            <p style="margin:0;color:#626d68;font-size:12px;line-height:1.6;">
+              Met vriendelijke groet,<br>
+              Ron · WebBoost Partner<br>
+              <a href="https://www.webboostpartner.nl" style="color:#173f35;text-decoration:none;">
+                www.webboostpartner.nl
+              </a>
+            </p>
+          </div>
+
+        </div>
+      </body>
+    </html>
+  `;
+}
+
 export async function POST(req: Request) {
   try {
     // Rate limiting via Upstash Redis
@@ -197,20 +267,32 @@ export async function POST(req: Request) {
       );
     }
 
-    // Websitecheck ook aan de serverzijde controleren.
-    if (isWebsiteCheckIntent(ctaBron)) {
-      if (!websiteUrl || !isValidWebsiteUrl(websiteUrl)) {
-        return NextResponse.json(
-          {
-            error:
-              "Vul een geldig websiteadres in dat begint met https:// of http://.",
-          },
-          { status: 400 }
-        );
-      }
+    // Websiteadres controleren wanneer een websitecheck is aangevraagd.
+    const isWebsiteCheck =
+      analyse === "Ja" || isWebsiteCheckIntent(ctaBron);
+
+    if (isWebsiteCheck && !websiteUrl) {
+      return NextResponse.json(
+        {
+          error:
+            "Vul het websiteadres in dat u wilt laten controleren.",
+        },
+        { status: 400 }
+      );
     }
 
-    // HTML-e-mail opbouwen
+    // Een ingevuld websiteadres altijd op geldigheid controleren.
+    if (websiteUrl && !isValidWebsiteUrl(websiteUrl)) {
+      return NextResponse.json(
+        {
+          error:
+            "Vul een geldig websiteadres in dat begint met https:// of http://.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // HTML-e-mail voor de websitebeheerder opbouwen
     const html = `
       <!DOCTYPE html>
       <html lang="nl">
@@ -220,11 +302,11 @@ export async function POST(req: Request) {
           <title>Nieuwe aanvraag WebBoost Partner</title>
         </head>
 
-        <body style="margin:0;padding:32px 16px;background-color:#f7f5f1;font-family:Arial,Helvetica,sans-serif;color:#252525;">
-          <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e8e4de;">
+        <body style="margin:0;padding:32px 16px;background-color:#f7f5f0;font-family:Arial,Helvetica,sans-serif;color:#242b28;">
+          <div style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e5ded3;">
 
-            <div style="padding:28px 32px;background:#252525;color:#ffffff;">
-              <p style="margin:0 0 8px;color:#d6a06b;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">
+            <div style="padding:28px 32px;background:#173f35;color:#ffffff;">
+              <p style="margin:0 0 8px;color:#d8e8e3;font-size:11px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;">
                 WebBoost Partner
               </p>
 
@@ -239,92 +321,92 @@ export async function POST(req: Request) {
                 Er is een nieuw bericht ontvangen via het contactformulier van WebBoost Partner.
               </p>
 
-              <h2 style="margin:0 0 16px;font-size:17px;color:#252525;">
+              <h2 style="margin:0 0 16px;font-size:17px;color:#242b28;">
                 Contactgegevens
               </h2>
 
               <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
                 <tr>
-                  <td style="padding:9px 0;width:145px;color:#777;">Naam</td>
+                  <td style="padding:9px 0;width:145px;color:#626d68;">Naam</td>
                   <td style="padding:9px 0;font-weight:600;">${formatValue(naam)}</td>
                 </tr>
 
                 <tr>
-                  <td style="padding:9px 0;color:#777;">Bedrijf</td>
+                  <td style="padding:9px 0;color:#626d68;">Bedrijf</td>
                   <td style="padding:9px 0;">${formatValue(bedrijf)}</td>
                 </tr>
 
                 <tr>
-                  <td style="padding:9px 0;color:#777;">E-mailadres</td>
+                  <td style="padding:9px 0;color:#626d68;">E-mailadres</td>
                   <td style="padding:9px 0;">
-                    <a href="mailto:${escapeHtml(email)}" style="color:#a45c32;">
+                    <a href="mailto:${escapeHtml(email)}" style="color:#173f35;">
                       ${escapeHtml(email)}
                     </a>
                   </td>
                 </tr>
 
                 <tr>
-                  <td style="padding:9px 0;color:#777;">Telefoon</td>
+                  <td style="padding:9px 0;color:#626d68;">Telefoon</td>
                   <td style="padding:9px 0;">${formatValue(telefoon)}</td>
                 </tr>
 
                 <tr>
-                  <td style="padding:9px 0;color:#777;">Website</td>
+                  <td style="padding:9px 0;color:#626d68;">Website</td>
                   <td style="padding:9px 0;">${formatValue(websiteUrl)}</td>
                 </tr>
               </table>
 
-              <div style="height:1px;background:#e8e4de;margin:26px 0;"></div>
+              <div style="height:1px;background:#e5ded3;margin:26px 0;"></div>
 
-              <h2 style="margin:0 0 12px;font-size:17px;color:#252525;">
+              <h2 style="margin:0 0 12px;font-size:17px;color:#242b28;">
                 Bericht
               </h2>
 
-              <div style="padding:18px;background:#f7f5f1;font-size:14px;line-height:1.7;overflow-wrap:anywhere;">
+              <div style="padding:18px;background:#f7f5f0;font-size:14px;line-height:1.7;overflow-wrap:anywhere;">
                 ${formatMessage(bericht)}
               </div>
 
-              <div style="height:1px;background:#e8e4de;margin:26px 0;"></div>
+              <div style="height:1px;background:#e5ded3;margin:26px 0;"></div>
 
-              <h2 style="margin:0 0 14px;font-size:17px;color:#252525;">
-                Gewenste startmethode
+              <h2 style="margin:0 0 14px;font-size:17px;color:#242b28;">
+                Gewenste vervolgstap
               </h2>
 
               <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
                 <tr>
-                  <td style="padding:7px 0;color:#777;">Gratis website-analyse</td>
+                  <td style="padding:7px 0;color:#626d68;">Gratis websitecheck</td>
                   <td style="padding:7px 0;font-weight:600;">${analyse}</td>
                 </tr>
 
                 <tr>
-                  <td style="padding:7px 0;color:#777;">Voorstel op maat</td>
+                  <td style="padding:7px 0;color:#626d68;">Voorstel op maat</td>
                   <td style="padding:7px 0;font-weight:600;">${offerte}</td>
                 </tr>
 
                 <tr>
-                  <td style="padding:7px 0;color:#777;">Adviesgesprek</td>
+                  <td style="padding:7px 0;color:#626d68;">Adviesgesprek</td>
                   <td style="padding:7px 0;font-weight:600;">${advies}</td>
                 </tr>
               </table>
 
-              <div style="height:1px;background:#e8e4de;margin:26px 0;"></div>
+              <div style="height:1px;background:#e5ded3;margin:26px 0;"></div>
 
               <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;">
                 <tr>
-                  <td style="padding:7px 0;width:145px;color:#777;">Gevonden via</td>
+                  <td style="padding:7px 0;width:145px;color:#626d68;">Gevonden via</td>
                   <td style="padding:7px 0;">${formatValue(bron)}</td>
                 </tr>
 
                 <tr>
-                  <td style="padding:7px 0;color:#777;">CTA-bron</td>
+                  <td style="padding:7px 0;color:#626d68;">CTA-bron</td>
                   <td style="padding:7px 0;">${formatValue(ctaBron)}</td>
                 </tr>
               </table>
 
             </div>
 
-            <div style="padding:20px 32px;background:#f7f5f1;border-top:1px solid #e8e4de;">
-              <p style="margin:0;color:#777;font-size:12px;line-height:1.6;">
+            <div style="padding:20px 32px;background:#f7f5f0;border-top:1px solid #e5ded3;">
+              <p style="margin:0;color:#626d68;font-size:12px;line-height:1.6;">
                 Dit bericht is automatisch verzonden via het contactformulier van webboostpartner.nl.
               </p>
             </div>
@@ -334,7 +416,7 @@ export async function POST(req: Request) {
       </html>
     `;
 
-    // Platte tekstversie voor e-mailclients
+    // Platte tekstversie voor de websitebeheerder
     const plainText = `
 Nieuwe aanvraag via WebBoost Partner
 
@@ -348,8 +430,8 @@ Website: ${websiteUrl || "Niet opgegeven"}
 BERICHT
 ${bericht}
 
-GEWENSTE STARTMETHODE
-Gratis website-analyse: ${analyse}
+GEWENSTE VERVOLGSTAP
+Gratis websitecheck: ${analyse}
 Voorstel op maat: ${offerte}
 Adviesgesprek: ${advies}
 
@@ -358,10 +440,10 @@ Gevonden via: ${bron || "Niet opgegeven"}
 CTA-bron: ${ctaBron || "Geen"}
     `.trim();
 
-    // E-mail verzenden via Resend
+    // Eerst de aanvraag naar WebBoost Partner verzenden.
     const safeName = naam.replace(/[\r\n]+/g, " ");
 
-    const { error } = await resend.emails.send({
+    const { error: adminError } = await resend.emails.send({
       from: "WebBoost Partner <info@webboostpartner.nl>",
       to: ["info@webboostpartner.nl"],
       replyTo: email,
@@ -373,8 +455,8 @@ CTA-bron: ${ctaBron || "Geen"}
       },
     });
 
-    if (error) {
-      console.error("Resend Error:", error);
+    if (adminError) {
+      console.error("Resend admin e-mail error:", adminError);
 
       return NextResponse.json(
         {
@@ -385,7 +467,63 @@ CTA-bron: ${ctaBron || "Geen"}
       );
     }
 
-    return NextResponse.json({ success: true });
+    // Daarna een ontvangstbevestiging naar de aanvrager proberen te sturen.
+    // Een fout hierbij maakt de al ontvangen aanvraag niet ongedaan.
+    let confirmationSent = false;
+
+    try {
+      const confirmationText = `
+Beste ${naam},
+
+Bedankt dat u contact heeft opgenomen met WebBoost Partner.
+Uw bericht is goed ontvangen.
+
+${
+  isWebsiteCheck
+    ? "Ik bekijk uw website persoonlijk en stuur u binnen 1 tot 2 werkdagen mijn bevindingen."
+    : "Ik lees uw bericht persoonlijk en neem binnen 1 tot 2 werkdagen contact met u op."
+}
+
+Heeft u in de tussentijd nog iets toe te voegen? U kunt eenvoudig reageren op deze e-mail.
+
+Met vriendelijke groet,
+
+Ron
+WebBoost Partner
+https://www.webboostpartner.nl
+      `.trim();
+
+      const { error: confirmationError } = await resend.emails.send({
+        from: "WebBoost Partner <info@webboostpartner.nl>",
+        to: [email],
+        replyTo: "info@webboostpartner.nl",
+        subject: "Bevestiging van uw bericht | WebBoost Partner",
+        html: getConfirmationHtml(naam, isWebsiteCheck),
+        text: confirmationText,
+        headers: {
+          "Idempotency-Key": randomUUID(),
+        },
+      });
+
+      if (confirmationError) {
+        console.error(
+          "Resend ontvangstbevestiging error:",
+          confirmationError
+        );
+      } else {
+        confirmationSent = true;
+      }
+    } catch (confirmationError) {
+      console.error(
+        "Verzenden ontvangstbevestiging mislukt:",
+        confirmationError
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      confirmationSent,
+    });
   } catch (error) {
     console.error("Contact API Error:", error);
 

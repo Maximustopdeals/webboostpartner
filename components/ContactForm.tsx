@@ -4,13 +4,13 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import type { FormEvent } from "react";
 import {
-  Send,
-  CheckCircle2,
   AlertCircle,
-  Loader2,
-  UserRound,
+  CheckCircle2,
   Globe,
+  Loader2,
   MessageSquare,
+  Send,
+  UserRound,
 } from "lucide-react";
 
 const CONSENT_STORAGE_KEY = "cookie-consent";
@@ -29,16 +29,14 @@ interface FieldProps {
   testid: string;
   placeholder?: string;
   autoComplete?: string;
-}
-
-interface FormStatus {
-  status: "idle" | "loading" | "success" | "error";
-  errorMsg: string;
+  helperText?: string;
 }
 
 interface ContactFormFieldsProps {
   intent: string | null;
 }
+
+type FormStatus = "idle" | "loading" | "success" | "error";
 
 function Field({
   label,
@@ -48,6 +46,7 @@ function Field({
   testid,
   placeholder,
   autoComplete,
+  helperText,
 }: FieldProps) {
   return (
     <div>
@@ -69,6 +68,12 @@ function Field({
         data-testid={testid}
         className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
       />
+
+      {helperText && (
+        <p className="mt-2 font-sans text-xs leading-relaxed text-foreground-muted">
+          {helperText}
+        </p>
+      )}
     </div>
   );
 }
@@ -92,17 +97,14 @@ function trackSuccessfulLead(
   if (typeof window === "undefined") return;
 
   try {
-    // Alleen meten wanneer analytische cookies zijn geaccepteerd.
     if (localStorage.getItem(CONSENT_STORAGE_KEY) !== "all") {
       return;
     }
 
-    // GTM moet door de cookiebanner zijn geïnitialiseerd.
     if (!Array.isArray(window.dataLayer)) {
       return;
     }
 
-    // Geen persoonsgegevens meesturen.
     window.dataLayer.push({
       event: "generate_lead",
       lead_type: leadType,
@@ -137,8 +139,13 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
     isAdviesIntent(intent)
   );
 
-  const [status, setStatus] = useState<FormStatus["status"]>("idle");
+  const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [confirmationSent, setConfirmationSent] = useState<boolean | null>(
+    null
+  );
+
+  const websiteCheckSelected = isWebsiteCheck || analyseAanvraag;
 
   const getTitle = (): string => {
     if (isWebsiteCheck) return "Vraag een gratis websitecheck aan";
@@ -159,13 +166,6 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
     const data = new FormData(form);
 
     if (isWebsiteCheck) {
-      const toelichting = String(data.get("toelichting") || "").trim();
-
-      data.set(
-        "bericht",
-        toelichting || "Aanvraag voor een gratis websitecheck."
-      );
-
       data.set("intentie_analyse", "JA");
       data.set("intentie_offerte", "NEE");
       data.set("intentie_advies", "NEE");
@@ -190,8 +190,6 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
 
       const result = await response.json().catch(() => null);
 
-      // Alleen een expliciete succesrespons wordt geaccepteerd.
-      // Een honeypotaanvraag telt niet mee als echte lead of conversie.
       const isSuccessfulResponse =
         response.ok && result?.success === true;
 
@@ -204,12 +202,19 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
         return;
       }
 
-      // Alleen echte, succesvol verwerkte aanvragen meten.
       if (result?.spam !== true) {
         trackSuccessfulLead(
-          isWebsiteCheck ? "website_check" : "contact"
+          isWebsiteCheck || analyseAanvraag
+            ? "website_check"
+            : "contact"
         );
       }
+
+      setConfirmationSent(
+        result?.spam === true
+          ? null
+          : result?.confirmationSent === true
+      );
 
       setStatus("success");
       form.reset();
@@ -228,26 +233,42 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
   if (status === "success") {
     return (
       <div
-        className="rounded-sm border border-border-subtle bg-background-secondary p-8 shadow-soft sm:p-12"
+        className="rounded-sm border border-border-subtle bg-background p-8 shadow-soft sm:p-12"
         data-testid="contact-form-success"
         role="status"
         aria-live="polite"
       >
         <CheckCircle2
-          size={48}
+          size={44}
           className="mb-6 text-brand"
           strokeWidth={1.5}
         />
 
         <h2 className="mb-4 font-serif text-3xl text-foreground">
-          Bedankt voor uw aanvraag!
+          Bedankt voor uw bericht.
         </h2>
 
         <p className="max-w-prose font-sans text-base leading-relaxed text-foreground-muted">
-          {isWebsiteCheck
-            ? "Uw aanvraag voor de gratis websitecheck is goed ontvangen. Ik bekijk uw website persoonlijk en stuur u doorgaans binnen één tot twee werkdagen mijn bevindingen."
-            : "Uw bericht is goed ontvangen. Ik neem persoonlijk contact met u op, doorgaans binnen één tot twee werkdagen. U hoort rechtstreeks van mij."}
+          {confirmationSent === true
+            ? "Uw aanvraag is goed ontvangen. U ontvangt een bevestiging per e-mail. Ik lees uw bericht persoonlijk en reageer binnen 1 tot 2 werkdagen."
+            : confirmationSent === false
+              ? "Uw aanvraag is goed ontvangen. De automatische bevestigingsmail kon helaas niet worden verzonden. Ik lees uw bericht persoonlijk en reageer binnen 1 tot 2 werkdagen."
+              : "Uw bericht is goed ontvangen. Ik lees uw aanvraag persoonlijk en reageer binnen 1 tot 2 werkdagen."}
         </p>
+
+        {confirmationSent === false && (
+          <p className="mt-4 font-sans text-sm leading-relaxed text-foreground-muted">
+            Wilt u zeker weten dat u mij kunt bereiken? U kunt ook mailen
+            naar{" "}
+            <a
+              href="mailto:info@webboostpartner.nl"
+              className="font-medium text-brand underline underline-offset-4 hover:text-brand-hover"
+            >
+              info@webboostpartner.nl
+            </a>
+            .
+          </p>
+        )}
       </div>
     );
   }
@@ -255,7 +276,7 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-8 rounded-sm border border-border-subtle bg-background p-6 shadow-soft sm:p-10"
+      className="space-y-8 rounded-sm border border-border-subtle bg-background p-6 shadow-soft sm:p-9 lg:p-10"
       data-testid="contact-form"
     >
       {/* Verborgen spamcontrole (honeypot) */}
@@ -263,9 +284,7 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
         aria-hidden="true"
         className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
       >
-        <label htmlFor="company_website">
-          Laat dit veld leeg
-        </label>
+        <label htmlFor="company_website">Laat dit veld leeg</label>
 
         <input
           id="company_website"
@@ -276,19 +295,19 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
         />
       </div>
 
-      <div className="mb-2 border-b border-border-subtle pb-6">
-        <p className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-brand">
+      <div className="border-b border-border-subtle pb-7">
+        <p className="mb-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-brand">
           Persoonlijk contact
         </p>
 
-        <h2 className="mb-3 font-serif text-3xl text-foreground">
+        <h2 className="font-serif text-3xl leading-tight text-foreground sm:text-4xl">
           {getTitle()}
         </h2>
 
-        <p className="font-sans text-sm leading-relaxed text-foreground-muted">
+        <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-foreground-muted sm:text-base">
           {isWebsiteCheck
-            ? "Laat uw gegevens achter. Ik bekijk uw website persoonlijk op snelheid, techniek en vindbaarheid. U ontvangt mijn bevindingen rechtstreeks per e-mail."
-            : "Vertel kort waar u naar op zoek bent. Ik bekijk uw aanvraag persoonlijk en reageer doorgaans binnen één tot twee werkdagen. Vrijblijvend en zonder verplichtingen."}
+            ? "Ik bekijk uw website persoonlijk en geef u inzicht in mogelijke verbeteringen op het gebied van snelheid, techniek en vindbaarheid. U ontvangt mijn reactie binnen 1 tot 2 werkdagen."
+            : "Vertel kort waar u naar op zoek bent. Ik lees uw bericht persoonlijk en reageer binnen 1 tot 2 werkdagen. Vrijblijvend en zonder verplichtingen."}
         </p>
 
         <p className="mt-4 font-sans text-xs text-foreground-muted">
@@ -304,7 +323,7 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
       >
         <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
-            <UserRound size={18} />
+            <UserRound size={17} />
           </div>
 
           <h3
@@ -343,16 +362,14 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
             autoComplete="email"
           />
 
-          {!isWebsiteCheck && (
-            <Field
-              label="Telefoonnummer"
-              name="telefoon"
-              type="tel"
-              testid="field-telefoon"
-              placeholder="06 12345678"
-              autoComplete="tel"
-            />
-          )}
+          <Field
+            label="Telefoonnummer"
+            name="telefoon"
+            type="tel"
+            testid="field-telefoon"
+            placeholder="06 12345678"
+            autoComplete="tel"
+          />
         </div>
       </section>
 
@@ -365,7 +382,7 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
       >
         <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
-            <Globe size={18} />
+            <Globe size={17} />
           </div>
 
           <div>
@@ -377,7 +394,7 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
             </h3>
 
             <p className="mt-1 font-sans text-xs text-foreground-muted">
-              {isWebsiteCheck
+              {websiteCheckSelected
                 ? "Vul het adres in van de website die u wilt laten controleren."
                 : "Alleen invullen als u al een website heeft."}
             </p>
@@ -387,112 +404,70 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
         <Field
           label="Websiteadres"
           name="website_url"
-          type={isWebsiteCheck ? "url" : "text"}
-          required={isWebsiteCheck}
+          type="url"
+          required={websiteCheckSelected}
           testid="field-website"
-          placeholder={
-            isWebsiteCheck
-              ? "https://www.uwbedrijf.nl"
-              : "www.uwbedrijf.nl"
+          placeholder="https://www.uwbedrijf.nl"
+          helperText={
+            websiteCheckSelected
+              ? "Voor een websitecheck is een volledig websiteadres nodig, inclusief https://."
+              : undefined
           }
         />
       </section>
 
-      {isWebsiteCheck ? (
+      <div className="border-t border-border-subtle" />
+
+      {/* Bericht */}
+      <section
+        aria-labelledby="bericht-heading"
+        className="space-y-5"
+      >
+        <div className="flex items-center gap-3">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
+            <MessageSquare size={17} />
+          </div>
+
+          <h3
+            id="bericht-heading"
+            className="font-serif text-xl text-foreground"
+          >
+            Waarmee kan ik u helpen?
+          </h3>
+        </div>
+
+        <div>
+          <label
+            htmlFor="bericht"
+            className="mb-2 block font-sans text-sm font-medium text-foreground"
+          >
+            Uw bericht <span className="text-brand">*</span>
+          </label>
+
+          <textarea
+            id="bericht"
+            name="bericht"
+            required
+            minLength={10}
+            maxLength={5000}
+            rows={5}
+            placeholder="Een paar zinnen zijn genoeg. Vertel bijvoorbeeld wat uw bedrijf doet, wat u wilt verbeteren of welke website u voor ogen heeft."
+            className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
+            data-testid="field-bericht"
+          />
+
+          <p className="mt-2 font-sans text-xs leading-relaxed text-foreground-muted">
+            Een korte toelichting is voldoende om uw aanvraag goed te kunnen
+            beoordelen.
+          </p>
+        </div>
+      </section>
+
+      {/* Gewenste vervolgstap */}
+      {!isWebsiteCheck && (
         <>
           <div className="border-t border-border-subtle" />
 
-          {/* Optionele toelichting */}
-          <section
-            aria-labelledby="toelichting-heading"
-            className="space-y-5"
-          >
-            <div className="flex items-center gap-3">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
-                <MessageSquare size={18} />
-              </div>
-
-              <h3
-                id="toelichting-heading"
-                className="font-serif text-xl text-foreground"
-              >
-                Heeft u nog een toelichting?
-              </h3>
-            </div>
-
-            <div>
-              <label
-                htmlFor="toelichting"
-                className="mb-2 block font-sans text-sm font-medium text-foreground"
-              >
-                Uw toelichting{" "}
-                <span className="text-xs font-normal text-foreground-muted">
-                  (optioneel)
-                </span>
-              </label>
-
-              <textarea
-                id="toelichting"
-                name="toelichting"
-                maxLength={5000}
-                rows={4}
-                placeholder="Zijn er specifieke punten waar u benieuwd naar bent? Dan kunt u dat hier aangeven."
-                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
-                data-testid="field-toelichting"
-              />
-            </div>
-          </section>
-        </>
-      ) : (
-        <>
-          <div className="border-t border-border-subtle" />
-
-          {/* Aanvraag */}
-          <section
-            aria-labelledby="aanvraag-heading"
-            className="space-y-5"
-          >
-            <div className="flex items-center gap-3">
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand/10 text-brand">
-                <MessageSquare size={18} />
-              </div>
-
-              <h3
-                id="aanvraag-heading"
-                className="font-serif text-xl text-foreground"
-              >
-                Waarmee kan ik u helpen?
-              </h3>
-            </div>
-
-            <div>
-              <label
-                htmlFor="bericht"
-                className="mb-2 block font-sans text-sm font-medium text-foreground"
-              >
-                Uw bericht <span className="text-brand">*</span>
-              </label>
-
-              <textarea
-                id="bericht"
-                name="bericht"
-                required
-                minLength={10}
-                maxLength={5000}
-                rows={5}
-                placeholder="Vertel kort iets over uw bedrijf, uw website of uw plannen. Waar kan ik u bij helpen?"
-                className="w-full resize-y rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm leading-relaxed text-foreground outline-none transition-all placeholder:text-foreground-muted/50 focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
-                data-testid="field-bericht"
-              />
-
-              <p className="mt-2 font-sans text-xs text-foreground-muted">
-                Een korte toelichting is voldoende om uw aanvraag goed te
-                kunnen beoordelen.
-              </p>
-            </div>
-          </section>
-
-          {/* Gewenste startmethode */}
           <section
             aria-labelledby="startmethode-heading"
             className="space-y-5 rounded-sm border border-border-subtle bg-background-secondary p-5 sm:p-6"
@@ -502,12 +477,12 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
                 id="startmethode-heading"
                 className="font-sans text-sm font-semibold text-foreground"
               >
-                Hoe wilt u beginnen?
+                Waar bent u naar op zoek?
               </h3>
 
               <p className="mt-1 font-sans text-xs leading-relaxed text-foreground-muted">
-                Selecteer wat op dit moment bij uw vraag past. Meerdere keuzes
-                zijn mogelijk.
+                Selecteer wat op dit moment bij uw vraag past. Meerdere
+                keuzes zijn mogelijk.
               </p>
             </div>
 
@@ -523,13 +498,10 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
               />
 
               <span className="font-sans text-sm text-foreground transition-colors group-hover:text-brand">
-                <strong className="font-semibold">
-                  Gratis website-analyse
-                </strong>
+                <strong className="font-semibold">Gratis websitecheck</strong>
 
                 <span className="mt-1 block text-xs leading-relaxed text-foreground-muted">
-                  Ontvang een heldere analyse van uw huidige website en ontdek
-                  waar kansen liggen.
+                  Ik bekijk uw huidige website en vertel u waar kansen liggen.
                 </span>
               </span>
             </label>
@@ -549,8 +521,8 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
                 <strong className="font-semibold">Voorstel op maat</strong>
 
                 <span className="mt-1 block text-xs leading-relaxed text-foreground-muted">
-                  Ontvang een helder projectvoorstel met vooraf inzicht in de
-                  investering.
+                  U ontvangt een duidelijk voorstel met vooraf inzicht in de
+                  kosten.
                 </span>
               </span>
             </label>
@@ -572,44 +544,42 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
                 </strong>
 
                 <span className="mt-1 block text-xs leading-relaxed text-foreground-muted">
-                  Bespreek uw plannen rechtstreeks met mij, telefonisch of op
-                  locatie in de regio.
+                  We bespreken uw plannen telefonisch, online of op locatie
+                  in de regio.
                 </span>
               </span>
             </label>
           </section>
-
-          {/* Herkomst */}
-          <div>
-            <label
-              htmlFor="bron"
-              className="mb-2 block font-sans text-sm font-medium text-foreground"
-            >
-              Hoe heeft u WebBoost Partner gevonden?
-              <span className="ml-2 text-xs font-normal text-foreground-muted">
-                (optioneel)
-              </span>
-            </label>
-
-            <select
-              id="bron"
-              name="bron"
-              defaultValue=""
-              data-testid="field-bron"
-              className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
-            >
-              <option value="">Maak een keuze</option>
-              <option value="Google">Google</option>
-              <option value="Vrienden/kennissen">
-                Via vrienden of kennissen
-              </option>
-              <option value="Eigen netwerk">Via mijn eigen netwerk</option>
-              <option value="Social media">Social media</option>
-              <option value="Anders">Anders</option>
-            </select>
-          </div>
         </>
       )}
+
+      {/* Herkomst */}
+      <div>
+        <label
+          htmlFor="bron"
+          className="mb-2 block font-sans text-sm font-medium text-foreground"
+        >
+          Hoe heeft u WebBoost Partner gevonden?
+          <span className="ml-2 text-xs font-normal text-foreground-muted">
+            (optioneel)
+          </span>
+        </label>
+
+        <select
+          id="bron"
+          name="bron"
+          defaultValue=""
+          data-testid="field-bron"
+          className="w-full rounded-sm border border-border-subtle bg-background px-4 py-3.5 text-sm text-foreground outline-none transition-all focus:border-brand focus:ring-2 focus:ring-brand/20 focus-visible:ring-offset-2"
+        >
+          <option value="">Maak een keuze</option>
+          <option value="Google">Google</option>
+          <option value="Vrienden/kennissen">Via vrienden of kennissen</option>
+          <option value="Eigen netwerk">Via mijn eigen netwerk</option>
+          <option value="Social media">Social media</option>
+          <option value="Anders">Anders</option>
+        </select>
+      </div>
 
       {status === "error" && (
         <div
@@ -629,30 +599,37 @@ function ContactFormFields({ intent }: ContactFormFieldsProps) {
         </div>
       )}
 
-      <div className="space-y-4 border-t border-border-subtle pt-6">
+      <div className="space-y-5 border-t border-border-subtle pt-6">
         <button
           type="submit"
           disabled={status === "loading"}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-base font-semibold text-white transition-all duration-300 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-brand px-8 py-4 font-sans text-sm font-semibold text-white transition-colors duration-300 hover:bg-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
         >
           {status === "loading" ? (
             <>
-              <Loader2 className="animate-spin" size={20} />
+              <Loader2 className="animate-spin" size={19} />
               Bezig met verzenden...
             </>
           ) : (
             <>
               {isWebsiteCheck
                 ? "Vraag mijn gratis websitecheck aan"
-                : "Vrijblijvend contact opnemen"}
-              <Send size={18} />
+                : "Verstuur mijn bericht"}
+              <Send size={17} />
             </>
           )}
         </button>
 
         <p className="text-center font-sans text-xs leading-relaxed text-foreground-muted">
-          Uw gegevens worden vertrouwelijk behandeld en gebruikt om contact
-          met u op te nemen over uw aanvraag.
+          Uw gegevens gebruik ik om uw aanvraag te behandelen en contact met
+          u op te nemen. Lees meer in de{" "}
+          <a
+            href="/privacy"
+            className="font-medium text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:text-brand-hover"
+          >
+            privacyverklaring
+          </a>
+          .
         </p>
       </div>
     </form>

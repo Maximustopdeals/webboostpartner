@@ -1,6 +1,3 @@
-"use client";
-
-import { useId, useState } from "react";
 import { Plus, Minus } from "lucide-react";
 
 interface FAQItem {
@@ -14,77 +11,43 @@ interface FAQProps {
 }
 
 export default function FAQ({ items }: FAQProps) {
-  const [open, setOpen] = useState<number>(0);
-  const instanceId = useId();
-
   return (
     <div className="border-t border-border-subtle">
-      {items.map((item, index) => {
-        const isOpen = open === index;
-        const answerId = `${instanceId}-faq-answer-${index}`;
-        const buttonId = `${instanceId}-faq-button-${index}`;
+      {items.map((item, index) => (
+        <details
+          key={`${item.q}-${index}`}
+          className="group border-b border-border-subtle"
+          data-testid={`faq-item-${index}`}
+        >
+          <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-5 py-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50 focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:min-h-[76px] sm:py-6 [&::-webkit-details-marker]:hidden">
+            <span className="font-sans text-base font-medium leading-snug text-foreground transition-colors duration-200 group-open:text-brand sm:text-lg">
+              {item.q}
+            </span>
 
-        return (
-          <div
-            key={`${item.q}-${index}`}
-            className="border-b border-border-subtle"
-            data-testid={`faq-item-${index}`}
-          >
-            <button
-              id={buttonId}
-              type="button"
-              onClick={() => setOpen(isOpen ? -1 : index)}
-              className="group flex w-full items-center justify-between gap-6 py-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-expanded={isOpen}
-              aria-controls={answerId}
+            <span
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-background-secondary text-foreground transition-colors duration-200 group-hover:bg-brand/10 group-hover:text-brand group-open:bg-brand group-open:text-white"
+              aria-hidden="true"
             >
-              <span
-                className={`font-sans text-lg font-medium transition-colors sm:text-xl ${
-                  isOpen
-                    ? "text-brand-accessible"
-                    : "text-foreground group-hover:text-brand-accessible"
-                }`}
-              >
-                {item.q}
-              </span>
+              <Plus
+                size={16}
+                strokeWidth={1.7}
+                className="block group-open:hidden"
+              />
+              <Minus
+                size={16}
+                strokeWidth={1.7}
+                className="hidden group-open:block"
+              />
+            </span>
+          </summary>
 
-              <span
-                className={`grid h-8 w-8 shrink-0 place-items-center rounded-full transition-colors duration-300 ${
-                  isOpen
-                    ? "bg-brand-accessible text-white"
-                    : "bg-background-secondary text-foreground group-hover:bg-brand-accessible group-hover:text-white"
-                }`}
-                aria-hidden="true"
-              >
-                {isOpen ? (
-                  <Minus size={16} strokeWidth={2} />
-                ) : (
-                  <Plus size={16} strokeWidth={2} />
-                )}
-              </span>
-            </button>
-
-            <div
-              id={answerId}
-              role="region"
-              aria-labelledby={buttonId}
-              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-in-out ${
-                isOpen
-                  ? "grid-rows-[1fr] opacity-100"
-                  : "grid-rows-[0fr] opacity-0"
-              }`}
-              aria-hidden={!isOpen}
-              inert={!isOpen}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <div className="whitespace-pre-line pb-6 pr-12 font-sans text-base leading-relaxed text-foreground-muted">
-                  {item.a}
-                </div>
-              </div>
-            </div>
+          <div className="pb-6 pr-10 sm:pb-7 sm:pr-14">
+            <p className="whitespace-pre-line font-sans text-[15px] font-normal leading-[1.8] text-foreground-muted sm:text-base">
+              {item.a}
+            </p>
           </div>
-        );
-      })}
+        </details>
+      ))}
     </div>
   );
 }

@@ -15,14 +15,15 @@ module.exports = {
         },
         foreground: {
           DEFAULT: "#242B28",
-          muted: "#737D89",
+          muted: "#626D68",
         },
         brand: {
           DEFAULT: "#173F35",
-          hover: "#245747",
+          hover: "#2B6B5B",
           accessible: "#173F35",
-          "accessible-hover": "#245747",
-          accent: "#D96B35",
+          "accessible-hover": "#2B6B5B",
+          accent: "#2B6B5B",
+          soft: "#D8E8E3",
         },
         border: {
           subtle: "#E5DED3",

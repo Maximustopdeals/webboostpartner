@@ -1,92 +1,121 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 interface ProjectCardProps {
   project: Project;
   priority?: boolean;
+  featured?: boolean;
+  reverse?: boolean;
 }
 
 export default function ProjectCard({
   project,
   priority = false,
 }: ProjectCardProps) {
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-sm border border-border-subtle bg-background shadow-sm transition-shadow duration-300 hover:shadow-soft">
-      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border-subtle bg-background-secondary">
-        {project.isDemo && (
-          <span className="absolute right-4 top-4 z-10 rounded-full bg-background px-3 py-1 font-sans text-xs font-medium text-foreground shadow-sm">
-            Concept
-          </span>
-        )}
+  const quote = project.testimonial?.quote;
+  const shortQuote =
+    quote && quote.length > 155
+      ? `${quote.slice(0, 155).trimEnd()}…`
+      : quote;
 
+  return (
+    <article
+      id={project.slug}
+      className="group flex h-full flex-col overflow-hidden border border-border-subtle bg-background transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_18px_50px_rgba(36,43,40,0.08)]"
+    >
+      {/* Projectafbeelding */}
+      <Link
+        href={`/portfolio/${project.slug}`}
+        aria-label={`Bekijk het project ${project.name}`}
+        className="relative block aspect-[16/10] overflow-hidden bg-background-secondary"
+      >
         <Image
           src={project.image}
-          alt={`Website van ${project.name}`}
+          alt={`Websiteontwerp voor ${project.name}`}
           fill
-          className="object-contain object-center"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           priority={priority}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
+          className="object-contain p-3 transition-transform duration-700 ease-out group-hover:scale-[1.025] sm:p-5"
         />
-      </div>
 
-      <div className="flex flex-grow flex-col p-6 sm:p-8">
-        <div className="mb-4">
-          <h2 className="font-serif text-2xl leading-snug text-foreground">
-            {project.name}
-          </h2>
+        <span className="absolute left-4 top-4 z-10 bg-background/95 px-3 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-brand">
+          {project.categoryLabel}
+        </span>
 
-          <p className="mt-3 font-sans text-sm font-medium leading-relaxed text-brand-accessible">
+        {project.isDemo && (
+          <span className="absolute bottom-4 right-4 z-10 border border-border-subtle bg-background/95 px-3 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground">
+            Conceptontwerp
+          </span>
+        )}
+      </Link>
+
+      {/* Compacte projectinformatie */}
+      <div className="flex flex-1 flex-col p-5 sm:p-7 lg:p-8">
+        <div className="mb-3 flex items-center gap-2">
+          <span className="h-px w-6 bg-brand" />
+          <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground-muted">
+            {project.isDemo ? "Eigen concept" : "Gerealiseerd project"}
+          </span>
+        </div>
+
+        <h2 className="font-serif text-2xl leading-tight tracking-tight text-foreground transition-colors duration-300 group-hover:text-brand sm:text-[1.7rem]">
+          {project.headline}
+        </h2>
+
+        <p className="mt-3 line-clamp-2 font-sans text-sm leading-relaxed text-foreground-muted sm:text-[15px]">
+          {project.tagline}
+        </p>
+
+        {/* Resultaat / bijdrage */}
+        <div className="mt-5 border-t border-border-subtle pt-4">
+          <p className="mb-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-brand">
+            Mijn bijdrage
+          </p>
+          <p className="line-clamp-2 font-sans text-sm leading-relaxed text-foreground">
             {project.resultMetric}
           </p>
         </div>
 
-        <p className="mb-6 flex-grow font-sans text-sm leading-relaxed text-foreground-muted">
-          {project.tagline}
-        </p>
-
-        {project.testimonial && (
-          <blockquote className="mb-6 border-l-2 border-border-subtle pl-4">
-            <p className="mb-3 font-sans text-sm italic leading-relaxed text-foreground-muted">
-              &ldquo;{project.testimonial.quote}&rdquo;
-            </p>
-
-            <footer className="font-sans text-xs font-medium leading-relaxed text-foreground">
-              {project.testimonial.author},{" "}
-              {project.testimonial.role}
-            </footer>
-          </blockquote>
+        {/* Korte klantreactie */}
+        {shortQuote && project.testimonial && (
+          <figure className="mt-5 border-t border-border-subtle pt-4">
+            <blockquote className="line-clamp-2 font-serif text-base italic leading-relaxed text-foreground">
+              “{shortQuote}”
+            </blockquote>
+            <figcaption className="mt-2 font-sans text-xs font-semibold text-foreground-muted">
+              {project.testimonial.author}
+              <span className="font-normal"> · {project.testimonial.role}</span>
+            </figcaption>
+          </figure>
         )}
 
+        {/* Compacte PageSpeed-vermelding */}
         {project.pageSpeed && (
-          <div className="mb-6 border-y border-border-subtle py-3">
-            <p className="font-sans text-xs font-medium text-foreground">
-              Aanvullende technische meting
-            </p>
-
-            <p className="mt-1 font-sans text-xs leading-relaxed text-foreground-muted">
-              PageSpeed Insights, {project.pageSpeed.measuredAt}. Mobiel:{" "}
-              {project.pageSpeed.mobile.performance}/100. Desktop:{" "}
-              {project.pageSpeed.desktop.performance}/100.
-            </p>
-
-            <p className="mt-1 font-sans text-xs leading-relaxed text-foreground-muted">
-              Een momentopname. Bekijk de projectpagina voor alle scores.
-            </p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border-subtle pt-4">
+            <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-muted">
+              PageSpeed prestaties
+            </span>
+            <span className="font-sans text-sm font-semibold tabular-nums text-brand">
+              {project.pageSpeed.mobile.performance} mobiel
+              <span className="mx-1.5 text-border-subtle">/</span>
+              {project.pageSpeed.desktop.performance} desktop
+            </span>
           </div>
         )}
 
-        <div className="mt-auto flex flex-col gap-3">
+        {/* Acties */}
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5 mt-6">
           <Link
             href={`/portfolio/${project.slug}`}
-            className="group/btn inline-flex w-full items-center justify-center gap-2 rounded-sm bg-background-secondary px-4 py-3 font-sans text-sm font-medium text-foreground transition-colors hover:bg-border-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center gap-2 font-sans text-sm font-semibold text-brand transition-colors hover:text-brand-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
           >
             Bekijk project
             <ArrowRight
               size={16}
               aria-hidden="true"
-              className="transition-transform duration-300 group-hover/btn:translate-x-1"
+              className="transition-transform duration-300 group-hover:translate-x-1"
             />
           </Link>
 
@@ -95,9 +124,9 @@ export default function ProjectCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Bezoek de website van ${project.name} (opent in nieuw tabblad)`}
-            className="inline-flex items-center justify-center gap-2 py-2 font-sans text-xs font-medium text-foreground-muted transition-colors hover:text-brand-accessible focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center gap-2 font-sans text-xs font-medium text-foreground-muted transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accessible focus-visible:ring-offset-2"
           >
-            {project.isDemo ? "Bekijk het concept" : "Bezoek website"}
+            {project.isDemo ? "Bekijk concept" : "Live website"}
             <ExternalLink size={13} aria-hidden="true" />
           </a>
         </div>

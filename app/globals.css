@@ -1,11 +1,27 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ============================================
+   WEBBOOST PARTNER
+   Editorial Luxury – Global Styles
+   ============================================ */
+
 @layer base {
   :root {
     color-scheme: light;
+
+    --color-background: #F7F5F0;
+    --color-background-secondary: #EAE3D8;
+
+    --color-foreground: #242B28;
+    --color-foreground-muted: #626D68;
+
+    --color-brand: #173F35;
+    --color-brand-hover: #2B6B5B;
+    --color-brand-soft: #D8E8E3;
+
+    --color-border-subtle: #E5DED3;
   }
 
   html {
